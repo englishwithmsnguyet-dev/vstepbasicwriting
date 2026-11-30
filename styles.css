@@ -2467,6 +2467,137 @@ body.dark-theme .login-footer-signature a:hover {
     }
 }
 
+/* ==================== NOUN PHRASE 8 GOLDEN FORMULAS INFOGRAPHIC ==================== */
+.np-pro-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.np-pro-card {
+    background: #ffffff;
+    border: 2px solid var(--np-border, #cbd5e1);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.np-pro-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+}
+
+.np-pro-summary {
+    padding: 13px 16px;
+    background: var(--np-head-bg, #f8fafc);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    user-select: none;
+    border-bottom: 1.5px solid transparent;
+}
+
+.np-pro-card[open] .np-pro-summary {
+    border-bottom-color: var(--np-border, #e2e8f0);
+}
+
+.np-pro-summary::-webkit-details-marker {
+    display: none;
+}
+
+.np-pro-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--np-color, #3b82f6);
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 0.98rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+.np-pro-title {
+    font-weight: 900;
+    font-size: 1.04rem;
+    color: #0f172a;
+    line-height: 1.25;
+}
+
+.np-pro-formula-tag {
+    display: inline-block;
+    margin-top: 3px;
+    background: #ffffff;
+    color: var(--np-color, #3b82f6);
+    border: 1px solid var(--np-border, #cbd5e1);
+    padding: 1px 9px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.8rem;
+}
+
+.np-pro-chevron {
+    font-size: 0.8rem;
+    color: var(--np-color, #64748b);
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+}
+
+.np-pro-card[open] .np-pro-chevron {
+    transform: rotate(180deg);
+}
+
+.np-pro-body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.96rem;
+    color: #334155;
+    line-height: 1.55;
+}
+
+.np-pro-ex-list {
+    display: grid;
+    gap: 6px;
+}
+
+.np-pro-ex-row {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3.5px solid var(--np-color, #3b82f6);
+    border-radius: 9px;
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.94rem;
+}
+
+.np-pro-ex-vi {
+    color: #64748b;
+    font-size: 0.84rem;
+    font-style: italic;
+}
+
+@media (max-width: 820px) {
+    .np-pro-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
 
 
 

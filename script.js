@@ -4262,168 +4262,249 @@ const nounsTheoryData = [
         </div>`
     },
     {
-        title: '4. CÁCH LẬP CỤM DANH TỪ (NOUN PHRASE)',
-        content: `<p style="margin-bottom: 16px; color: var(--text-main);">Cụm danh từ đóng vai trò như một danh từ độc lập trong câu. Dưới đây là 8 công thức vàng để tạo ra Cụm danh từ chuẩn VSTEP. <b>Nhấn vào từng thẻ để xem chi tiết cách dùng:</b></p>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;" class="noun-phrase-grid">
-            <!-- Card 1 -->
-            <details class="np-card" style="--card-color: #3b82f6;">
-                <summary class="np-summary">
-                    <span>1. Mạo từ + N</span>
-                    <span class="np-icon">▼</span>
-                </summary>
-                <div class="np-content">
-                    <p><b>Khái niệm:</b> Mạo từ (<i>a/an/the</i>) đứng trước danh từ để cho biết danh từ đó đã được xác định hay chưa.</p>
-                    <ul>
-                        <li><span style="color: #3b82f6; font-weight: bold;">a/an</span>: (<i>một</i>) Dành cho danh từ đếm được số ít, chưa xác định. <b>an</b> đứng trước nguyên âm (<i>u, e, o, a, i</i>).</li>
-                        <li><span style="color: #3b82f6; font-weight: bold;">the</span>: Dành cho danh từ đã được xác định cụ thể (<i>người nghe và người nói đều biết đó là cái gì</i>).</li>
-                    </ul>
-                    <div class="np-examples">
-                        <b>Ví dụ:</b><br>
-                        • <span style="color: #3b82f6; font-weight: bold;">a</span> workshop<br>
-                        • <span style="color: #3b82f6; font-weight: bold;">an</span> opportunity<br>
-                        • <span style="color: #3b82f6; font-weight: bold;">the</span> environment
+        title: '🧩 4. CÁCH LẬP CỤM DANH TỪ (NOUN PHRASE)',
+        content: `
+        <div class="adj-wrap">
+            <!-- Hero Banner -->
+            <div class="adj-banner" style="background: linear-gradient(135deg, #4338ca 0%, #7c3aed 55%, #0d9488 100%);">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <span style="font-size: 2rem;">🧩</span>
+                    <div>
+                        <div style="font-weight: 900; font-size: 1.18rem; letter-spacing: 0.2px;">8 CÔNG THỨC VÀNG LẬP CỤM DANH TỪ CHUẨN VSTEP</div>
+                        <div style="font-size: 0.9rem; opacity: 0.95;">Cụm danh từ đóng vai trò như 1 Danh từ hoàn chỉnh (Chủ ngữ S / Tân ngữ O / Bổ ngữ C) giúp câu chuyên nghiệp hơn</div>
                     </div>
                 </div>
-            </details>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" onclick="window.toggleAllNounPhrases(true)" style="background: white; color: #4338ca; border: none; padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 0.86rem; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.12);">📂 Mở tất cả</button>
+                    <button type="button" onclick="window.toggleAllNounPhrases(false)" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.45); padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 0.86rem; cursor: pointer;">📁 Thu gọn</button>
+                </div>
+            </div>
 
-            <!-- Card 2 -->
-            <details class="np-card" style="--card-color: #8b5cf6;">
-                <summary class="np-summary">
-                    <span>2. Lượng từ + N</span>
-                    <span class="np-icon">▼</span>
-                </summary>
-                <div class="np-content">
-                    <p><b>Khái niệm:</b> Các từ chỉ số lượng đứng trước danh từ.</p>
-                    <div style="background: rgba(239,68,68,0.05); padding: 8px; border-left: 2px solid #ef4444; margin-bottom: 12px; font-size: 0.95rem;">
-                        <b>Lưu ý:</b> Phải chọn đúng lượng từ cho Danh từ Đếm được (<i>many, a few, ...</i>) và Không đếm được (<i>much, a little, ...</i>).
-                    </div>
-                    <div class="np-examples">
-                        <b>Ví dụ:</b><br>
-                        • <span style="color: #8b5cf6; font-weight: bold;">many</span> tasks<br>
-                        • <span style="color: #8b5cf6; font-weight: bold;">some</span> money<br>
-                        • <span style="color: #8b5cf6; font-weight: bold;">a lot of</span> time
-                    </div>
+            <!-- Sơ đồ ghép Siêu Cụm Danh Từ -->
+            <div style="background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%); border: 2px dashed #818cf8; border-radius: 16px; padding: 14px 16px; text-align: center;">
+                <div style="font-weight: 800; color: #3730a3; font-size: 0.94rem; margin-bottom: 10px;">🏗️ SƠ ĐỒ GHÉP CỤM DANH TỪ NÂNG CAO TRONG WRITING:</div>
+                <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;">
+                    <span class="adj-f-box" style="background: #dbeafe; color: #1e40af; border: 1.5px solid #93c5fd; font-size: 0.88rem;">Từ hạn định (the / many / my)</span>
+                    <span style="font-weight: 900; color: #64748b;">+</span>
+                    <span class="adj-f-box" style="background: #ccfbf1; color: #0f766e; border: 1.5px solid #5eead4; font-size: 0.88rem;">Tính từ (Adj)</span>
+                    <span style="font-weight: 900; color: #64748b;">+</span>
+                    <span class="adj-f-box" style="background: #fef08a; color: #854d0e; border: 2px solid #eab308; font-size: 0.92rem;">🎯 DANH TỪ CHÍNH (Head N)</span>
+                    <span style="font-weight: 900; color: #64748b;">+</span>
+                    <span class="adj-f-box" style="background: #cffafe; color: #0e7490; border: 1.5px solid #67e8f9; font-size: 0.88rem;">(of + N)</span>
                 </div>
-            </details>
+                <div style="font-size: 0.92rem; color: #334155; background: white; display: inline-block; padding: 6px 14px; border-radius: 10px; border: 1px solid #e2e8f0;">
+                    ✨ <b>VD ghép:</b> <b style="color: #2563eb;">the</b> <b style="color: #0d9488;">positive</b> <b style="color: #b45309;">impact</b> <b style="color: #0891b2;">of technology</b> <i style="color: #64748b;">(tác động tích cực của công nghệ)</i>
+                </div>
+            </div>
 
-            <!-- Card 3 -->
-            <details class="np-card" style="--card-color: #ec4899;">
-                <summary class="np-summary">
-                    <span>3. Từ chỉ định + N</span>
-                    <span class="np-icon">▼</span>
-                </summary>
-                <div class="np-content">
-                    <p><b>Khái niệm:</b> Dùng để chỉ định cụ thể sự vật/người đang được nhắc tới (<i>này, kia</i>).</p>
-                    <ul>
-                        <li><span style="color: #ec4899; font-weight: bold;">this / that</span> + N số ít hoặc không đếm được.</li>
-                        <li><span style="color: #ec4899; font-weight: bold;">these / those</span> + N số nhiều.</li>
-                    </ul>
-                    <div class="np-examples">
-                        <b>Ví dụ:</b><br>
-                        • <span style="color: #ec4899; font-weight: bold;">this</span> method<br>
-                        • <span style="color: #ec4899; font-weight: bold;">that</span> problem<br>
-                        • <span style="color: #ec4899; font-weight: bold;">those</span> computers
-                    </div>
-                </div>
-            </details>
+            <!-- 8 THẺ CÔNG THỨC VÀNG -->
+            <div class="np-pro-grid" id="noun-phrase-grid-pro">
 
-            <!-- Card 4 -->
-            <details class="np-card" style="--card-color: #f59e0b;">
-                <summary class="np-summary">
-                    <span>4. Tính từ sở hữu + N</span>
-                    <span class="np-icon">▼</span>
-                </summary>
-                <div class="np-content">
-                    <p><b>Khái niệm:</b> Tính từ sở hữu (<i>my, your, his, her, its, our, their</i>) chỉ quyền sở hữu đối với danh từ.</p>
-                    <p>Khác với đại từ sở hữu, tính từ sở hữu <b>bắt buộc</b> phải có danh từ đi kèm theo sau.</p>
-                    <div class="np-examples">
-                        <b>Ví dụ:</b><br>
-                        • <span style="color: #f59e0b; font-weight: bold;">my</span> classmates<br>
-                        • <span style="color: #f59e0b; font-weight: bold;">their</span> decision<br>
-                        • <span style="color: #f59e0b; font-weight: bold;">our</span> country
+                <!-- Card 1: Mạo từ + N -->
+                <details class="np-pro-card" style="--np-color: #2563eb; --np-border: #93c5fd; --np-head-bg: linear-gradient(135deg, #eff6ff, #dbeafe);" open>
+                    <summary class="np-pro-summary">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="np-pro-num">1</span>
+                            <div>
+                                <div class="np-pro-title">Mạo từ + Danh từ</div>
+                                <span class="np-pro-formula-tag">a / an / the + N</span>
+                            </div>
+                        </div>
+                        <span class="np-pro-chevron">▼</span>
+                    </summary>
+                    <div class="np-pro-body">
+                        <div>Cho biết danh từ đó đã được xác định hay chưa:</div>
+                        <div style="display: grid; gap: 6px; font-size: 0.92rem;">
+                            <div style="background: #eff6ff; padding: 6px 10px; border-radius: 8px;"><b style="color: #1d4ed8;">a / an</b> <i>(một)</i>: N đếm được số ít, chưa xác định. <b>an</b> đứng trước nguyên âm <i>(u, e, o, a, i)</i>.</div>
+                            <div style="background: #eff6ff; padding: 6px 10px; border-radius: 8px;"><b style="color: #1d4ed8;">the</b>: N đã xác định cụ thể (người nói &amp; người nghe đều biết).</div>
+                        </div>
+                        <div class="np-pro-ex-list">
+                            <div class="np-pro-ex-row"><span>🎓 <b style="color: #2563eb;">a</b> workshop</span><span class="np-pro-ex-vi">một buổi hội thảo</span></div>
+                            <div class="np-pro-ex-row"><span>🌟 <b style="color: #2563eb;">an</b> opportunity</span><span class="np-pro-ex-vi">một cơ hội</span></div>
+                            <div class="np-pro-ex-row"><span>🌍 <b style="color: #2563eb;">the</b> environment</span><span class="np-pro-ex-vi">môi trường</span></div>
+                        </div>
                     </div>
-                </div>
-            </details>
+                </details>
 
-            <!-- Card 5 -->
-            <details class="np-card" style="--card-color: #10b981;">
-                <summary class="np-summary">
-                    <span>5. Danh từ + Danh từ</span>
-                    <span class="np-icon">▼</span>
-                </summary>
-                <div class="np-content">
-                    <p><b>Khái niệm (<i>Danh từ ghép</i>):</b> Hai danh từ đứng cạnh nhau. Danh từ đứng trước làm chức năng bổ nghĩa, phân loại cho danh từ đứng sau.</p>
-                    <div style="background: rgba(239,68,68,0.05); padding: 8px; border-left: 2px solid #ef4444; margin-bottom: 12px; font-size: 0.95rem;">
-                        <b>Lưu ý vàng:</b> Danh từ đứng trước (bổ nghĩa) phần lớn ở dạng <b>số ít</b> (<i>Ví dụ: shoe store, book shop</i>). Tuy nhiên vẫn có một số ít ngoại lệ luôn dùng số nhiều như: <i>sports center, clothes shop, sales manager...</i>
+                <!-- Card 2: Lượng từ + N -->
+                <details class="np-pro-card" style="--np-color: #7c3aed; --np-border: #c4b5fd; --np-head-bg: linear-gradient(135deg, #f5f3ff, #ede9fe);" open>
+                    <summary class="np-pro-summary">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="np-pro-num">2</span>
+                            <div>
+                                <div class="np-pro-title">Lượng từ + Danh từ</div>
+                                <span class="np-pro-formula-tag">many / much / some / a lot of + N</span>
+                            </div>
+                        </div>
+                        <span class="np-pro-chevron">▼</span>
+                    </summary>
+                    <div class="np-pro-body">
+                        <div>Các từ chỉ số lượng đứng trước danh từ.</div>
+                        <div style="background: #fff1f2; border: 1px dashed #fda4af; padding: 8px 10px; border-radius: 9px; font-size: 0.9rem; color: #9f1239;">
+                            ⚠️ <b>Lưu ý:</b> Chọn đúng lượng từ cho <b>Đếm được</b> (<i>many, a few...</i>) và <b>Không đếm được</b> (<i>much, a little...</i>).
+                        </div>
+                        <div class="np-pro-ex-list">
+                            <div class="np-pro-ex-row"><span>📋 <b style="color: #7c3aed;">many</b> tasks</span><span class="np-pro-ex-vi">nhiều nhiệm vụ</span></div>
+                            <div class="np-pro-ex-row"><span>💰 <b style="color: #7c3aed;">some</b> money</span><span class="np-pro-ex-vi">một ít tiền</span></div>
+                            <div class="np-pro-ex-row"><span>⏳ <b style="color: #7c3aed;">a lot of</b> time</span><span class="np-pro-ex-vi">rất nhiều thời gian</span></div>
+                        </div>
                     </div>
-                    <div class="np-examples">
-                        <b>Ví dụ:</b><br>
-                        • <span style="color: #10b981; font-weight: bold;">university</span> student<br>
-                        • <span style="color: #10b981; font-weight: bold;">city</span> center<br>
-                        • <span style="color: #10b981; font-weight: bold;">computer</span> screen
-                    </div>
-                </div>
-            </details>
+                </details>
 
-            <!-- Card 6 -->
-            <details class="np-card" style="--card-color: #f43f5e;">
-                <summary class="np-summary">
-                    <span>6. Sở hữu cách (N's + N)</span>
-                    <span class="np-icon">▼</span>
-                </summary>
-                <div class="np-content">
-                    <p><b>Khái niệm:</b> Thể hiện sự sở hữu. Thường ưu tiên dùng cho người, động vật sống hoặc các tổ chức, quốc gia, thời gian.</p>
-                    <ul>
-                        <li>Thêm <b>'s</b> vào sau danh từ số ít (<i>VD: Peter's</i>).</li>
-                        <li>Chỉ thêm dấu phẩy <b>'</b> vào sau danh từ số nhiều tận cùng bằng s (<i>VD: The students'</i>).</li>
-                    </ul>
-                    <div style="background: #fff1f2; border-left: 4px solid #f43f5e; padding: 12px; margin-top: 12px; margin-bottom: 16px; border-radius: 0 8px 8px 0; font-size: 0.95rem; color: #881337;">
-                        <b style="color: #e11d48;">⚠️ Lưu ý VSTEP:</b> Nên hạn chế dùng cấu trúc này cho đồ vật vô tri vô giác (VD: <span style="text-decoration: line-through; opacity: 0.8;">the house's door</span>). Để diễn đạt sự sở hữu của đồ vật một cách tự nhiên và trang trọng trong bài thi Writing, hãy ưu tiên dùng cấu trúc <b>N of N</b> (VD: <i>the door of the house</i>).
+                <!-- Card 3: Từ chỉ định + N -->
+                <details class="np-pro-card" style="--np-color: #db2777; --np-border: #f9a8d4; --np-head-bg: linear-gradient(135deg, #fdf2f8, #fce7f3);" open>
+                    <summary class="np-pro-summary">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="np-pro-num">3</span>
+                            <div>
+                                <div class="np-pro-title">Từ chỉ định + Danh từ</div>
+                                <span class="np-pro-formula-tag">this / that / these / those + N</span>
+                            </div>
+                        </div>
+                        <span class="np-pro-chevron">▼</span>
+                    </summary>
+                    <div class="np-pro-body">
+                        <div>Chỉ định cụ thể sự vật / người đang nhắc tới (<i>này, kia</i>):</div>
+                        <div style="display: grid; gap: 6px; font-size: 0.92rem;">
+                            <div style="background: #fdf2f8; padding: 6px 10px; border-radius: 8px;"><b style="color: #be185d;">this / that</b> + N số ít hoặc không đếm được.</div>
+                            <div style="background: #fdf2f8; padding: 6px 10px; border-radius: 8px;"><b style="color: #be185d;">these / those</b> + N số nhiều.</div>
+                        </div>
+                        <div class="np-pro-ex-list">
+                            <div class="np-pro-ex-row"><span>🛠️ <b style="color: #db2777;">this</b> method</span><span class="np-pro-ex-vi">phương pháp này</span></div>
+                            <div class="np-pro-ex-row"><span>❓ <b style="color: #db2777;">that</b> problem</span><span class="np-pro-ex-vi">vấn đề kia</span></div>
+                            <div class="np-pro-ex-row"><span>💻 <b style="color: #db2777;">those</b> computers</span><span class="np-pro-ex-vi">những máy tính kia</span></div>
+                        </div>
                     </div>
-                    <div class="np-examples">
-                        <b>Ví dụ:</b><br>
-                        • <span style="color: #f43f5e; font-weight: bold;">society's</span> expectations<br>
-                        • <span style="color: #f43f5e; font-weight: bold;">Peter's</span> book<br>
-                        • <span style="color: #f43f5e; font-weight: bold;">today's</span> meeting
-                    </div>
-                </div>
-            </details>
+                </details>
 
-            <!-- Card 7 -->
-            <details class="np-card" style="--card-color: #06b6d4;">
-                <summary class="np-summary">
-                    <span>7. N of N</span>
-                    <span class="np-icon">▼</span>
-                </summary>
-                <div class="np-content">
-                    <p><b>Khái niệm:</b> Thể hiện sự sở hữu hoặc mối quan hệ giữa 2 danh từ mang nghĩa "của".</p>
-                    <p>Cấu trúc này chủ yếu dùng cho đồ vật, sự vật vô tri vô giác, hoặc các khái niệm trừu tượng (thay vì dùng Sở hữu cách 's).</p>
-                    <div class="np-examples">
-                        <b>Ví dụ:</b><br>
-                        • the <span style="color: #06b6d4; font-weight: bold;">impact of technology</span><br>
-                        • the <span style="color: #06b6d4; font-weight: bold;">role of education</span><br>
-                        • the <span style="color: #06b6d4; font-weight: bold;">quality of life</span>
+                <!-- Card 4: Tính từ sở hữu + N -->
+                <details class="np-pro-card" style="--np-color: #d97706; --np-border: #fcd34d; --np-head-bg: linear-gradient(135deg, #fffbeb, #fef3c7);" open>
+                    <summary class="np-pro-summary">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="np-pro-num">4</span>
+                            <div>
+                                <div class="np-pro-title">Tính từ sở hữu + Danh từ</div>
+                                <span class="np-pro-formula-tag">my / your / his / her / its / our / their + N</span>
+                            </div>
+                        </div>
+                        <span class="np-pro-chevron">▼</span>
+                    </summary>
+                    <div class="np-pro-body">
+                        <div>Chỉ quyền sở hữu và <b>BẮT BUỘC</b> có danh từ đi kèm phía sau:</div>
+                        <div class="cu-pill-list">
+                            <span class="cu-q-pill" style="background: #fef3c7; color: #92400e;">my</span>
+                            <span class="cu-q-pill" style="background: #fef3c7; color: #92400e;">your</span>
+                            <span class="cu-q-pill" style="background: #fef3c7; color: #92400e;">his</span>
+                            <span class="cu-q-pill" style="background: #fef3c7; color: #92400e;">her</span>
+                            <span class="cu-q-pill" style="background: #fef3c7; color: #92400e;">its</span>
+                            <span class="cu-q-pill" style="background: #fef3c7; color: #92400e;">our</span>
+                            <span class="cu-q-pill" style="background: #fef3c7; color: #92400e;">their</span>
+                        </div>
+                        <div class="np-pro-ex-list">
+                            <div class="np-pro-ex-row"><span>👥 <b style="color: #d97706;">my</b> classmates</span><span class="np-pro-ex-vi">bạn cùng lớp của tôi</span></div>
+                            <div class="np-pro-ex-row"><span>🎯 <b style="color: #d97706;">their</b> decision</span><span class="np-pro-ex-vi">quyết định của họ</span></div>
+                            <div class="np-pro-ex-row"><span>🇻🇳 <b style="color: #d97706;">our</b> country</span><span class="np-pro-ex-vi">đất nước chúng ta</span></div>
+                        </div>
                     </div>
-                </div>
-            </details>
+                </details>
 
-            <!-- Card 8 -->
-            <details class="np-card" style="--card-color: #14b8a6;">
-                <summary class="np-summary">
-                    <span>8. Tính từ + Danh từ</span>
-                    <span class="np-icon">▼</span>
-                </summary>
-                <div class="np-content">
-                    <p><b>Khái niệm:</b> Tính từ đứng ngay trước danh từ để miêu tả tính chất, đặc điểm cho danh từ đó.</p>
-                    <p>Đây là cấu trúc phổ biến nhất để nâng cấp (upgrade) từ vựng trong bài thi Writing.</p>
-                    <div class="np-examples">
-                        <b>Ví dụ:</b><br>
-                        • an <span style="color: #14b8a6; font-weight: bold;">effective</span> method<br>
-                        • <span style="color: #14b8a6; font-weight: bold;">beautiful</span> flowers<br>
-                        • a <span style="color: #14b8a6; font-weight: bold;">difficult</span> exam
+                <!-- Card 5: Danh từ + Danh từ -->
+                <details class="np-pro-card" style="--np-color: #059669; --np-border: #6ee7b7; --np-head-bg: linear-gradient(135deg, #ecfdf5, #d1fae5);" open>
+                    <summary class="np-pro-summary">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="np-pro-num">5</span>
+                            <div>
+                                <div class="np-pro-title">Danh từ + Danh từ (Danh từ ghép)</div>
+                                <span class="np-pro-formula-tag">N₁ (bổ nghĩa) + N₂ (chính)</span>
+                            </div>
+                        </div>
+                        <span class="np-pro-chevron">▼</span>
+                    </summary>
+                    <div class="np-pro-body">
+                        <div>Danh từ đứng trước bổ nghĩa, phân loại cho danh từ chính đứng sau.</div>
+                        <div style="background: #fffbeb; border: 1px dashed #f59e0b; padding: 8px 10px; border-radius: 9px; font-size: 0.9rem; color: #78350f;">
+                            ⭐ <b>Lưu ý vàng:</b> N đứng trước phần lớn ở dạng <b>số ít</b> (<i>shoe store, book shop</i>). Ngoại lệ số nhiều cố định: <i>sports center, clothes shop, sales manager...</i>
+                        </div>
+                        <div class="np-pro-ex-list">
+                            <div class="np-pro-ex-row"><span>🎓 <b style="color: #059669;">university</b> student</span><span class="np-pro-ex-vi">sinh viên đại học</span></div>
+                            <div class="np-pro-ex-row"><span>🏙️ <b style="color: #059669;">city</b> center</span><span class="np-pro-ex-vi">trung tâm thành phố</span></div>
+                            <div class="np-pro-ex-row"><span>🖥️ <b style="color: #059669;">computer</b> screen</span><span class="np-pro-ex-vi">màn hình máy tính</span></div>
+                        </div>
                     </div>
-                </div>
-            </details>
+                </details>
+
+                <!-- Card 6: Sở hữu cách N's + N -->
+                <details class="np-pro-card" style="--np-color: #e11d48; --np-border: #fda4af; --np-head-bg: linear-gradient(135deg, #fff1f2, #ffe4e6);" open>
+                    <summary class="np-pro-summary">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="np-pro-num">6</span>
+                            <div>
+                                <div class="np-pro-title">Sở hữu cách (N's + N)</div>
+                                <span class="np-pro-formula-tag">Người / Tổ chức + 's + N</span>
+                            </div>
+                        </div>
+                        <span class="np-pro-chevron">▼</span>
+                    </summary>
+                    <div class="np-pro-body">
+                        <div style="display: grid; gap: 5px; font-size: 0.92rem;">
+                            <div>• Số ít: thêm <b style="color: #e11d48;">'s</b> (<i>Peter's</i>) &nbsp;|&nbsp; Số nhiều đuôi -s: chỉ thêm <b style="color: #e11d48;">'</b> (<i>the students'</i>).</div>
+                        </div>
+                        <div style="background: #fff1f2; border: 1px dashed #fb7185; padding: 8px 10px; border-radius: 9px; font-size: 0.89rem; color: #881337;">
+                            ⚠️ <b>Mẹo VSTEP:</b> Hạn chế dùng cho đồ vật vô tri (<del>the house's door</del>) ➔ ưu tiên dùng <b>N of N</b> (<i>the door of the house</i>).
+                        </div>
+                        <div class="np-pro-ex-list">
+                            <div class="np-pro-ex-row"><span>🌐 <b style="color: #e11d48;">society's</b> expectations</span><span class="np-pro-ex-vi">kỳ vọng của xã hội</span></div>
+                            <div class="np-pro-ex-row"><span>📖 <b style="color: #e11d48;">Peter's</b> book</span><span class="np-pro-ex-vi">cuốn sách của Peter</span></div>
+                            <div class="np-pro-ex-row"><span>📅 <b style="color: #e11d48;">today's</b> meeting</span><span class="np-pro-ex-vi">cuộc họp hôm nay</span></div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Card 7: N of N -->
+                <details class="np-pro-card" style="--np-color: #0891b2; --np-border: #67e8f9; --np-head-bg: linear-gradient(135deg, #ecfeff, #cffafe);" open>
+                    <summary class="np-pro-summary">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="np-pro-num">7</span>
+                            <div>
+                                <div class="np-pro-title">Danh từ + OF + Danh từ</div>
+                                <span class="np-pro-formula-tag">the + N₁ + of + N₂</span>
+                            </div>
+                        </div>
+                        <span class="np-pro-chevron">▼</span>
+                    </summary>
+                    <div class="np-pro-body">
+                        <div>Diễn đạt nghĩa <b>"của"</b> cực kỳ trang trọng và chuẩn học thuật — dùng cho đồ vật vô tri &amp; khái niệm trừu tượng (thay vì <i>'s</i>).</div>
+                        <div class="np-pro-ex-list">
+                            <div class="np-pro-ex-row"><span>💻 the <b style="color: #0891b2;">impact of technology</b></span><span class="np-pro-ex-vi">tác động của công nghệ</span></div>
+                            <div class="np-pro-ex-row"><span>🎓 the <b style="color: #0891b2;">role of education</b></span><span class="np-pro-ex-vi">vai trò của giáo dục</span></div>
+                            <div class="np-pro-ex-row"><span>💖 the <b style="color: #0891b2;">quality of life</b></span><span class="np-pro-ex-vi">chất lượng cuộc sống</span></div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Card 8: Tính từ + Danh từ -->
+                <details class="np-pro-card" style="--np-color: #0d9488; --np-border: #5eead4; --np-head-bg: linear-gradient(135deg, #f0fdfa, #ccfbf1);" open>
+                    <summary class="np-pro-summary">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="np-pro-num">8</span>
+                            <div>
+                                <div class="np-pro-title">Tính từ + Danh từ</div>
+                                <span class="np-pro-formula-tag">(a / an) + Adj + N</span>
+                            </div>
+                        </div>
+                        <span class="np-pro-chevron">▼</span>
+                    </summary>
+                    <div class="np-pro-body">
+                        <div>Tính từ đứng ngay <b>trước</b> danh từ để miêu tả đặc điểm — cấu trúc phổ biến nhất để <b>nâng cấp (upgrade)</b> từ vựng trong Writing!</div>
+                        <div class="np-pro-ex-list">
+                            <div class="np-pro-ex-row"><span>💡 an <b style="color: #0d9488;">effective</b> method</span><span class="np-pro-ex-vi">một phương pháp hiệu quả</span></div>
+                            <div class="np-pro-ex-row"><span>🌸 <b style="color: #0d9488;">beautiful</b> flowers</span><span class="np-pro-ex-vi">những bông hoa đẹp</span></div>
+                            <div class="np-pro-ex-row"><span>📝 a <b style="color: #0d9488;">difficult</b> exam</span><span class="np-pro-ex-vi">một kỳ thi khó</span></div>
+                        </div>
+                    </div>
+                </details>
+
+            </div>
         </div>`
     }
 ];
@@ -4630,6 +4711,12 @@ const nounsPracticeExtra3Data = [
 
 
 
+
+window.toggleAllNounPhrases = function(open) {
+    document.querySelectorAll('#noun-phrase-grid-pro details').forEach(d => {
+        d.open = !!open;
+    });
+};
 
 window.toggleAllNounSuffixes = function(open) {
     document.querySelectorAll('#noun-suffix-accordions details').forEach(d => {
