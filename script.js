@@ -4422,8 +4422,10 @@ const nounsTheoryData = [
                     </summary>
                     <div class="np-pro-body">
                         <div>Danh từ đứng trước bổ nghĩa, phân loại cho danh từ chính đứng sau.</div>
-                        <div style="background: #fffbeb; border: 1px dashed #f59e0b; padding: 8px 10px; border-radius: 9px; font-size: 0.9rem; color: #78350f;">
-                            ⭐ <b>Lưu ý vàng:</b> N đứng trước phần lớn ở dạng <b>số ít</b> (<i>shoe store, book shop</i>). Ngoại lệ số nhiều cố định: <i>sports center, clothes shop, sales manager...</i>
+                        <div style="background: #fffbeb; border: 1px dashed #f59e0b; padding: 9px 11px; border-radius: 9px; font-size: 0.89rem; color: #78350f; display: grid; gap: 5px;">
+                            <div>⭐ <b>Mẹo 2 dòng cực dễ nhớ:</b></div>
+                            <div>1️⃣ <b>Mặc định <code>N₁</code> để số ít</b> (vì đóng vai trò như Tính từ): <i>shoe store, book shop, five-star hotel</i>.</div>
+                            <div>2️⃣ <b>Chỉ giữ <code>-s</code> ở <code>N₁</code> khi:</b> bỏ <i>-s</i> bị đổi nghĩa (<i><b>clothes</b> shop ≠ cloth, <b>sales</b> manager ≠ sale, <b>glasses</b> case ≠ glass</i>) hoặc chỉ lĩnh vực chung (<i><b>sports</b> center, <b>news</b> channel, <b>physics</b> teacher</i>).</div>
                         </div>
                         <div class="np-pro-ex-list">
                             <div class="np-pro-ex-row"><span>🎓 <b style="color: #059669;">university</b> student</span><span class="np-pro-ex-vi">sinh viên đại học</span></div>
