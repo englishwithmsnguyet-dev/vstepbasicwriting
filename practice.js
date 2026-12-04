@@ -2722,7 +2722,7 @@ window.getTopicStatus = function(topicId) {
         return (topicId === 'components' || topicId === 'nouns') ? 'unlocked' : 'locked';
     }
     if (sClass === 'cb219') {
-        return (topicId === 'components' || topicId === 'nouns' || topicId === 'verbs') ? 'unlocked' : 'locked';
+        return ['components', 'nouns', 'pronouns', 'verbs', 'adjectives', 'adverbs'].includes(topicId) ? 'unlocked' : 'locked';
     }
     if (typeof topicsData !== 'undefined') {
         const t1 = topicsData.find(t => t.id === topicId);
@@ -2920,10 +2920,10 @@ window.switchSelfTopic = function(topicId) {
             'components': [...allPasses, 'cb219', 'cb220'],
             'structures': allPasses,
             'nouns': [...fullPasses, 'cb213', 'cb219', 'cb220'],
-            'pronouns': [...fullPasses, 'cb213'],
+            'pronouns': [...fullPasses, 'cb213', 'cb219'],
             'verbs': [...fullPasses, 'cb213', 'cb219'],
-            'adjectives': [...fullPasses, 'cb213'],
-            'adverbs': [...fullPasses, 'cb213'],
+            'adjectives': [...fullPasses, 'cb213', 'cb219'],
+            'adverbs': [...fullPasses, 'cb213', 'cb219'],
             'prepositions': [...fullPasses, 'cb213'],
             'conjunctions': fullPasses
         };
@@ -2957,7 +2957,7 @@ window.switchSelfTopic = function(topicId) {
             if (enteredPass === 'cb220') {
                 alert('❌ Lớp CB220 chỉ được mở khóa đến Thành phần câu và Danh từ. Bài tập này chưa được mở!');
             } else if (enteredPass === 'cb219') {
-                alert('❌ Lớp CB219 chỉ được mở khóa đến Thành phần câu, Danh từ và Động từ. Bài tập này chưa được mở!');
+                alert('❌ Lớp CB219 chỉ được mở khóa đến Thành phần câu và Từ loại tới Trạng từ (Danh từ, Đại từ, Động từ, Tính từ, Trạng từ). Bài tập này chưa được mở!');
             } else {
                 alert('❌ Mật khẩu không đúng!');
             }

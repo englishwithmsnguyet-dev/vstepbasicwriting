@@ -777,12 +777,13 @@ window.applyClassPermissions = function(classCheck, nameCheck) {
         if (typeof topicsData !== 'undefined') topicsData.forEach(t => t.status = 'unlocked');
         if (typeof chapter2TopicsData !== 'undefined') chapter2TopicsData.forEach(t => t.status = 'unlocked');
     } else if (sClass === 'cb219') {
-        // CB219: Mở 'components' (Các thành phần câu), 'nouns' (Danh từ) và 'verbs' (Động từ)
+        // CB219: Mở 'components' (Các thành phần câu) và Chương 2 từ Danh từ tới Trạng từ
         if (typeof topicsData !== 'undefined') {
             topicsData.forEach(t => t.status = (t.id === 'components') ? 'unlocked' : 'locked');
         }
         if (typeof chapter2TopicsData !== 'undefined') {
-            chapter2TopicsData.forEach(t => t.status = (t.id === 'nouns' || t.id === 'verbs') ? 'unlocked' : 'locked');
+            const cb219Ch2 = ['nouns', 'pronouns', 'verbs', 'adjectives', 'adverbs'];
+            chapter2TopicsData.forEach(t => t.status = cb219Ch2.includes(t.id) ? 'unlocked' : 'locked');
         }
     } else if (sClass === 'cb220') {
         // CB220: Mở 'components' (Các thành phần câu) và 'nouns' (Danh từ)
@@ -2687,10 +2688,10 @@ window.openTopic = function(topicId, status) {
             'components': [...allPasses, 'cb219', 'cb220'],
             'structures': allPasses,
             'nouns': [...fullPasses, 'cb213', 'cb219', 'cb220'],
-            'pronouns': [...fullPasses, 'cb213'],
+            'pronouns': [...fullPasses, 'cb213', 'cb219'],
             'verbs': [...fullPasses, 'cb213', 'cb219'],
-            'adjectives': [...fullPasses, 'cb213'],
-            'adverbs': [...fullPasses, 'cb213'],
+            'adjectives': [...fullPasses, 'cb213', 'cb219'],
+            'adverbs': [...fullPasses, 'cb213', 'cb219'],
             'prepositions': [...fullPasses, 'cb213'],
             'conjunctions': fullPasses
         };
@@ -2744,7 +2745,7 @@ window.openTopic = function(topicId, status) {
             if (enteredPass === 'cb220') {
                 alert('❌ Lớp CB220 chỉ được mở khóa đến Thành phần câu và Danh từ. Chủ điểm này chưa được mở!');
             } else if (enteredPass === 'cb219') {
-                alert('❌ Lớp CB219 chỉ được mở khóa đến Thành phần câu, Danh từ và Động từ. Chủ điểm này chưa được mở!');
+                alert('❌ Lớp CB219 chỉ được mở khóa đến Thành phần câu và Từ loại tới Trạng từ (Danh từ, Đại từ, Động từ, Tính từ, Trạng từ). Chủ điểm này chưa được mở!');
             } else {
                 alert('Mật khẩu không đúng!');
             }
@@ -3326,7 +3327,7 @@ window.saveStudentInfo = function() {
     const infoEl = document.getElementById('student-info-display');
     if (infoEl) infoEl.textContent = `🎓 Học viên: ${name} (${className})`;
 
-    // Phân quyền theo lớp (CB220: mở các thành phần câu; CB219: mở thành phần câu + danh từ; B2/Master: mở hết)
+    // Phân quyền theo lớp (CB220: thành phần câu + danh từ; CB219: thành phần câu + từ loại tới trạng từ; Master: mở hết)
     if (typeof window.applyClassPermissions === 'function') {
         window.applyClassPermissions(className, name);
     }
