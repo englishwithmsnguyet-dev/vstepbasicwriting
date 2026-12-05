@@ -5727,6 +5727,21 @@ window.showExerciseResult = function(score, total, title) {
     `;
     
     resultModal.style.display = 'flex';
+    try {
+        if (window.VstepAccessTracker && total > 0) {
+            const pct = Math.round((score / total) * 100);
+            const cleanTitle = String(title || 'Bài tập Basic Writing').replace(/^KẾT QUẢ\s*:?\s*/i, '').trim() || 'Basic Writing';
+            window.VstepAccessTracker.setContent(cleanTitle);
+            window.VstepAccessTracker.setResult(`${cleanTitle}: ${score}/${total} (${pct}%)`);
+            window.VstepAccessTracker.submitWork({
+                submissionId: 'bw_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+                skillType: 'WRITING - BASIC',
+                topic: cleanTitle,
+                result: `${score}/${total} (${pct}%)`,
+                workText: `Hoàn thành bài tập: ${cleanTitle}\nKết quả: ${score}/${total} câu đúng (${pct}%)\nĐánh giá: ${message}`
+            });
+        }
+    } catch (_) {}
     setTimeout(() => {
         resultModal.style.opacity = '1';
         resultModal.firstElementChild.style.transform = 'scale(1)';
