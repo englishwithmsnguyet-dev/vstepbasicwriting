@@ -5403,7 +5403,7 @@ window.renderNounsDetail = function(activeTab = 'theory') {
                                         </div>
                                     </div>
                                 ` : ''}
-                                <input type="text" 
+                                <input type="text" id="noun_trans_extra3_${idx}" 
                                     value="${window.nounsAnswersExtra3[idx] || ''}"
                                     oninput="window.nounsAnswersExtra3[${idx}] = this.value; window.saveProgress(true); document.getElementById('transexp_extra3_${idx}').style.display = 'none';"
                                     placeholder="Nhập câu trả lời bằng tiếng Anh (nhớ có dấu chấm ở cuối câu)..."
@@ -12078,4 +12078,65 @@ window.submitConjunctionsExtra2 = function() {
         return;
     }
     window.showExerciseResult(correctCount, conjunctionsPracticeExtra2.length, "KẾT QUẢ BÀI 2 (DỊCH CÂU NÂNG CAO)");
+};
+
+// ============================================================================
+// TEACHER MODE LIVE: CUNG CẤP ĐÁP ÁN ĐẦY ĐỦ CHO TỪNG CÂU HỎI KHI CÔ BẬT LIVE
+// ============================================================================
+window.VstepGetLiveAnswerKey = function(inputId) {
+    if (!inputId) return null;
+    const m = String(inputId).match(/^(.+)_(\d+)$/);
+    if (!m) return null;
+    const prefix = m[1];
+    const idx = parseInt(m[2], 10);
+    if (isNaN(idx) || idx < 0) return null;
+
+    const map = {
+        'correction_input': () => (typeof nounsPracticeBook2Data !== 'undefined' && nounsPracticeBook2Data[idx]) ? nounsPracticeBook2Data[idx] : null,
+        'noun_trans_book3': () => (typeof nounsPracticeBook3Data !== 'undefined' && nounsPracticeBook3Data[idx]) ? nounsPracticeBook3Data[idx] : null,
+        'noun_trans_extra2': () => (typeof nounsPracticeExtra2Data !== 'undefined' && nounsPracticeExtra2Data[idx]) ? nounsPracticeExtra2Data[idx] : null,
+        'noun_trans_extra3': () => (typeof nounsPracticeExtra3Data !== 'undefined' && nounsPracticeExtra3Data[idx]) ? nounsPracticeExtra3Data[idx] : null,
+        'pro_extra2_input': () => (typeof pronounsPracticeExtra2Data !== 'undefined' && pronounsPracticeExtra2Data[idx]) ? pronounsPracticeExtra2Data[idx] : null,
+        'verb_input2': () => (typeof verbsPractice2Data !== 'undefined' && verbsPractice2Data[idx]) ? verbsPractice2Data[idx] : null,
+        'verb_trans1': () => (typeof verbsPracticeBook1 !== 'undefined' && verbsPracticeBook1[idx]) ? verbsPracticeBook1[idx] : null,
+        'verb_trans2': () => (typeof verbsPracticeBook2 !== 'undefined' && verbsPracticeBook2[idx]) ? verbsPracticeBook2[idx] : null,
+        'verb_trans3': () => (typeof verbsPracticeBook3 !== 'undefined' && verbsPracticeBook3[idx]) ? verbsPracticeBook3[idx] : null,
+        'verb_trans_book4': () => (typeof verbsPracticeBook4 !== 'undefined' && verbsPracticeBook4[idx]) ? verbsPracticeBook4[idx] : null,
+        'verb_trans_extra3': () => (typeof verbsPracticeExtra3Data !== 'undefined' && verbsPracticeExtra3Data[idx]) ? verbsPracticeExtra3Data[idx] : null,
+        'adj_book1': () => (typeof adjectivesPracticeBook1 !== 'undefined' && adjectivesPracticeBook1[idx]) ? adjectivesPracticeBook1[idx] : null,
+        'adj_book2': () => (typeof adjectivesPracticeBook2 !== 'undefined' && adjectivesPracticeBook2[idx]) ? adjectivesPracticeBook2[idx] : null,
+        'adj_extra2': () => (typeof adjectivesPracticeExtra2 !== 'undefined' && adjectivesPracticeExtra2[idx]) ? adjectivesPracticeExtra2[idx] : null,
+        'prep_book1': () => (typeof prepositionsPracticeBook1 !== 'undefined' && prepositionsPracticeBook1[idx]) ? prepositionsPracticeBook1[idx] : null,
+        'prep_book2': () => (typeof prepositionsPracticeBook2 !== 'undefined' && prepositionsPracticeBook2[idx]) ? prepositionsPracticeBook2[idx] : null,
+        'prep_extra2': () => (typeof prepositionsPracticeExtra2 !== 'undefined' && prepositionsPracticeExtra2[idx]) ? prepositionsPracticeExtra2[idx] : null,
+        'prep_extra3': () => (typeof prepositionsPracticeExtra3 !== 'undefined' && prepositionsPracticeExtra3[idx]) ? prepositionsPracticeExtra3[idx] : null,
+        'adv_book1': () => (typeof adverbsPracticeBook1 !== 'undefined' && adverbsPracticeBook1[idx]) ? adverbsPracticeBook1[idx] : null,
+        'adv_book3': () => (typeof adverbsPracticeBook3 !== 'undefined' && adverbsPracticeBook3[idx]) ? adverbsPracticeBook3[idx] : null,
+        'adv_book4': () => (typeof adverbsPracticeBook4 !== 'undefined' && adverbsPracticeBook4[idx]) ? adverbsPracticeBook4[idx] : null,
+        'adv_extra2': () => (typeof adverbsPracticeExtra2 !== 'undefined' && adverbsPracticeExtra2[idx]) ? adverbsPracticeExtra2[idx] : null,
+        'conj_trans_book1': () => (typeof conjunctionsPracticeBook1 !== 'undefined' && conjunctionsPracticeBook1[idx]) ? conjunctionsPracticeBook1[idx] : null,
+        'conj_trans_book2': () => (typeof conjunctionsPracticeBook2 !== 'undefined' && conjunctionsPracticeBook2[idx]) ? conjunctionsPracticeBook2[idx] : null,
+        'conj_trans_extra2': () => (typeof conjunctionsPracticeExtra2 !== 'undefined' && conjunctionsPracticeExtra2[idx]) ? conjunctionsPracticeExtra2[idx] : null
+    };
+
+    const getter = map[prefix];
+    if (!getter) return null;
+    const item = getter();
+    if (!item) return null;
+
+    let list = [];
+    if (Array.isArray(item.a)) list = item.a;
+    else if (typeof item.a === 'string') list = [item.a];
+    else if (Array.isArray(item.answer)) list = item.answer;
+    else if (typeof item.answer === 'string') list = [item.answer];
+    else if (Array.isArray(item.references)) list = item.references;
+    else if (typeof item.correct === 'string') list = [item.correct];
+    else if (typeof item.correction === 'string') list = [item.correction];
+    else if (Array.isArray(item.options) && typeof item.correctIndex === 'number' && item.options[item.correctIndex]) {
+        list = [item.options[item.correctIndex]];
+    }
+
+    list = list.map(x => String(x || '').trim()).filter(Boolean);
+    if (!list.length) return null;
+    return { answers: list, prompt: item.q || item.prompt || item.question || '' };
 };
