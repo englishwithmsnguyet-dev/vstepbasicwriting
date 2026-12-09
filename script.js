@@ -6854,6 +6854,233 @@ window.toggleModalInfographicView = function(view) {
     }
 };
 
+// ==================== VERBS TENSE EXTRA EXERCISES (EX 01 - 05) ====================
+const verbsTenseExercisesData = [
+    {
+        id: 'ex1',
+        code: 'EXERCISE 01',
+        shortTitle: 'PRESENT SIMPLE TENSE',
+        title: 'EXERCISE 01: PRESENT SIMPLE TENSE (Thì Hiện tại đơn)',
+        subtitle: 'Task: Give the correct form of the verbs in brackets.',
+        formula: 'To be: am / is / are · Động từ thường: V(s/es)',
+        accent: '#2563eb',
+        lightBg: '#eff6ff',
+        borderCol: '#bfdbfe',
+        questions: [
+            { before: 'I', verb: 'be', after: 'a university student.', a: ['am', "'m"], display: 'am', exp: 'Chủ ngữ ngôi thứ nhất số ít <b>I</b> đi với động từ to be hiện tại đơn <b>am</b>.' },
+            { before: 'You', verb: 'be', after: 'very friendly.', a: ['are', "'re"], display: 'are', exp: 'Chủ ngữ <b>You</b> luôn đi với động từ to be hiện tại đơn <b>are</b>.' },
+            { before: 'He', verb: 'play', after: 'football every afternoon.', a: ['plays'], display: 'plays', exp: 'Dấu hiệu <i>every afternoon</i> (thói quen) + Chủ ngữ số ít <b>He</b> ➔ thêm <b>-s</b> thành <b>plays</b>.' },
+            { before: 'She', verb: 'go', after: 'to school by bus every day.', a: ['goes'], display: 'goes', exp: 'Dấu hiệu <i>every day</i> + Chủ ngữ số ít <b>She</b>; động từ tận cùng <b>-o</b> ➔ thêm <b>-es</b> thành <b>goes</b>.' },
+            { before: 'We', verb: 'be', after: 'good friends.', a: ['are', "'re"], display: 'are', exp: 'Chủ ngữ số nhiều <b>We</b> đi với to be <b>are</b>.' },
+            { before: 'They', verb: 'study', after: 'English twice a week.', a: ['study'], display: 'study', exp: 'Dấu hiệu <i>twice a week</i> + Chủ ngữ số nhiều <b>They</b> ➔ giữ nguyên động từ <b>study</b>.' },
+            { before: 'My father', verb: 'work', after: 'in a hospital.', a: ['works'], display: 'works', exp: 'Chủ ngữ số ít <b>My father</b> (= He) diễn tả nghề nghiệp hiện tại ➔ thêm <b>-s</b> thành <b>works</b>.' },
+            { before: 'Lan', verb: 'be', after: 'a hardworking student.', a: ['is', "'s"], display: 'is', exp: 'Chủ ngữ số ít <b>Lan</b> (= She) đi với to be <b>is</b>.' },
+            { before: 'Tom and Peter', verb: 'play', after: 'badminton every weekend.', a: ['play'], display: 'play', exp: 'Chủ ngữ số nhiều <b>Tom and Peter</b> (= They) + <i>every weekend</i> ➔ giữ nguyên <b>play</b>.' },
+            { before: 'My mother', verb: 'cook', after: 'dinner every evening.', a: ['cooks'], display: 'cooks', exp: 'Chủ ngữ số ít <b>My mother</b> (= She) + <i>every evening</i> ➔ thêm <b>-s</b> thành <b>cooks</b>.' },
+            { before: 'Water', verb: 'be', after: 'essential for human life.', a: ['is', "'s"], display: 'is', exp: '<b>Water</b> là danh từ không đếm được (luôn chia số ít) + chân lý hiển nhiên ➔ dùng <b>is</b>.' },
+            { before: 'The information', verb: 'be', after: 'useful for students.', a: ['is', "'s"], display: 'is', exp: '<b>Information</b> là danh từ không đếm được (chia số ít) ➔ dùng <b>is</b>.' },
+            { before: 'Rice', verb: 'grow', after: 'well in the Mekong Delta.', a: ['grows'], display: 'grows', exp: '<b>Rice</b> là danh từ không đếm được (chia số ít) + sự thật hiển nhiên ➔ thêm <b>-s</b> thành <b>grows</b>.' },
+            { before: 'The children', verb: 'be', after: 'happy at school.', a: ['are'], display: 'are', exp: '<b>The children</b> là danh từ số nhiều bất quy tắc (số ít là <i>child</i>) ➔ dùng <b>are</b>.' },
+            { before: 'Mathematics', verb: 'be', after: 'my favourite subject.', a: ['is', "'s"], display: 'is', exp: '<b>Mathematics</b> là tên môn học (tận cùng -s nhưng luôn chia số ít) ➔ dùng <b>is</b>.' }
+        ]
+    },
+    {
+        id: 'ex2',
+        code: 'EXERCISE 02',
+        shortTitle: 'PRESENT CONTINUOUS TENSE',
+        title: 'EXERCISE 02: PRESENT CONTINUOUS TENSE (Thì Hiện tại tiếp diễn)',
+        subtitle: 'Task: Give the correct form of the verbs in brackets.',
+        formula: 'S + am / is / are + V-ing',
+        accent: '#0d9488',
+        lightBg: '#f0fdfa',
+        borderCol: '#99f6e4',
+        questions: [
+            { before: 'My sister', verb: 'read', after: 'a book in her bedroom now.', a: ['is reading', "'s reading"], display: 'is reading', exp: 'Dấu hiệu <i>now</i> + Chủ ngữ số ít <b>My sister</b> ➔ <b>is reading</b>.' },
+            { before: 'The students', verb: 'prepare', after: 'for their English examination at the moment.', a: ['are preparing'], display: 'are preparing', exp: 'Dấu hiệu <i>at the moment</i> + Chủ ngữ số nhiều <b>The students</b>; bỏ <i>-e</i> trước <i>-ing</i> ➔ <b>are preparing</b>.' },
+            { before: 'Everybody', verb: 'wait', after: 'for the teacher right now.', a: ['is waiting', "'s waiting"], display: 'is waiting', exp: 'Đại từ bất định <b>Everybody</b> luôn chia số ít + <i>right now</i> ➔ <b>is waiting</b>.' },
+            { before: 'I', verb: 'do', after: 'my homework at present.', a: ['am doing', "'m doing"], display: 'am doing', exp: 'Dấu hiệu <i>at present</i> + Chủ ngữ <b>I</b> ➔ <b>am doing</b>.' },
+            { before: 'Mr. Brown', verb: 'teach', after: 'a new lesson now.', a: ['is teaching', "'s teaching"], display: 'is teaching', exp: 'Dấu hiệu <i>now</i> + Chủ ngữ số ít <b>Mr. Brown</b> ➔ <b>is teaching</b>.' },
+            { before: 'The children', verb: 'play', after: 'in the garden at the moment.', a: ['are playing'], display: 'are playing', exp: '<b>The children</b> (số nhiều) + <i>at the moment</i> ➔ <b>are playing</b>.' },
+            { before: 'My parents', verb: 'watch', after: 'a documentary on TV now.', a: ['are watching'], display: 'are watching', exp: '<b>My parents</b> (số nhiều) + <i>now</i> ➔ <b>are watching</b>.' },
+            { before: 'The baby', verb: 'sleep', after: 'in the bedroom.', a: ['is sleeping', "'s sleeping"], display: 'is sleeping', exp: 'Chủ ngữ số ít <b>The baby</b>, hành động đang diễn ra ➔ <b>is sleeping</b>.' },
+            { before: 'Several workers', verb: 'repair', after: 'the road near my house.', a: ['are repairing'], display: 'are repairing', exp: '<b>Several workers</b> (số nhiều) ➔ <b>are repairing</b>.' },
+            { before: 'The weather', verb: 'get', after: 'colder these days.', a: ['is getting', "'s getting"], display: 'is getting', exp: '<b>The weather</b> (không đếm được, số ít) + <i>these days</i> (sự thay đổi); <i>get</i> gấp đôi <b>t</b> ➔ <b>is getting</b>.' },
+            { before: 'You', verb: 'make', after: 'too much noise right now.', a: ['are making', "'re making"], display: 'are making', exp: 'Chủ ngữ <b>You</b> + <i>right now</i>; bỏ <i>-e</i> của <i>make</i> ➔ <b>are making</b>.' },
+            { before: 'The police', verb: 'look', after: 'for the missing child.', a: ['are looking'], display: 'are looking', exp: '<b>The police</b> là danh từ tập hợp luôn chia <b>số nhiều</b> ➔ <b>are looking</b>.' },
+            { before: 'One of my classmates', verb: 'take', after: 'an online English course this month.', a: ['is taking', "'s taking"], display: 'is taking', exp: '<b>One of + N(s)</b> luôn chia <b>số ít</b> (theo <i>One</i>) + <i>this month</i>; bỏ <i>-e</i> ➔ <b>is taking</b>.' },
+            { before: 'The cat', verb: 'sit', after: 'under the table.', a: ['is sitting', "'s sitting"], display: 'is sitting', exp: 'Chủ ngữ số ít <b>The cat</b>; <i>sit</i> (phụ âm–nguyên âm–phụ âm) gấp đôi <b>t</b> ➔ <b>is sitting</b>.' },
+            { before: 'Both of my brothers', verb: 'study', after: 'abroad this year.', a: ['are studying'], display: 'are studying', exp: '<b>Both of + N(s)</b> luôn chia <b>số nhiều</b> + <i>this year</i> ➔ <b>are studying</b>.' }
+        ]
+    },
+    {
+        id: 'ex3',
+        code: 'EXERCISE 03',
+        shortTitle: 'SIMPLE PAST TENSE',
+        title: 'EXERCISE 03: SIMPLE PAST TENSE (Thì Quá khứ đơn)',
+        subtitle: 'Task: Give the correct form of the verbs in brackets.',
+        formula: 'To be: was / were · Động từ thường: V2 / V-ed',
+        accent: '#d97706',
+        lightBg: '#fffbeb',
+        borderCol: '#fde68a',
+        questions: [
+            { before: 'I', verb: 'visit', after: 'my grandparents last weekend.', a: ['visited'], display: 'visited', exp: 'Dấu hiệu <i>last weekend</i> (quá khứ); <i>visit</i> có quy tắc ➔ thêm <b>-ed</b> thành <b>visited</b>.' },
+            { before: 'She', verb: 'be', after: 'very happy yesterday.', a: ['was'], display: 'was', exp: 'Dấu hiệu <i>yesterday</i> + Chủ ngữ số ít <b>She</b> ➔ to be quá khứ là <b>was</b>.' },
+            { before: 'He', verb: 'go', after: 'to school by bus this morning.', a: ['went'], display: 'went', exp: 'Dấu hiệu <i>this morning</i> (đã xảy ra); động từ bất quy tắc: <i>go</i> ➔ <b>went</b>.' },
+            { before: 'They', verb: 'play', after: 'football after school yesterday.', a: ['played'], display: 'played', exp: 'Dấu hiệu <i>yesterday</i>; <i>play</i> tận cùng nguyên âm + <i>y</i> ➔ giữ <i>y</i> thêm <b>-ed</b> thành <b>played</b>.' },
+            { before: 'We', verb: 'be', after: 'at the library last Sunday.', a: ['were'], display: 'were', exp: 'Dấu hiệu <i>last Sunday</i> + Chủ ngữ số nhiều <b>We</b> ➔ to be quá khứ là <b>were</b>.' },
+            { before: 'My father', verb: 'buy', after: 'a new car last month.', a: ['bought'], display: 'bought', exp: 'Dấu hiệu <i>last month</i>; động từ bất quy tắc: <i>buy</i> ➔ <b>bought</b>.' },
+            { before: 'Lan', verb: 'study', after: 'English last night.', a: ['studied'], display: 'studied', exp: 'Dấu hiệu <i>last night</i>; <i>study</i> tận cùng phụ âm + <i>y</i> ➔ đổi <i>y</i> thành <b>ied</b>: <b>studied</b>.' },
+            { before: 'Tom and Peter', verb: 'watch', after: 'a movie yesterday evening.', a: ['watched'], display: 'watched', exp: 'Dấu hiệu <i>yesterday evening</i>; <i>watch</i> có quy tắc ➔ <b>watched</b>.' },
+            { before: 'The children', verb: 'be', after: 'excited about the school trip.', a: ['were'], display: 'were', exp: '<b>The children</b> là danh từ số nhiều ➔ to be quá khứ là <b>were</b>.' },
+            { before: 'My mother', verb: 'cook', after: 'a delicious meal yesterday.', a: ['cooked'], display: 'cooked', exp: 'Dấu hiệu <i>yesterday</i>; <i>cook</i> có quy tắc ➔ <b>cooked</b>.' },
+            { before: 'Water', verb: 'be', after: 'very cold this morning.', a: ['was'], display: 'was', exp: '<b>Water</b> (không đếm được, số ít) + <i>this morning</i> ➔ <b>was</b>.' },
+            { before: 'The weather', verb: 'be', after: 'sunny last weekend.', a: ['was'], display: 'was', exp: '<b>The weather</b> (không đếm được, số ít) + <i>last weekend</i> ➔ <b>was</b>.' },
+            { before: 'He', verb: 'stop', after: 'working at 5 p.m. yesterday.', a: ['stopped'], display: 'stopped', exp: 'Dấu hiệu <i>yesterday</i>; <i>stop</i> (1 âm tiết, 1 nguyên âm + 1 phụ âm) gấp đôi <b>p</b> ➔ <b>stopped</b>.' },
+            { before: 'My friends', verb: 'have', after: 'a party last Saturday.', a: ['had'], display: 'had', exp: 'Dấu hiệu <i>last Saturday</i>; động từ bất quy tắc: <i>have</i> ➔ <b>had</b>.' },
+            { before: 'The students', verb: 'write', after: 'an English test two days ago.', a: ['wrote'], display: 'wrote', exp: 'Dấu hiệu <i>two days ago</i>; động từ bất quy tắc: <i>write</i> ➔ <b>wrote</b>.' }
+        ]
+    },
+    {
+        id: 'ex4',
+        code: 'EXERCISE 04',
+        shortTitle: 'PRESENT PERFECT TENSE',
+        title: 'EXERCISE 04: PRESENT PERFECT TENSE (Thì Hiện tại hoàn thành)',
+        subtitle: 'Task: Give the correct form of the verbs in brackets.',
+        formula: 'S + have / has + V3 / V-ed',
+        accent: '#7c3aed',
+        lightBg: '#f5f3ff',
+        borderCol: '#ddd6fe',
+        questions: [
+            { before: 'My best friend', verb: 'travel', after: 'to Singapore twice.', a: ['has travelled', 'has traveled', "'s travelled", "'s traveled"], display: 'has travelled / has traveled', exp: 'Dấu hiệu <i>twice</i> (số lần trải nghiệm) + Chủ ngữ số ít <b>My best friend</b> ➔ <b>has travelled</b> (Anh-Anh) hoặc <b>has traveled</b> (Anh-Mỹ).' },
+            { before: 'The teachers', verb: 'prepare', after: 'the final examination.', a: ['have prepared'], display: 'have prepared', exp: 'Chủ ngữ số nhiều <b>The teachers</b> ➔ <b>have prepared</b>.' },
+            { before: 'Everybody', verb: 'enjoy', after: 'the school festival.', a: ['has enjoyed', "'s enjoyed"], display: 'has enjoyed', exp: 'Đại từ bất định <b>Everybody</b> luôn chia số ít ➔ <b>has enjoyed</b>.' },
+            { before: 'My younger sister', verb: 'learn', after: 'how to play the piano for two years.', a: ['has learned', 'has learnt', "'s learned", "'s learnt"], display: 'has learned / has learnt', exp: 'Dấu hiệu <i>for two years</i> + Chủ ngữ số ít <b>My younger sister</b> ➔ <b>has learned</b> (hoặc <b>has learnt</b>).' },
+            { before: 'Several students', verb: 'take', after: 'part in the English-speaking contest.', a: ['have taken'], display: 'have taken', exp: 'Chủ ngữ số nhiều <b>Several students</b> + V3 bất quy tắc (<i>take – took – taken</i>) ➔ <b>have taken</b>.' },
+            { before: 'The company', verb: 'open', after: 'three new branches this year.', a: ['has opened', "'s opened"], display: 'has opened', exp: 'Dấu hiệu <i>this year</i> + Chủ ngữ số ít <b>The company</b> ➔ <b>has opened</b>.' },
+            { before: 'Nobody', verb: 'tell', after: 'me about the meeting.', a: ['has told', "'s told"], display: 'has told', exp: 'Đại từ bất định <b>Nobody</b> luôn chia số ít + V3 bất quy tắc (<i>tell – told – told</i>) ➔ <b>has told</b>.' },
+            { before: 'Our neighbours', verb: 'move', after: 'to a new house recently.', a: ['have moved'], display: 'have moved', exp: 'Dấu hiệu <i>recently</i> + Chủ ngữ số nhiều <b>Our neighbours</b> ➔ <b>have moved</b>.' },
+            { before: 'The baby', verb: 'sleep', after: 'for three hours.', a: ['has slept', "'s slept"], display: 'has slept', exp: 'Dấu hiệu <i>for three hours</i> + Chủ ngữ số ít <b>The baby</b> + V3 (<i>sleep – slept – slept</i>) ➔ <b>has slept</b>.' },
+            { before: 'Both of my brothers', verb: 'graduate', after: 'from university.', a: ['have graduated'], display: 'have graduated', exp: '<b>Both of + N(s)</b> luôn chia số nhiều ➔ <b>have graduated</b>.' },
+            { before: 'The news', verb: 'make', after: 'many people worried.', a: ['has made', "'s made"], display: 'has made', exp: '<b>The news</b> là danh từ không đếm được (tận cùng -s nhưng luôn chia số ít) + V3 (<i>make – made – made</i>) ➔ <b>has made</b>.' },
+            { before: 'A lot of money', verb: 'be', after: 'spent on education.', a: ['has been', "'s been"], display: 'has been', exp: '<b>Money</b> không đếm được ➔ <i>A lot of money</i> chia số ít + bị động HTHT (<i>has been + V3</i>) ➔ <b>has been</b>.' },
+            { before: 'One of my classmates', verb: 'win', after: 'the first prize.', a: ['has won', "'s won"], display: 'has won', exp: '<b>One of + N(s)</b> luôn chia số ít + V3 bất quy tắc (<i>win – won – won</i>) ➔ <b>has won</b>.' },
+            { before: 'The staff', verb: 'complete', after: 'the project successfully.', a: ['have completed', 'has completed'], display: 'have completed / has completed', exp: '<b>The staff</b> là danh từ tập hợp: dùng <b>have completed</b> (nhấn mạnh các nhân viên - Anh-Anh) hoặc <b>has completed</b> (xem như 1 tập thể - Anh-Mỹ) đều đúng.' },
+            { before: 'This restaurant', verb: 'become', after: 'very popular in recent years.', a: ['has become', "'s become"], display: 'has become', exp: 'Dấu hiệu <i>in recent years</i> + Chủ ngữ số ít <b>This restaurant</b> + V3 bất quy tắc (<i>become – became – become</i>) ➔ <b>has become</b>.' }
+        ]
+    },
+    {
+        id: 'ex5',
+        code: 'EXERCISE 05',
+        shortTitle: 'SIMPLE FUTURE TENSE',
+        title: 'EXERCISE 05: SIMPLE FUTURE TENSE (Thì Tương lai đơn)',
+        subtitle: 'Task: Give the correct form of the verbs in brackets.',
+        formula: 'S + will + Vo (nguyên mẫu không TO — mọi ngôi đều dùng will)',
+        accent: '#059669',
+        lightBg: '#ecfdf5',
+        borderCol: '#a7f3d0',
+        questions: [
+            { before: 'I', verb: 'visit', after: 'my grandparents next weekend.', a: ['will visit', "'ll visit"], display: 'will visit', exp: 'Dấu hiệu <i>next weekend</i> ➔ Tương lai đơn: <b>will + Vo</b> = <b>will visit</b>.' },
+            { before: 'Sarah', verb: 'be', after: 'a good doctor in the future.', a: ['will be', "'ll be"], display: 'will be', exp: 'Dấu hiệu <i>in the future</i>; sau <i>will</i> giữ nguyên mẫu <b>be</b> ➔ <b>will be</b>.' },
+            { before: 'The students', verb: 'take', after: 'their final examination next month.', a: ['will take'], display: 'will take', exp: 'Dấu hiệu <i>next month</i> ➔ <b>will + take</b> = <b>will take</b>.' },
+            { before: 'My younger brother', verb: 'buy', after: 'a new bicycle next week.', a: ['will buy'], display: 'will buy', exp: 'Dấu hiệu <i>next week</i> ➔ <b>will + buy</b> = <b>will buy</b>.' },
+            { before: 'We', verb: 'have', after: 'a picnic this Sunday.', a: ['will have', "'ll have"], display: 'will have', exp: 'Dấu hiệu <i>this Sunday</i> (tương lai gần) ➔ <b>will + have</b> = <b>will have</b>.' },
+            { before: 'Everybody', verb: 'enjoy', after: 'the school trip.', a: ['will enjoy'], display: 'will enjoy', exp: 'Thì Tương lai đơn không phụ thuộc ngôi số ít/nhiều ➔ <b>will enjoy</b>.' },
+            { before: 'The weather', verb: 'be', after: 'sunny tomorrow.', a: ['will be'], display: 'will be', exp: 'Dấu hiệu <i>tomorrow</i> + dự đoán thời tiết ➔ <b>will be</b>.' },
+            { before: 'Several companies', verb: 'open', after: 'new branches next year.', a: ['will open'], display: 'will open', exp: 'Dấu hiệu <i>next year</i> ➔ <b>will + open</b> = <b>will open</b>.' },
+            { before: 'My parents', verb: 'travel', after: 'to Da Nang next summer.', a: ['will travel'], display: 'will travel', exp: 'Dấu hiệu <i>next summer</i> ➔ <b>will + travel</b> = <b>will travel</b>.' },
+            { before: 'Nobody', verb: 'forget', after: 'this wonderful experience.', a: ['will forget'], display: 'will forget', exp: 'Dự đoán trong tương lai với <i>Nobody</i> ➔ <b>will forget</b>.' },
+            { before: 'The information', verb: 'help', after: 'us make a better decision.', a: ['will help'], display: 'will help', exp: 'Dự đoán kết quả trong tương lai ➔ <b>will + Vo</b> = <b>will help</b> (không thêm -s sau <i>will</i>).' },
+            { before: 'One of my classmates', verb: 'join', after: 'the English club next semester.', a: ['will join'], display: 'will join', exp: 'Dấu hiệu <i>next semester</i> ➔ <b>will + join</b> = <b>will join</b>.' },
+            { before: 'Both of the children', verb: 'receive', after: 'gifts on their birthdays.', a: ['will receive'], display: 'will receive', exp: 'Sự việc sẽ xảy ra trong tương lai ➔ <b>will + receive</b> = <b>will receive</b>.' },
+            { before: 'The police', verb: 'investigate', after: 'the case tomorrow.', a: ['will investigate'], display: 'will investigate', exp: 'Dấu hiệu <i>tomorrow</i> ➔ <b>will + investigate</b> = <b>will investigate</b>.' },
+            { before: 'This new shopping centre', verb: 'attract', after: 'many customers.', a: ['will attract'], display: 'will attract', exp: 'Dự đoán tương lai ➔ <b>will + attract</b> = <b>will attract</b> (không thêm -s sau <i>will</i>).' }
+        ]
+    }
+];
+
+window.checkVerbsTenseExercise = function(exIdx) {
+    const ex = verbsTenseExercisesData[exIdx];
+    if (!ex) return;
+    if (!window.verbsTenseAnswers) window.verbsTenseAnswers = {};
+    if (!window.verbsTenseAnswers[ex.id]) window.verbsTenseAnswers[ex.id] = new Array(ex.questions.length).fill('');
+
+    let correctCount = 0;
+    ex.questions.forEach((q, idx) => {
+        const inputEl = document.getElementById(`vt_${ex.id}_${idx}`);
+        const expEl = document.getElementById(`vt_exp_${ex.id}_${idx}`);
+        const rawVal = inputEl ? inputEl.value : (window.verbsTenseAnswers[ex.id][idx] || '');
+        window.verbsTenseAnswers[ex.id][idx] = rawVal;
+        const normalized = rawVal.trim().toLowerCase().replace(/\s+/g, ' ');
+        const isCorrect = q.a.some(ans => ans.toLowerCase() === normalized);
+
+        if (isCorrect) {
+            correctCount++;
+            if (inputEl) {
+                inputEl.style.borderColor = '#16a34a';
+                inputEl.style.background = '#f0fdf4';
+                inputEl.style.color = '#166534';
+            }
+            if (expEl) {
+                expEl.style.display = 'block';
+                expEl.style.background = '#f0fdf4';
+                expEl.style.borderLeft = '4px solid #16a34a';
+                expEl.style.color = '#14532d';
+                expEl.innerHTML = `✅ <b>Chính xác!</b> Đáp án: <b>${q.display}</b> — ${q.exp}`;
+            }
+        } else {
+            if (inputEl) {
+                inputEl.style.borderColor = '#dc2626';
+                inputEl.style.background = '#fef2f2';
+                inputEl.style.color = '#991b1b';
+            }
+            if (expEl) {
+                expEl.style.display = 'block';
+                expEl.style.background = '#fef2f2';
+                expEl.style.borderLeft = '4px solid #dc2626';
+                expEl.style.color = '#7f1d1d';
+                const userNote = normalized ? `Bạn nhập: <i>"${rawVal.trim()}"</i> · ` : '<i>(Chưa điền)</i> · ';
+                expEl.innerHTML = `❌ <b>Chưa đúng!</b> ${userNote}Đáp án đúng: <b style="color: #047857; background: #d1fae5; padding: 1px 7px; border-radius: 5px;">${q.display}</b><br><span style="color: #334155; display: inline-block; margin-top: 4px;">💡 <b>Giải thích:</b> ${q.exp}</span>`;
+            }
+        }
+    });
+
+    const scoreBox = document.getElementById(`vt_score_${ex.id}`);
+    if (scoreBox) {
+        const pct = Math.round((correctCount / ex.questions.length) * 100);
+        const passed = pct >= 80;
+        scoreBox.style.display = 'flex';
+        scoreBox.style.background = passed ? '#ecfdf5' : '#fffbeb';
+        scoreBox.style.borderColor = passed ? '#34d399' : '#fcd34d';
+        scoreBox.style.color = passed ? '#065f46' : '#92400e';
+        scoreBox.innerHTML = `<span>${passed ? '🎉' : '📝'} <b>Kết quả ${ex.code}:</b> Đúng <b>${correctCount}/${ex.questions.length}</b> câu (${pct}%)</span><span style="font-size: 0.9rem; font-weight: 600;">${passed ? 'Xuất sắc! Tiếp tục phát huy nhé!' : 'Xem lại các câu màu đỏ và giải thích bên trên nhé!'}</span>`;
+    }
+    if (typeof window.saveProgress === 'function') window.saveProgress(true);
+    if (typeof window.showExerciseResult === 'function') {
+        window.showExerciseResult(correctCount, ex.questions.length, `KẾT QUẢ ${ex.code}: ${ex.shortTitle}`);
+    }
+};
+
+window.resetVerbsTenseExercise = function(exIdx) {
+    const ex = verbsTenseExercisesData[exIdx];
+    if (!ex) return;
+    if (!window.verbsTenseAnswers) window.verbsTenseAnswers = {};
+    window.verbsTenseAnswers[ex.id] = new Array(ex.questions.length).fill('');
+    ex.questions.forEach((q, idx) => {
+        const inputEl = document.getElementById(`vt_${ex.id}_${idx}`);
+        const expEl = document.getElementById(`vt_exp_${ex.id}_${idx}`);
+        if (inputEl) {
+            inputEl.value = '';
+            inputEl.style.borderColor = '#cbd5e1';
+            inputEl.style.background = 'white';
+            inputEl.style.color = '#1e293b';
+        }
+        if (expEl) expEl.style.display = 'none';
+    });
+    const scoreBox = document.getElementById(`vt_score_${ex.id}`);
+    if (scoreBox) scoreBox.style.display = 'none';
+    if (typeof window.saveProgress === 'function') window.saveProgress(true);
+};
+
 // ==================== VERBS LOGIC ====================
 window.renderVerbsDetail = function(activeTab = 'theory') {
     const contentWrapper = document.getElementById('content-wrapper');
@@ -6867,6 +7094,12 @@ window.renderVerbsDetail = function(activeTab = 'theory') {
     if (!window.verbsAnswers2) window.verbsAnswers2 = new Array(verbsPractice2Data.length).fill('');
     if (!window.verbsAnswersPara) window.verbsAnswersPara = new Array(verbsPracticeParaData.answers.length).fill('');
     if (!window.verbsAnswersExtra3) window.verbsAnswersExtra3 = new Array(verbsPracticeExtra3Data.length).fill('');
+    if (!window.verbsTenseAnswers) window.verbsTenseAnswers = {};
+    verbsTenseExercisesData.forEach(ex => {
+        if (!window.verbsTenseAnswers[ex.id] || window.verbsTenseAnswers[ex.id].length !== ex.questions.length) {
+            window.verbsTenseAnswers[ex.id] = new Array(ex.questions.length).fill('');
+        }
+    });
 
     const tabsHtml = `
         <div class="tabs-container">
@@ -7117,9 +7350,88 @@ window.renderVerbsDetail = function(activeTab = 'theory') {
                 </div>
             `;
         } else if (activeTab === 'practice_extra') {
+            const tenseJumpPillsHtml = verbsTenseExercisesData.map((ex) => `
+                <button type="button" onclick="document.getElementById('vt_card_${ex.id}')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" style="padding: 8px 15px; border-radius: 999px; border: 2px solid ${ex.borderCol}; background: ${ex.lightBg}; color: ${ex.accent}; font-weight: 800; font-size: 0.9rem; cursor: pointer; transition: all 0.2s;">
+                    ${ex.code}: ${ex.shortTitle.replace(' TENSE', '')}
+                </button>
+            `).join('');
+
+            const verbsTenseCardsHtml = verbsTenseExercisesData.map((ex, exIdx) => {
+                const rowsHtml = ex.questions.map((q, idx) => {
+                    const savedVal = (window.verbsTenseAnswers[ex.id][idx] || '').replace(/"/g, '&quot;');
+                    const nextId = idx + 1 < ex.questions.length ? `vt_${ex.id}_${idx + 1}` : '';
+                    return `
+                    <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 13px 16px;">
+                        <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 1.07rem; line-height: 2; color: #1e293b;">
+                            <span style="background: ${ex.lightBg}; color: ${ex.accent}; border: 1px solid ${ex.borderCol}; min-width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.88rem; flex-shrink: 0;">${idx + 1}</span>
+                            <div style="flex: 1; min-width: 220px;">
+                                <span>${q.before}</span>
+                                <input type="text" id="vt_${ex.id}_${idx}" value="${savedVal}" placeholder="gõ động từ..." autocomplete="off" spellcheck="false"
+                                    style="width: 155px; max-width: 100%; padding: 4px 10px; margin: 0 5px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1.02rem; font-weight: 700; color: #1e293b; background: white; outline: none; text-align: center; transition: all 0.2s;"
+                                    onfocus="this.style.borderColor='${ex.accent}'"
+                                    onblur="if(this.style.background === 'white' || !this.style.background) this.style.borderColor='#cbd5e1'"
+                                    oninput="window.verbsTenseAnswers['${ex.id}'][${idx}] = this.value; this.style.background='white'; this.style.color='#1e293b'; this.style.borderColor='${ex.accent}'; const e=document.getElementById('vt_exp_${ex.id}_${idx}'); if(e) e.style.display='none'; if(typeof window.saveProgress==='function') window.saveProgress(true);"
+                                    onkeydown="if(event.key==='Enter'){ event.preventDefault(); ${nextId ? `document.getElementById('${nextId}')?.focus();` : `window.checkVerbsTenseExercise(${exIdx});`} }">
+                                <b style="color: ${ex.accent};">(${q.verb})</b>
+                                <span>${q.after}</span>
+                            </div>
+                        </div>
+                        <div id="vt_exp_${ex.id}_${idx}" style="display: none; margin-top: 10px; margin-left: 38px; padding: 9px 13px; border-radius: 8px; font-size: 0.94rem; line-height: 1.55;"></div>
+                    </div>
+                    `;
+                }).join('');
+
+                return `
+                <div id="vt_card_${ex.id}" style="background: white; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-md); margin-bottom: 28px; border-top: 6px solid ${ex.accent}; scroll-margin-top: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+                        <div>
+                            <span style="display: inline-block; background: ${ex.lightBg}; color: ${ex.accent}; border: 1px solid ${ex.borderCol}; font-weight: 900; font-size: 0.8rem; padding: 3px 11px; border-radius: 999px; margin-bottom: 6px;">⚡ 15 CÂU CHIA ĐỘNG TỪ</span>
+                            <h2 style="color: ${ex.accent}; margin: 0 0 4px 0; font-size: 1.35rem; font-weight: 900;">${ex.title}</h2>
+                            <p style="font-size: 1rem; margin: 0; color: var(--text-muted);">${ex.subtitle}</p>
+                        </div>
+                        <div style="background: ${ex.lightBg}; border: 1.5px dashed ${ex.accent}; color: ${ex.accent}; padding: 7px 13px; border-radius: 10px; font-size: 0.9rem; font-weight: 800;">
+                            📌 ${ex.formula}
+                        </div>
+                    </div>
+
+                    <div style="display: grid; gap: 10px; margin-top: 16px;">
+                        ${rowsHtml}
+                    </div>
+
+                    <div id="vt_score_${ex.id}" style="display: none; margin-top: 18px; padding: 13px 18px; border-radius: 12px; border: 2px solid #34d399; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 1.02rem;"></div>
+
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 22px;">
+                        <button type="button" onclick="window.checkVerbsTenseExercise(${exIdx})" style="padding: 12px 30px; background: ${ex.accent}; color: white; border: none; border-radius: 30px; font-weight: 800; cursor: pointer; font-size: 1.05rem; box-shadow: 0 4px 12px rgba(0,0,0,0.14); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            ✅ KIỂM TRA ${ex.code}
+                        </button>
+                        <button type="button" onclick="window.resetVerbsTenseExercise(${exIdx})" style="padding: 11px 22px; background: white; color: #64748b; border: 2px solid #cbd5e1; border-radius: 30px; font-weight: 700; cursor: pointer; font-size: 0.98rem; transition: all 0.2s;" onmouseover="this.style.borderColor='#94a3b8'; this.style.color='#334155'" onmouseout="this.style.borderColor='#cbd5e1'; this.style.color='#64748b'">
+                            🔄 Làm lại
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
             contentHtml = `
                 <div style="margin-top: 24px; animation: fadeIn 0.3s ease-out;">
-                    <h1 style="color: #6366f1; font-size: 1.8rem; margin-bottom: 24px; text-align: center;">🚀 BÀI TẬP THÊM</h1>
+                    <h1 style="color: #6366f1; font-size: 1.8rem; margin-bottom: 16px; text-align: center;">🚀 BÀI TẬP THÊM</h1>
+
+                    <!-- BỘ 5 BÀI CHIA ĐỘNG TỪ THEO THÌ (EX 01 - 05) -->
+                    <div style="background: linear-gradient(135deg, #eef2ff 0%, #f0fdfa 100%); border: 2px solid #c7d2fe; border-radius: 16px; padding: 16px 18px; margin-bottom: 24px;">
+                        <div style="font-weight: 900; color: #312e81; font-size: 1.05rem; margin-bottom: 10px;">⚡ CHỌN NHANH BÀI LUYỆN CHIA ĐỘNG TỪ THEO 5 THÌ CƠ BẢN (75 CÂU):</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            ${tenseJumpPillsHtml}
+                            <button type="button" onclick="document.getElementById('verbs-extra-more-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" style="padding: 8px 15px; border-radius: 999px; border: 2px solid #e2e8f0; background: white; color: #475569; font-weight: 700; font-size: 0.9rem; cursor: pointer;">
+                                📚 Bài tập nâng cao khác ↓
+                            </button>
+                        </div>
+                    </div>
+
+                    ${verbsTenseCardsHtml}
+
+                    <div id="verbs-extra-more-section" style="margin: 36px 0 20px 0; padding: 10px 16px; background: #f1f5f9; border-left: 5px solid #6366f1; border-radius: 10px; font-weight: 900; color: #334155; font-size: 1.1rem; scroll-margin-top: 20px;">
+                        📚 BÀI TẬP TỔNG HỢP &amp; NÂNG CAO KHÁC
+                    </div>
 
                     <!-- BÀI 1 (OLD 4) -->
                     <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-md); margin-bottom: 32px; border-top: 6px solid #6366f1;">
@@ -8080,6 +8392,7 @@ window.saveProgress = function(silent = false) {
         verbsAnswers1: window.verbsAnswers1,
         verbsAnswers2: window.verbsAnswers2,
         verbsAnswersPara: window.verbsAnswersPara,
+        verbsTenseAnswers: window.verbsTenseAnswers,
         prepositionsAnswers1: window.prepositionsAnswers1,
         prepositionsAnswers2: window.prepositionsAnswers2,
         prepositionsAnswersExtra1: window.prepositionsAnswersExtra1,
@@ -8123,6 +8436,7 @@ window.loadProgress = function() {
         if (state.verbsAnswers1) window.verbsAnswers1 = state.verbsAnswers1;
         if (state.verbsAnswers2) window.verbsAnswers2 = state.verbsAnswers2;
         if (state.verbsAnswersPara) window.verbsAnswersPara = state.verbsAnswersPara;
+        if (state.verbsTenseAnswers) window.verbsTenseAnswers = state.verbsTenseAnswers;
         if (state.prepositionsAnswers1) window.prepositionsAnswers1 = state.prepositionsAnswers1;
         if (state.prepositionsAnswers2) window.prepositionsAnswers2 = state.prepositionsAnswers2;
         if (state.prepositionsAnswersExtra1) window.prepositionsAnswersExtra1 = state.prepositionsAnswersExtra1;
