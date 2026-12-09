@@ -5900,130 +5900,353 @@ window.submitNounsExtra3 = function() {
 // ==================== PRONOUNS LOGIC ====================
 const pronounsTheoryData = [
     {
-        title: '1. Đại từ Nhân xưng (Personal Pronouns)',
+        title: '👥 1. ĐỊNH NGHĨA & BẢNG TỔNG HỢP 5 CỘT ĐẠI TỪ (MASTER TABLE)',
         content: `
-        <div class="form-rich-content">
-            <div class="form-note" style="margin-bottom: 20px;">
-                Đại từ nhân xưng thay thế cho danh từ chỉ người hoặc vật. Tùy vào vị trí trong câu mà chia làm 2 loại: <b>Chủ ngữ (Subject)</b> và <b>Tân ngữ (Object)</b>.
-            </div>
-            
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; text-align: center; font-size: 1.05rem;">
-                <tr style="background: var(--primary-light); color: var(--primary-color);">
-                    <th style="padding: 12px; border: 1px solid var(--border-color);">Ngôi</th>
-                    <th style="padding: 12px; border: 1px solid var(--border-color);">Làm Chủ Ngữ (S)</th>
-                    <th style="padding: 12px; border: 1px solid var(--border-color);">Làm Tân Ngữ (O)</th>
-                </tr>
-                <tr><td style="padding: 10px; border: 1px solid var(--border-color); font-weight: bold;">Ngôi 1 số ít</td><td style="padding: 10px; border: 1px solid var(--border-color);">I</td><td style="padding: 10px; border: 1px solid var(--border-color);">me</td></tr>
-                <tr style="background: #f8fafc;"><td style="padding: 10px; border: 1px solid var(--border-color); font-weight: bold;">Ngôi 1 số nhiều</td><td style="padding: 10px; border: 1px solid var(--border-color);">We</td><td style="padding: 10px; border: 1px solid var(--border-color);">us</td></tr>
-                <tr><td style="padding: 10px; border: 1px solid var(--border-color); font-weight: bold;">Ngôi 2</td><td style="padding: 10px; border: 1px solid var(--border-color);">You</td><td style="padding: 10px; border: 1px solid var(--border-color);">you</td></tr>
-                <tr style="background: #f8fafc;"><td style="padding: 10px; border: 1px solid var(--border-color); font-weight: bold;">Ngôi 3 số ít</td><td style="padding: 10px; border: 1px solid var(--border-color);">He / She / It</td><td style="padding: 10px; border: 1px solid var(--border-color);">him / her / it</td></tr>
-                <tr><td style="padding: 10px; border: 1px solid var(--border-color); font-weight: bold;">Ngôi 3 số nhiều</td><td style="padding: 10px; border: 1px solid var(--border-color);">They</td><td style="padding: 10px; border: 1px solid var(--border-color);">them</td></tr>
-            </table>
-            
-            <div style="background: #eff6ff; border-left: 4px solid #3b82f6; padding: 12px; margin-bottom: 16px; border-radius: 4px;">
-                <b style="color: #1d4ed8;">📍 Vị trí trong câu:</b>
-                <ul style="margin-top: 8px; margin-bottom: 0; padding-left: 20px;">
-                    <li><b>Đại từ Chủ ngữ:</b> Đứng <b>TRƯỚC</b> động từ chính.</li>
-                    <li><b>Đại từ Tân ngữ:</b> Đứng <b>SAU</b> động từ hoặc <b>SAU</b> giới từ (in, on, at, with, about...).</li>
-                </ul>
-            </div>
-            
-            <div class="form-example">
-                <div class="en"><span style="color:var(--primary-color); font-weight:bold;">She</span> likes <span style="color:#10b981; font-weight:bold;">him</span>, but <span style="color:var(--primary-color); font-weight:bold;">he</span> doesn't like <span style="color:#10b981; font-weight:bold;">her</span>.</div>
-                <div class="vn">(Cô ấy thích anh ấy, nhưng anh ấy không thích cô ấy)</div>
-            </div>
-        </div>
-        `
-    },
-    {
-        title: '2. Sở hữu (Possessives)',
-        content: `
-        <div class="form-rich-content">
-            <div class="form-note" style="margin-bottom: 20px;">
-                Dùng để chỉ sự sở hữu. Có 2 dạng dễ nhầm lẫn là <b>Tính từ sở hữu (Possessive Adjectives)</b> và <b>Đại từ sở hữu (Possessive Pronouns)</b>.
-            </div>
-            
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; text-align: center; font-size: 1.05rem;">
-                <tr style="background: var(--primary-light); color: var(--primary-color);">
-                    <th style="padding: 12px; border: 1px solid var(--border-color);">Tính từ sở hữu (+ Danh từ)</th>
-                    <th style="padding: 12px; border: 1px solid var(--border-color);">Đại từ sở hữu (Không cần Danh từ)</th>
-                </tr>
-                <tr><td style="padding: 10px; border: 1px solid var(--border-color);">my (của tôi)</td><td style="padding: 10px; border: 1px solid var(--border-color);">mine</td></tr>
-                <tr style="background: #f8fafc;"><td style="padding: 10px; border: 1px solid var(--border-color);">our (của chúng tôi)</td><td style="padding: 10px; border: 1px solid var(--border-color);">ours</td></tr>
-                <tr><td style="padding: 10px; border: 1px solid var(--border-color);">your (của bạn)</td><td style="padding: 10px; border: 1px solid var(--border-color);">yours</td></tr>
-                <tr style="background: #f8fafc;"><td style="padding: 10px; border: 1px solid var(--border-color);">his / her / its</td><td style="padding: 10px; border: 1px solid var(--border-color);">his / hers / its</td></tr>
-                <tr><td style="padding: 10px; border: 1px solid var(--border-color);">their (của họ)</td><td style="padding: 10px; border: 1px solid var(--border-color);">theirs</td></tr>
-            </table>
-            
-            <div style="background: #fffbeb; border-left: 4px solid #f59e0b; padding: 12px; margin-bottom: 16px; border-radius: 4px;">
-                <b style="color: #b45309;">Công thức:</b> Đại từ sở hữu = Tính từ sở hữu + Danh từ (đã nhắc đến trước đó)
-            </div>
-            
-            <div class="form-example">
-                <div class="en">My car is old. <span style="color:var(--primary-color); font-weight:bold;">Yours</span> is new. <i>(= Your car is new)</i></div>
-                <div class="vn">(Xe của tôi thì cũ. Xe của bạn thì mới.)</div>
-            </div>
-        </div>
-        `
-    },
-    {
-        title: '3. Đại từ Phản thân (Reflexive Pronouns)',
-        content: `
-        <div class="form-rich-content">
-            <div class="form-note" style="margin-bottom: 20px;">
-                Dùng khi Chủ ngữ và Tân ngữ cùng là một người/vật (tự làm gì đó). Hoặc dùng để nhấn mạnh chính người đó làm chứ không ai khác.
-            </div>
-            
-            <ul style="list-style: none; padding: 0; line-height: 1.8; margin-bottom: 16px;">
-                <li>🔹 <b>myself:</b> chính tôi</li>
-                <li>🔹 <b>yourself:</b> chính bạn (số ít) / <b>yourselves:</b> chính các bạn (số nhiều)</li>
-                <li>🔹 <b>ourselves:</b> chính chúng tôi</li>
-                <li>🔹 <b>himself / herself / itself:</b> chính anh ấy / cô ấy / nó</li>
-                <li>🔹 <b>themselves:</b> chính họ</li>
-            </ul>
-            
-            <div class="form-example" style="margin-bottom: 16px;">
-                <div class="en">She cut <span style="color:var(--primary-color); font-weight:bold;">herself</span> while cooking.</div>
-                <div class="vn">(Cô ấy vô tình cắt vào tay chính mình khi đang nấu ăn)</div>
-            </div>
-            <div class="form-example">
-                <div class="en">I will do it <span style="color:var(--primary-color); font-weight:bold;">myself</span>.</div>
-                <div class="vn">(Tôi sẽ tự tay làm việc đó - Nhấn mạnh)</div>
-            </div>
-        </div>
-        `
-    },
-    {
-        title: '4. Đại từ Chỉ định (Demonstrative Pronouns)',
-        content: `
-        <div class="form-rich-content">
-            <div class="form-note" style="margin-bottom: 20px;">
-                Chỉ định người hoặc vật cụ thể dựa trên khoảng cách. Cực kỳ hữu ích trong thi Viết (Writing) để <b>nối câu (cohesion)</b> thay vì lặp lại ý.
-            </div>
-            
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; text-align: center;">
-                <div style="background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid var(--border-color);">
-                    <div style="font-weight: bold; color: var(--primary-color); margin-bottom: 8px;">GẦN</div>
-                    <div style="font-size: 1.1rem;"><b>This</b> (Cái này - số ít)</div>
-                    <div style="font-size: 1.1rem;"><b>These</b> (Những cái này - số nhiều)</div>
-                </div>
-                <div style="background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid var(--border-color);">
-                    <div style="font-weight: bold; color: #ef4444; margin-bottom: 8px;">XA</div>
-                    <div style="font-size: 1.1rem;"><b>That</b> (Cái kia - số ít)</div>
-                    <div style="font-size: 1.1rem;"><b>Those</b> (Những cái kia - số nhiều)</div>
+        <div class="adj-wrap">
+            <!-- Hero Banner -->
+            <div class="adj-banner" style="background: linear-gradient(135deg, #4338ca 0%, #7c3aed 55%, #0284c7 100%);">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <span style="font-size: 2rem;">👥</span>
+                    <div>
+                        <div style="font-weight: 900; font-size: 1.18rem; letter-spacing: 0.3px;">ĐẠI TỪ (PRONOUNS) — VŨ KHÍ TRÁNH LẶP TỪ &amp; LIÊN KẾT MẠCH LẠC</div>
+                        <div style="font-size: 0.92rem; opacity: 0.95;">Thay thế cho Danh từ đã nhắc trước đó ➔ Câu văn tự nhiên, gọn gàng và đạt điểm cao tiêu chí <b>Cohesion</b> trong VSTEP Writing.</div>
+                    </div>
                 </div>
             </div>
-            
-            <div style="background: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px; margin-bottom: 16px; border-radius: 4px;">
-                <b style="color: #166534;">🔥 Ứng dụng B1 Writing (Nối câu):</b> "This + Danh từ" dùng để thay thế cho cả một cụm hoặc một câu phía trước.
+
+            <!-- Định nghĩa -->
+            <div style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 2px solid #fcd34d; border-radius: 16px; padding: 15px 18px; font-size: 1.04rem; line-height: 1.65; color: #1e293b;">
+                👉 <span style="background: #4338ca; color: white; font-weight: 800; padding: 2px 10px; border-radius: 8px;">Đại từ (Pronouns)</span> là những từ dùng để chỉ người, vật, con vật hoặc sự việc nhằm <b>thay thế cho danh từ</b> đã xuất hiện trước đó — đóng vai trò như <span style="background: #dbeafe; color: #1e40af; font-weight: 800; padding: 2px 8px; border-radius: 6px;">Chủ ngữ (S)</span>, <span style="background: #dcfce7; color: #166534; font-weight: 800; padding: 2px 8px; border-radius: 6px;">Tân ngữ (O)</span> hoặc diễn đạt <span style="background: #fef3c7; color: #92400e; font-weight: 800; padding: 2px 8px; border-radius: 6px;">Sở hữu</span> / <span style="background: #ffe4e6; color: #9f1239; font-weight: 800; padding: 2px 8px; border-radius: 6px;">Phản thân</span>.
             </div>
-            
-            <div class="form-example">
-                <div class="en">Many students play games all day. <span style="color:var(--primary-color); font-weight:bold;">This bad habit</span> affects their grades.</div>
-                <div class="vn">(Nhiều học sinh chơi game cả ngày. <b>Thói quen xấu này</b> ảnh hưởng đến điểm số của họ.)</div>
+
+            <!-- Master Table 5 cột -->
+            <div style="background: white; border-radius: 16px; border: 2px solid #c7d2fe; overflow: hidden; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.06);">
+                <div style="background: linear-gradient(135deg, #312e81, #4f46e5); color: white; padding: 12px 18px; font-weight: 900; font-size: 1.05rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                    <span>📋 BẢNG VÀNG 5 DẠNG ĐẠI TỪ BẮT BUỘC THUỘC LÒNG</span>
+                    <span style="background: rgba(255,255,255,0.2); font-size: 0.8rem; padding: 3px 10px; border-radius: 999px;">7 ngôi × 5 chức năng</span>
+                </div>
+                <div style="overflow-x: auto; padding: 10px 12px;">
+                    <table style="width: 100%; border-collapse: separate; border-spacing: 0 6px; font-size: 0.96rem; min-width: 680px; text-align: center;">
+                        <thead>
+                            <tr>
+                                <th style="background: #f1f5f9; color: #334155; padding: 10px 8px; border-radius: 8px 0 0 8px; text-align: left;">Ngôi / Nghĩa</th>
+                                <th style="background: #dbeafe; color: #1e40af; padding: 10px 8px;">Chủ ngữ (S)<br><small style="font-weight: 600;">Trước V</small></th>
+                                <th style="background: #dcfce7; color: #166534; padding: 10px 8px;">Tân ngữ (O)<br><small style="font-weight: 600;">Sau V / Giới từ</small></th>
+                                <th style="background: #fef3c7; color: #92400e; padding: 10px 8px;">Tính từ sở hữu<br><small style="font-weight: 600;">+ Danh từ</small></th>
+                                <th style="background: #ede9fe; color: #5b21b6; padding: 10px 8px;">Đại từ sở hữu<br><small style="font-weight: 600;">Đứng độc lập</small></th>
+                                <th style="background: #ffe4e6; color: #9f1239; padding: 10px 8px; border-radius: 0 8px 8px 0;">Phản thân<br><small style="font-weight: 600;">Chính ... / Tự ...</small></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: #f8fafc;">
+                                <td style="padding: 9px 10px; text-align: left; font-weight: 700; color: #334155; border-radius: 8px 0 0 8px;">👤 Ngôi 1 ít <span style="color:#64748b; font-weight:500;">(Tôi)</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #eff6ff; color: #1d4ed8; font-weight: 900; padding: 3px 12px; border-radius: 999px; border: 1px solid #bfdbfe;">I</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #f0fdf4; color: #15803d; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #bbf7d0;">me</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #fffbeb; color: #b45309; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #fde68a;">my</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #f5f3ff; color: #6d28d9; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #ddd6fe;">mine</span></td>
+                                <td style="padding: 9px 8px; border-radius: 0 8px 8px 0;"><span style="background: #fff1f2; color: #be123c; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid #fecdd3;">myself</span></td>
+                            </tr>
+                            <tr style="background: #ffffff;">
+                                <td style="padding: 9px 10px; text-align: left; font-weight: 700; color: #334155; border-radius: 8px 0 0 8px;">👥 Ngôi 1 nhiều <span style="color:#64748b; font-weight:500;">(Chúng tôi)</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #eff6ff; color: #1d4ed8; font-weight: 900; padding: 3px 12px; border-radius: 999px; border: 1px solid #bfdbfe;">We</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #f0fdf4; color: #15803d; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #bbf7d0;">us</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #fffbeb; color: #b45309; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #fde68a;">our</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #f5f3ff; color: #6d28d9; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #ddd6fe;">ours</span></td>
+                                <td style="padding: 9px 8px; border-radius: 0 8px 8px 0;"><span style="background: #fff1f2; color: #be123c; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid #fecdd3;">ourselves</span></td>
+                            </tr>
+                            <tr style="background: #f8fafc;">
+                                <td style="padding: 9px 10px; text-align: left; font-weight: 700; color: #334155; border-radius: 8px 0 0 8px;">🗣️ Ngôi 2 <span style="color:#64748b; font-weight:500;">(Bạn / Các bạn)</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #eff6ff; color: #1d4ed8; font-weight: 900; padding: 3px 12px; border-radius: 999px; border: 1px solid #bfdbfe;">You</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #f0fdf4; color: #15803d; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #bbf7d0;">you</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #fffbeb; color: #b45309; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #fde68a;">your</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #f5f3ff; color: #6d28d9; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #ddd6fe;">yours</span></td>
+                                <td style="padding: 9px 8px; border-radius: 0 8px 8px 0;"><span style="background: #fff1f2; color: #be123c; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid #fecdd3;">yourself / -selves</span></td>
+                            </tr>
+                            <tr style="background: #ffffff;">
+                                <td style="padding: 9px 10px; text-align: left; font-weight: 700; color: #334155; border-radius: 8px 0 0 8px;">👨‍👩‍👧 Ngôi 3 nhiều <span style="color:#64748b; font-weight:500;">(Họ / Chúng)</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #eff6ff; color: #1d4ed8; font-weight: 900; padding: 3px 12px; border-radius: 999px; border: 1px solid #bfdbfe;">They</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #f0fdf4; color: #15803d; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #bbf7d0;">them</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #fffbeb; color: #b45309; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #fde68a;">their</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #f5f3ff; color: #6d28d9; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #ddd6fe;">theirs</span></td>
+                                <td style="padding: 9px 8px; border-radius: 0 8px 8px 0;"><span style="background: #fff1f2; color: #be123c; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid #fecdd3;">themselves</span></td>
+                            </tr>
+                            <tr style="background: #f8fafc;">
+                                <td style="padding: 9px 10px; text-align: left; font-weight: 700; color: #334155; border-radius: 8px 0 0 8px;">👨 Ngôi 3 ít <span style="color:#64748b; font-weight:500;">(Anh ấy)</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #eff6ff; color: #1d4ed8; font-weight: 900; padding: 3px 12px; border-radius: 999px; border: 1px solid #bfdbfe;">He</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #f0fdf4; color: #15803d; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #bbf7d0;">him</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #fffbeb; color: #b45309; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #fde68a;">his</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #f5f3ff; color: #6d28d9; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #ddd6fe;">his</span></td>
+                                <td style="padding: 9px 8px; border-radius: 0 8px 8px 0;"><span style="background: #fff1f2; color: #be123c; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid #fecdd3;">himself</span></td>
+                            </tr>
+                            <tr style="background: #ffffff;">
+                                <td style="padding: 9px 10px; text-align: left; font-weight: 700; color: #334155; border-radius: 8px 0 0 8px;">👩 Ngôi 3 ít <span style="color:#64748b; font-weight:500;">(Cô ấy)</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #eff6ff; color: #1d4ed8; font-weight: 900; padding: 3px 12px; border-radius: 999px; border: 1px solid #bfdbfe;">She</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #f0fdf4; color: #15803d; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #bbf7d0;">her</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #fffbeb; color: #b45309; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #fde68a;">her</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #f5f3ff; color: #6d28d9; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #ddd6fe;">hers</span></td>
+                                <td style="padding: 9px 8px; border-radius: 0 8px 8px 0;"><span style="background: #fff1f2; color: #be123c; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid #fecdd3;">herself</span></td>
+                            </tr>
+                            <tr style="background: #f8fafc;">
+                                <td style="padding: 9px 10px; text-align: left; font-weight: 700; color: #334155; border-radius: 8px 0 0 8px;">📦 Ngôi 3 ít <span style="color:#64748b; font-weight:500;">(Nó - vật/con vật)</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #eff6ff; color: #1d4ed8; font-weight: 900; padding: 3px 12px; border-radius: 999px; border: 1px solid #bfdbfe;">It</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #f0fdf4; color: #15803d; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #bbf7d0;">it</span></td>
+                                <td style="padding: 9px 8px;"><span style="background: #fffbeb; color: #b45309; font-weight: 800; padding: 3px 12px; border-radius: 999px; border: 1px solid #fde68a;">its</span></td>
+                                <td style="padding: 9px 8px;"><span style="color: #94a3b8; font-style: italic; font-size: 0.88rem;">(không dùng độc lập)</span></td>
+                                <td style="padding: 9px 8px; border-radius: 0 8px 8px 0;"><span style="background: #fff1f2; color: #be123c; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid #fecdd3;">itself</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
-        </div>
-        `
+        </div>`
+    },
+    {
+        title: '🎯 2. ĐẠI TỪ NHÂN XƯNG (CHỦ NGỮ vs TÂN NGỮ) & 7 VÍ DỤ CHUẨN VSTEP',
+        content: `
+        <div class="adj-wrap">
+            <!-- Vị trí Chủ ngữ vs Tân ngữ -->
+            <div class="adj-grid-2">
+                <div style="background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%); border: 2px solid #93c5fd; border-radius: 16px; padding: 15px 17px; display: flex; flex-direction: column; gap: 8px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                        <span style="font-weight: 900; color: #1d4ed8; font-size: 1.03rem;">🟦 Làm Chủ ngữ (Subject — S)</span>
+                        <span style="background: #1d4ed8; color: white; font-size: 0.78rem; font-weight: 800; padding: 2px 10px; border-radius: 999px;">Đứng TRƯỚC V</span>
+                    </div>
+                    <div style="font-size: 0.94rem; color: #334155;">Thực hiện hành động trong câu: <b>I, We, You, They, He, She, It</b>.</div>
+                    <div style="background: white; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px 12px; font-size: 0.98rem;">
+                        <span style="background: #dbeafe; color: #1d4ed8; font-weight: 800; padding: 1px 7px; border-radius: 6px;">She</span> <u>likes</u> him, but <span style="background: #dbeafe; color: #1d4ed8; font-weight: 800; padding: 1px 7px; border-radius: 6px;">he</span> <u>doesn't like</u> her.
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%); border: 2px solid #86efac; border-radius: 16px; padding: 15px 17px; display: flex; flex-direction: column; gap: 8px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                        <span style="font-weight: 900; color: #15803d; font-size: 1.03rem;">🟩 Làm Tân ngữ (Object — O)</span>
+                        <span style="background: #15803d; color: white; font-size: 0.78rem; font-weight: 800; padding: 2px 10px; border-radius: 999px;">Sau V / Giới từ</span>
+                    </div>
+                    <div style="font-size: 0.94rem; color: #334155;">Chịu tác động của động từ hoặc đứng sau giới từ (<i>to, with, for, in, about...</i>): <b>me, us, you, them, him, her, it</b>.</div>
+                    <div style="background: white; border: 1px solid #bbf7d0; border-radius: 10px; padding: 10px 12px; font-size: 0.98rem;">
+                        My teacher <u>gave</u> <span style="background: #dcfce7; color: #15803d; font-weight: 800; padding: 1px 7px; border-radius: 6px;">us</span> feedback and <u>believes in</u> <span style="background: #dcfce7; color: #15803d; font-weight: 800; padding: 1px 7px; border-radius: 6px;">us</span>.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bộ 7 Ví dụ chuẩn giáo trình -->
+            <div style="background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+                    <div style="font-weight: 900; color: #1e293b; font-size: 1rem;">✨ 7 BỘ VÍ DỤ CHUẨN VSTEP (S – O – TTSH ĐI CÙNG NHAU)</div>
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.82rem; font-weight: 800;">
+                        <span style="background: #dbeafe; color: #1d4ed8; padding: 2px 9px; border-radius: 999px;">🟦 Chủ ngữ (S)</span>
+                        <span style="background: #dcfce7; color: #15803d; padding: 2px 9px; border-radius: 999px;">🟩 Tân ngữ (O)</span>
+                        <span style="background: #fef3c7; color: #b45309; padding: 2px 9px; border-radius: 999px;">🟨 Tính từ sở hữu (+N)</span>
+                    </div>
+                </div>
+                <div class="adj-grid-2">
+                    <div style="background: white; border: 1.5px solid #e2e8f0; border-left: 4px solid #3b82f6; border-radius: 12px; padding: 11px 13px; font-size: 0.94rem; line-height: 1.6;">
+                        <div style="font-weight: 900; color: #1e40af; margin-bottom: 4px;">1. I – me – my <span style="color:#64748b; font-weight:600;">(Tôi)</span></div>
+                        <span style="background:#dbeafe; color:#1d4ed8; font-weight:800; padding:0 5px; border-radius:4px;">I</span> believe that education plays a crucial role in personal development. <span style="background:#fef3c7; color:#b45309; font-weight:800; padding:0 5px; border-radius:4px;">My</span> experience studying abroad has helped <span style="background:#dcfce7; color:#15803d; font-weight:800; padding:0 5px; border-radius:4px;">me</span> grow significantly.
+                    </div>
+                    <div style="background: white; border: 1.5px solid #e2e8f0; border-left: 4px solid #10b981; border-radius: 12px; padding: 11px 13px; font-size: 0.94rem; line-height: 1.6;">
+                        <div style="font-weight: 900; color: #065f46; margin-bottom: 4px;">2. We – us – our <span style="color:#64748b; font-weight:600;">(Chúng tôi)</span></div>
+                        <span style="background:#dbeafe; color:#1d4ed8; font-weight:800; padding:0 5px; border-radius:4px;">We</span> presented <span style="background:#fef3c7; color:#b45309; font-weight:800; padding:0 5px; border-radius:4px;">our</span> project last week. The judges asked <span style="background:#dcfce7; color:#15803d; font-weight:800; padding:0 5px; border-radius:4px;">us</span> several questions, and <span style="background:#dbeafe; color:#1d4ed8; font-weight:800; padding:0 5px; border-radius:4px;">we</span> answered confidently.
+                    </div>
+                    <div style="background: white; border: 1.5px solid #e2e8f0; border-left: 4px solid #8b5cf6; border-radius: 12px; padding: 11px 13px; font-size: 0.94rem; line-height: 1.6;">
+                        <div style="font-weight: 900; color: #5b21b6; margin-bottom: 4px;">3. You – you – your <span style="color:#64748b; font-weight:600;">(Bạn / Các bạn)</span></div>
+                        If <span style="background:#dbeafe; color:#1d4ed8; font-weight:800; padding:0 5px; border-radius:4px;">you</span> want to achieve better results, try organizing <span style="background:#fef3c7; color:#b45309; font-weight:800; padding:0 5px; border-radius:4px;">your</span> study time. Teachers often advise <span style="background:#dcfce7; color:#15803d; font-weight:800; padding:0 5px; border-radius:4px;">you</span> to set realistic goals.
+                    </div>
+                    <div style="background: white; border: 1.5px solid #e2e8f0; border-left: 4px solid #f59e0b; border-radius: 12px; padding: 11px 13px; font-size: 0.94rem; line-height: 1.6;">
+                        <div style="font-weight: 900; color: #b45309; margin-bottom: 4px;">4. They – them – their <span style="color:#64748b; font-weight:600;">(Họ)</span></div>
+                        <span style="background:#dbeafe; color:#1d4ed8; font-weight:800; padding:0 5px; border-radius:4px;">They</span> started a campaign to raise awareness about pollution. I support <span style="background:#dcfce7; color:#15803d; font-weight:800; padding:0 5px; border-radius:4px;">them</span> because <span style="background:#fef3c7; color:#b45309; font-weight:800; padding:0 5px; border-radius:4px;">their</span> message is meaningful.
+                    </div>
+                    <div style="background: white; border: 1.5px solid #e2e8f0; border-left: 4px solid #0891b2; border-radius: 12px; padding: 11px 13px; font-size: 0.94rem; line-height: 1.6;">
+                        <div style="font-weight: 900; color: #0e7490; margin-bottom: 4px;">5. He – him – his <span style="color:#64748b; font-weight:600;">(Anh ấy)</span></div>
+                        <span style="background:#dbeafe; color:#1d4ed8; font-weight:800; padding:0 5px; border-radius:4px;">He</span> joined a community service program last summer. Everyone admired <span style="background:#fef3c7; color:#b45309; font-weight:800; padding:0 5px; border-radius:4px;">his</span> commitment and supported <span style="background:#dcfce7; color:#15803d; font-weight:800; padding:0 5px; border-radius:4px;">him</span>.
+                    </div>
+                    <div style="background: white; border: 1.5px solid #e2e8f0; border-left: 4px solid #ec4899; border-radius: 12px; padding: 11px 13px; font-size: 0.94rem; line-height: 1.6;">
+                        <div style="font-weight: 900; color: #be185d; margin-bottom: 4px;">6. She – her – her <span style="color:#64748b; font-weight:600;">(Cô ấy)</span></div>
+                        <span style="background:#dbeafe; color:#1d4ed8; font-weight:800; padding:0 5px; border-radius:4px;">She</span> wrote an essay about gender equality. <span style="background:#fef3c7; color:#b45309; font-weight:800; padding:0 5px; border-radius:4px;">Her</span> ideas were very strong, and the teacher praised <span style="background:#dcfce7; color:#15803d; font-weight:800; padding:0 5px; border-radius:4px;">her</span>.
+                    </div>
+                    <div style="background: white; border: 1.5px solid #e2e8f0; border-left: 4px solid #6366f1; border-radius: 12px; padding: 11px 13px; font-size: 0.94rem; line-height: 1.6; grid-column: 1 / -1;">
+                        <div style="font-weight: 900; color: #4338ca; margin-bottom: 4px;">7. It – it – its <span style="color:#64748b; font-weight:600;">(Nó — sự vật / ứng dụng / con vật)</span></div>
+                        <span style="background:#dbeafe; color:#1d4ed8; font-weight:800; padding:0 5px; border-radius:4px;">It</span> is a useful app for language learners. Many students use <span style="background:#dcfce7; color:#15803d; font-weight:800; padding:0 5px; border-radius:4px;">it</span> daily to improve their pronunciation and expand <span style="background:#fef3c7; color:#b45309; font-weight:800; padding:0 5px; border-radius:4px;">its</span> functions.
+                    </div>
+                </div>
+            </div>
+        </div>`
+    },
+    {
+        title: '🔑 3. SỞ HỮU: TÍNH TỪ SỞ HỮU vs ĐẠI TỪ SỞ HỮU',
+        content: `
+        <div class="adj-wrap">
+            <!-- So sánh 2 cột -->
+            <div class="adj-grid-2">
+                <div style="background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%); border: 2px solid #fcd34d; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                        <span style="font-weight: 900; color: #b45309; font-size: 1.04rem;">🟨 Tính từ sở hữu (Possessive Adj)</span>
+                        <span style="background: #d97706; color: white; font-size: 0.8rem; font-weight: 800; padding: 2px 10px; border-radius: 999px;">BẮT BUỘC + Danh từ</span>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                        <span class="cu-q-pill" style="background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;">my</span>
+                        <span class="cu-q-pill" style="background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;">our</span>
+                        <span class="cu-q-pill" style="background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;">your</span>
+                        <span class="cu-q-pill" style="background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;">their</span>
+                        <span class="cu-q-pill" style="background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;">his</span>
+                        <span class="cu-q-pill" style="background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;">her</span>
+                        <span class="cu-q-pill" style="background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;">its</span>
+                    </div>
+                    <div style="background: white; border: 1px solid #fde68a; border-radius: 10px; padding: 10px 12px; font-size: 0.96rem; line-height: 1.6;">
+                        • <span style="background: #fef3c7; color: #b45309; font-weight: 800; padding: 1px 6px; border-radius: 5px;">My</span> <b>car</b> is old. <i>(Xe của tôi thì cũ.)</i><br>
+                        • I like <span style="background: #fef3c7; color: #b45309; font-weight: 800; padding: 1px 6px; border-radius: 5px;">its</span> <b>design</b>. <i>(Tôi thích thiết kế của nó.)</i>
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%); border: 2px solid #c4b5fd; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                        <span style="font-weight: 900; color: #6d28d9; font-size: 1.04rem;">🟪 Đại từ sở hữu (Possessive Pron)</span>
+                        <span style="background: #7c3aed; color: white; font-size: 0.8rem; font-weight: 800; padding: 2px 10px; border-radius: 999px;">KHÔNG cần Danh từ</span>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                        <span class="cu-q-pill" style="background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd;">mine</span>
+                        <span class="cu-q-pill" style="background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd;">ours</span>
+                        <span class="cu-q-pill" style="background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd;">yours</span>
+                        <span class="cu-q-pill" style="background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd;">theirs</span>
+                        <span class="cu-q-pill" style="background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd;">his</span>
+                        <span class="cu-q-pill" style="background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd;">hers</span>
+                    </div>
+                    <div style="background: white; border: 1px solid #ddd6fe; border-radius: 10px; padding: 10px 12px; font-size: 0.96rem; line-height: 1.6;">
+                        • My car is old. <span style="background: #ede9fe; color: #6d28d9; font-weight: 800; padding: 1px 6px; border-radius: 5px;">Yours</span> is new. <i>(= Your car)</i><br>
+                        • This book is not <span style="background: #ede9fe; color: #6d28d9; font-weight: 800; padding: 1px 6px; border-radius: 5px;">mine</span>. Is it <span style="background: #ede9fe; color: #6d28d9; font-weight: 800; padding: 1px 6px; border-radius: 5px;">yours</span>?
+                    </div>
+                </div>
+            </div>
+
+            <!-- Công thức vàng -->
+            <div style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border: 2px solid #818cf8; border-radius: 14px; padding: 13px 18px; text-align: center; font-size: 1.02rem; font-weight: 800; color: #312e81;">
+                ⭐ Công thức nhớ nhanh: &nbsp; <span style="background: #7c3aed; color: white; padding: 3px 10px; border-radius: 8px;">Đại từ sở hữu</span> &nbsp;=&nbsp; <span style="background: #d97706; color: white; padding: 3px 10px; border-radius: 8px;">Tính từ sở hữu</span> &nbsp;+&nbsp; <span style="background: #0284c7; color: white; padding: 3px 10px; border-radius: 8px;">Danh từ đã nhắc trước đó</span>
+            </div>
+
+            <!-- 3 Bẫy hay sai -->
+            <div style="background: #fff1f2; border: 2px solid #fda4af; border-radius: 14px; padding: 14px 16px;">
+                <div style="font-weight: 900; color: #be123c; font-size: 0.98rem; margin-bottom: 8px;">🚨 3 BẪY KINH ĐIỂN RẤT DỄ MẤT ĐIỂM</div>
+                <div style="display: grid; gap: 6px; font-size: 0.94rem; color: #334155;">
+                    <div>1️⃣ <b><code>its</code> ≠ <code>it's</code>:</b> <b>its</b> = của nó (<i>The cat licked <b>its</b> paws</i>); còn <b>it's</b> = <i>it is / it has</i> (không phải sở hữu!).</div>
+                    <div>2️⃣ <b><code>their</code> ≠ <code>there</code> ≠ <code>they're</code>:</b> <b>their</b> = của họ (<i>their house</i>); <b>there</b> = ở đó; <b>they're</b> = <i>they are</i>.</div>
+                    <div>3️⃣ <b><code>everyone / everybody</code> + <code>their</code>:</b> Khi nhắc lại sở hữu cho đại từ bất định chỉ người ➔ dùng <b>their</b> (<i>Everyone is responsible for <b>their</b> own actions.</i>).</div>
+                </div>
+            </div>
+        </div>`
+    },
+    {
+        title: '🪞 4. ĐẠI TỪ PHẢN THÂN (REFLEXIVE PRONOUNS)',
+        content: `
+        <div class="adj-wrap">
+            <!-- Số ít vs Số nhiều pills -->
+            <div class="adj-grid-2">
+                <div style="background: #fff1f2; border: 2px solid #fda4af; border-radius: 14px; padding: 14px 16px;">
+                    <div style="font-weight: 900; color: #be123c; font-size: 0.98rem; margin-bottom: 8px;">1️⃣ Số ít — Đuôi <code>-self</code></div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 7px;">
+                        <span class="cu-q-pill" style="background: white; color: #be123c; border: 1px solid #fecdd3;">myself <small>(chính tôi)</small></span>
+                        <span class="cu-q-pill" style="background: white; color: #be123c; border: 1px solid #fecdd3;">yourself <small>(chính bạn - 1 người)</small></span>
+                        <span class="cu-q-pill" style="background: white; color: #be123c; border: 1px solid #fecdd3;">himself <small>(chính anh ấy)</small></span>
+                        <span class="cu-q-pill" style="background: white; color: #be123c; border: 1px solid #fecdd3;">herself <small>(chính cô ấy)</small></span>
+                        <span class="cu-q-pill" style="background: white; color: #be123c; border: 1px solid #fecdd3;">itself <small>(chính nó)</small></span>
+                    </div>
+                </div>
+
+                <div style="background: #fdf2f8; border: 2px solid #f9a8d4; border-radius: 14px; padding: 14px 16px;">
+                    <div style="font-weight: 900; color: #9d174d; font-size: 0.98rem; margin-bottom: 8px;">2️⃣ Số nhiều — Đuôi <code>-selves</code></div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 7px;">
+                        <span class="cu-q-pill" style="background: white; color: #9d174d; border: 1px solid #fbcfe8;">ourselves <small>(chính chúng tôi)</small></span>
+                        <span class="cu-q-pill" style="background: white; color: #9d174d; border: 1px solid #fbcfe8;">yourselves <small>(chính các bạn)</small></span>
+                        <span class="cu-q-pill" style="background: white; color: #9d174d; border: 1px solid #fbcfe8;">themselves <small>(chính họ)</small></span>
+                    </div>
+                    <div style="margin-top: 8px; font-size: 0.86rem; color: #9f1239; background: white; border: 1px dashed #fb7185; border-radius: 8px; padding: 6px 10px;">
+                        ⚠️ Không viết <del>hisself</del>, <del>theirselves</del>, <del>ourself</del> ➔ đúng là <b>himself</b>, <b>themselves</b>, <b>ourselves</b>.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 Cách dùng -->
+            <div class="adj-grid-2">
+                <div style="background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%); border: 2px solid #93c5fd; border-radius: 16px; padding: 15px 17px; display: flex; flex-direction: column; gap: 7px;">
+                    <div style="font-weight: 900; color: #1d4ed8; font-size: 1rem;">🔄 Cách dùng 1: Chủ ngữ = Tân ngữ (S = O)</div>
+                    <div style="font-size: 0.93rem; color: #475569;">Hành động quay ngược lại tác động lên chính chủ thể đó.</div>
+                    <div style="background: white; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px 12px; font-size: 0.96rem; line-height: 1.6;">
+                        • She cut <span style="background: #ffe4e6; color: #be123c; font-weight: 800; padding: 1px 6px; border-radius: 5px;">herself</span> while cooking.<br>
+                        • We <b>enjoyed <span style="background: #ffe4e6; color: #be123c; font-weight: 800; padding: 1px 6px; border-radius: 5px;">ourselves</span></b> at the party. <i>(vui chơi hết mình)</i>
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%); border: 2px solid #86efac; border-radius: 16px; padding: 15px 17px; display: flex; flex-direction: column; gap: 7px;">
+                    <div style="font-weight: 900; color: #15803d; font-size: 1rem;">💪 Cách dùng 2: Nhấn mạnh / Tự mình làm (by oneself)</div>
+                    <div style="font-size: 0.93rem; color: #475569;">Nhấn mạnh chính đối tượng đó tự làm, không cần nhờ ai.</div>
+                    <div style="background: white; border: 1px solid #bbf7d0; border-radius: 10px; padding: 10px 12px; font-size: 0.96rem; line-height: 1.6;">
+                        • I will do it <span style="background: #dcfce7; color: #15803d; font-weight: 800; padding: 1px 6px; border-radius: 5px;">myself</span>. <i>(Tôi sẽ tự tay làm.)</i><br>
+                        • They built the house <b>by <span style="background: #dcfce7; color: #15803d; font-weight: 800; padding: 1px 6px; border-radius: 5px;">themselves</span></b>. <i>(tự mình xây)</i>
+                    </div>
+                </div>
+            </div>
+        </div>`
+    },
+    {
+        title: '👉 5. ĐẠI TỪ CHỈ ĐỊNH (THIS / THAT / THESE / THOSE) & BÍ KÍP NỐI CÂU WRITING',
+        content: `
+        <div class="adj-wrap">
+            <!-- Ma trận Gần vs Xa -->
+            <div class="adj-grid-2">
+                <div style="background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%); border: 2px solid #60a5fa; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <span style="font-weight: 900; color: #1d4ed8; font-size: 1.05rem;">📍 KHOẢNG CÁCH GẦN (Near)</span>
+                        <span style="background: #2563eb; color: white; font-size: 0.78rem; font-weight: 800; padding: 2px 10px; border-radius: 999px;">Ở đây / Vừa nhắc</span>
+                    </div>
+                    <div style="display: grid; gap: 8px;">
+                        <div style="background: white; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                            <span><b style="color: #1d4ed8; font-size: 1.1rem;">This</b> <span style="background: #dbeafe; color: #1e40af; font-size: 0.78rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; margin-left: 4px;">Số ít + V ít</span></span>
+                            <span style="color: #475569; font-size: 0.92rem;">Cái này / Điều này</span>
+                        </div>
+                        <div style="background: white; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                            <span><b style="color: #1d4ed8; font-size: 1.1rem;">These</b> <span style="background: #dbeafe; color: #1e40af; font-size: 0.78rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; margin-left: 4px;">Số nhiều + V nhiều</span></span>
+                            <span style="color: #475569; font-size: 0.92rem;">Những cái này</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(180deg, #ffffff 0%, #fff1f2 100%); border: 2px solid #fb7185; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <span style="font-weight: 900; color: #be123c; font-size: 1.05rem;">🔭 KHOẢNG CÁCH XA (Far)</span>
+                        <span style="background: #e11d48; color: white; font-size: 0.78rem; font-weight: 800; padding: 2px 10px; border-radius: 999px;">Ở kia / Xa hơn</span>
+                    </div>
+                    <div style="display: grid; gap: 8px;">
+                        <div style="background: white; border: 1px solid #fecdd3; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                            <span><b style="color: #be123c; font-size: 1.1rem;">That</b> <span style="background: #ffe4e6; color: #9f1239; font-size: 0.78rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; margin-left: 4px;">Số ít + V ít</span></span>
+                            <span style="color: #475569; font-size: 0.92rem;">Cái kia / Điều kia</span>
+                        </div>
+                        <div style="background: white; border: 1px solid #fecdd3; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                            <span><b style="color: #be123c; font-size: 1.1rem;">Those</b> <span style="background: #ffe4e6; color: #9f1239; font-size: 0.78rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; margin-left: 4px;">Số nhiều + V nhiều</span></span>
+                            <span style="color: #475569; font-size: 0.92rem;">Những cái kia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ứng dụng VSTEP Writing -->
+            <div style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border: 2px solid #34d399; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;">
+                <div style="font-weight: 900; color: #065f46; font-size: 1.03rem;">🔥 BÍ KÍP ĂN ĐIỂM VSTEP WRITING (LIÊN KẾT CÂU — COHESION)</div>
+                <div style="font-size: 0.95rem; color: #1e293b; line-height: 1.6;">
+                    Dùng <b><code>This</code></b> hoặc <b><code>This + Danh từ khái quát</code></b> (<i>problem, habit, trend, issue, action...</i>) để tóm gọn và nối tiếp ý của cả câu phía trước mà không cần lặp lại câu cũ:
+                </div>
+                <div class="adj-grid-2">
+                    <div style="background: white; border: 1px solid #6ee7b7; border-radius: 12px; padding: 11px 13px; font-size: 0.95rem; line-height: 1.6;">
+                        <div style="font-weight: 800; color: #047857; font-size: 0.86rem; margin-bottom: 4px;">✅ Thay thế 1 hành động / sự việc (Số ít)</div>
+                        Many students play games all day. <span style="background: #d1fae5; color: #065f46; font-weight: 800; padding: 1px 6px; border-radius: 5px;">This bad habit</span> <u>affects</u> their grades.<br>
+                        <span style="color: #64748b; font-size: 0.88rem; font-style: italic;">(Nhiều học sinh chơi game cả ngày. Thói quen xấu này ảnh hưởng điểm số của họ.)</span>
+                    </div>
+                    <div style="background: white; border: 1px solid #6ee7b7; border-radius: 12px; padding: 11px 13px; font-size: 0.95rem; line-height: 1.6;">
+                        <div style="font-weight: 800; color: #047857; font-size: 0.86rem; margin-bottom: 4px;">✅ Thay thế nhiều đối tượng (Số nhiều)</div>
+                        Smartphones and laptops are expensive. However, <span style="background: #d1fae5; color: #065f46; font-weight: 800; padding: 1px 6px; border-radius: 5px;">these devices</span> <u>are</u> necessary for study.<br>
+                        <span style="color: #64748b; font-size: 0.88rem; font-style: italic;">(Điện thoại và laptop đắt. Tuy nhiên, những thiết bị này cần thiết cho việc học.)</span>
+                    </div>
+                </div>
+            </div>
+        </div>`
     }
 ];
 
@@ -6212,19 +6435,16 @@ window.renderPronounsDetail = function(activeTab = 'theory') {
     let contentHtml = '';
 
     if (activeTab === 'theory') {
-        const theoryCards = pronounsTheoryData.map((item, idx) => `
-            <div class="theory-card" style="background: var(--bg-card); border-radius: 12px; padding: 24px; box-shadow: var(--shadow-sm); border-left: 5px solid var(--primary-color);">
-                <h3 style="color: var(--primary-color); margin-bottom: 12px; font-size: 1.3rem; font-weight: 800;">${item.title}</h3>
-                <div style="color: var(--text-main); font-size: 1.1rem; line-height: 1.6;">${item.content}</div>
+        const theoryCards = pronounsTheoryData.map((item) => `
+            <div class="theory-card" style="background: white; border-radius: 12px; padding: 24px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); margin-bottom: 24px; transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='var(--shadow-sm)'">
+                <h2 style="color: var(--primary-color); font-size: 1.4rem; font-weight: 800; margin-bottom: 16px;">${item.title}</h2>
+                ${item.content}
             </div>
         `).join('');
 
         contentHtml = `
             <div style="margin-top: 24px;">
-                <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 24px;">Đại từ là công cụ tuyệt vời giúp bài viết của bạn tránh lặp từ và tăng tính mạch lạc (Cohesion).</p>
-                <div style="display: grid; grid-template-columns: 1fr; gap: 24px;">
-                    ${theoryCards}
-                </div>
+                ${theoryCards}
             </div>
         `;
     } else if (activeTab === 'practice_book') {
