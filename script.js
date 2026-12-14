@@ -5689,49 +5689,96 @@ window.checkNounsDragDrop = function() {
 
 window.showExerciseResult = function(score, total, title) {
     const studentName = localStorage.getItem('studentName') || 'Học viên';
+    const studentClass = localStorage.getItem('studentClass') || 'Chưa nhập lớp';
+    const now = new Date();
+    const pad2 = n => String(n).padStart(2, '0');
+    const submittedAt = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())} — ${pad2(now.getDate())}/${pad2(now.getMonth() + 1)}/${now.getFullYear()}`;
+
     let resultModal = document.getElementById('exercise-result-modal');
     if (!resultModal) {
         resultModal = document.createElement('div');
         resultModal.id = 'exercise-result-modal';
-        resultModal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 9999; backdrop-filter: blur(5px); opacity: 0; transition: opacity 0.3s;';
+        resultModal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15,23,42,0.65); display: flex; align-items: center; justify-content: center; z-index: 9999; backdrop-filter: blur(5px); opacity: 0; transition: opacity 0.25s; padding: 16px; box-sizing: border-box;';
+        resultModal.addEventListener('click', (e) => {
+            if (e.target === resultModal) {
+                resultModal.style.opacity = '0';
+                setTimeout(() => { resultModal.style.display = 'none'; }, 250);
+            }
+        });
         document.body.appendChild(resultModal);
     }
-    
-    const percentage = score / total;
+
+    const safeTotal = total > 0 ? total : 1;
+    const percentage = score / safeTotal;
+    const pct = Math.round(percentage * 100);
+    const cleanTitle = String(title || 'Bài tập Basic Writing').replace(/^KẾT QUẢ\s*:?\s*/i, '').trim() || 'Bài tập Basic Writing';
+
     let message = '';
     let color = '';
+    let softBg = '';
     if (percentage >= 0.8) {
         message = '🎉 Xuất sắc! Bạn làm rất tốt!';
-        color = '#10b981';
+        color = '#059669';
+        softBg = '#ecfdf5';
     } else if (percentage >= 0.5) {
         message = '👍 Khá tốt! Hãy cố gắng hơn nhé!';
-        color = '#f59e0b';
+        color = '#d97706';
+        softBg = '#fffbeb';
     } else {
-        message = '💪 Cố lên! Bạn cần ôn tập lại kỹ hơn.';
-        color = '#ef4444';
+        message = '💪 Cố lên! Hãy xem lại giải thích và làm lại nhé.';
+        color = '#dc2626';
+        softBg = '#fef2f2';
     }
 
     resultModal.innerHTML = `
-        <div style="background: white; padding: 32px; border-radius: 20px; width: 90%; max-width: 450px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transform: scale(0.9); transition: transform 0.3s; border-top: 8px solid ${color};">
-            <h2 style="color: var(--primary-color); margin-bottom: 8px; font-size: 1.8rem;">${title}</h2>
-            <div style="font-size: 1.2rem; color: var(--text-main); margin-bottom: 24px; font-weight: 500;">
-                🎓 Học viên: <span style="color: var(--primary-color);">${studentName}</span>
+        <div style="background: white; border-radius: 20px; width: 100%; max-width: 470px; overflow: hidden; box-shadow: 0 20px 45px rgba(15,23,42,0.28); transform: scale(0.92); transition: transform 0.25s; border: 2px solid #e2e8f0;">
+            <!-- Header Phiếu Báo Cáo -->
+            <div style="background: linear-gradient(135deg, #4338ca 0%, #6366f1 100%); color: white; padding: 20px 24px; text-align: center;">
+                <div style="font-size: 0.78rem; font-weight: 800; letter-spacing: 1.2px; opacity: 0.9; text-transform: uppercase; margin-bottom: 4px;">📋 PHIẾU BÁO CÁO KẾT QUẢ</div>
+                <h2 style="margin: 0; font-size: 1.18rem; font-weight: 900; line-height: 1.35; color: white;">${cleanTitle}</h2>
             </div>
-            
-            <div style="font-size: 3rem; font-weight: 800; color: ${color}; margin-bottom: 8px;">
-                ${score} <span style="font-size: 1.5rem; color: var(--text-muted);">/ ${total}</span>
+
+            <!-- Body -->
+            <div style="padding: 22px 24px 24px 24px;">
+                <!-- Thông tin học viên -->
+                <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 13px 16px; display: grid; gap: 8px; font-size: 0.96rem; margin-bottom: 18px; text-align: left;">
+                    <div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 6px;">
+                        <span style="color: #64748b; font-weight: 600;">👤 Họ và tên:</span>
+                        <span style="color: #0f172a; font-weight: 800; text-align: right;">${studentName}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 6px;">
+                        <span style="color: #64748b; font-weight: 600;">🏫 Lớp:</span>
+                        <span style="color: #4338ca; font-weight: 800; text-align: right;">${studentClass}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; gap: 12px;">
+                        <span style="color: #64748b; font-weight: 600;">🕒 Thời gian nộp:</span>
+                        <span style="color: #334155; font-weight: 700; text-align: right;">${submittedAt}</span>
+                    </div>
+                </div>
+
+                <!-- Khối điểm & % -->
+                <div style="background: ${softBg}; border: 2px solid ${color}; border-radius: 16px; padding: 18px 16px; text-align: center; margin-bottom: 18px;">
+                    <div style="font-size: 0.85rem; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 4px;">Điểm số đạt được</div>
+                    <div style="display: flex; align-items: baseline; justify-content: center; gap: 10px;">
+                        <span style="font-size: 2.75rem; font-weight: 900; color: ${color}; line-height: 1;">${score}/${total}</span>
+                        <span style="background: ${color}; color: white; font-size: 1rem; font-weight: 900; padding: 4px 12px; border-radius: 999px;">${pct}%</span>
+                    </div>
+                    <div style="background: rgba(15,23,42,0.08); height: 9px; border-radius: 999px; overflow: hidden; margin: 12px 0 10px 0;">
+                        <div style="width: ${pct}%; height: 100%; background: ${color}; border-radius: 999px; transition: width 0.4s ease;"></div>
+                    </div>
+                    <div style="font-size: 0.98rem; font-weight: 700; color: #1e293b;">${message}</div>
+                </div>
+
+                <div style="text-align: center;">
+                    <button type="button" onclick="document.getElementById('exercise-result-modal').style.opacity = '0'; setTimeout(() => document.getElementById('exercise-result-modal').style.display = 'none', 250);" style="padding: 11px 36px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-size: 1.05rem; font-weight: 800; cursor: pointer; transition: transform 0.2s; box-shadow: 0 4px 12px rgba(87,70,227,0.3);" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">Đóng lại</button>
+                </div>
             </div>
-            <p style="font-size: 1.15rem; color: var(--text-main); margin-bottom: 24px;">${message}</p>
-            
-            <button onclick="document.getElementById('exercise-result-modal').style.opacity = '0'; setTimeout(() => document.getElementById('exercise-result-modal').style.display = 'none', 300);" style="padding: 12px 32px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: transform 0.2s; box-shadow: 0 4px 12px rgba(87,70,227,0.3);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">Đóng lại</button>
         </div>
     `;
-    
+
     resultModal.style.display = 'flex';
     try {
         if (window.VstepAccessTracker && total > 0) {
-            const pct = Math.round((score / total) * 100);
-            const cleanTitle = String(title || 'Bài tập Basic Writing').replace(/^KẾT QUẢ\s*:?\s*/i, '').trim() || 'Basic Writing';
             window.VstepAccessTracker.setContent(cleanTitle);
             window.VstepAccessTracker.setResult(`${cleanTitle}: ${score}/${total} (${pct}%)`);
             window.VstepAccessTracker.submitWork({
