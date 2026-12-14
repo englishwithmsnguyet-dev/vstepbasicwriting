@@ -8397,7 +8397,8 @@ window.saveProgress = function(silent = false) {
         prepositionsAnswers1: window.prepositionsAnswers1,
         prepositionsAnswers2: window.prepositionsAnswers2,
         prepositionsAnswersExtra1: window.prepositionsAnswersExtra1,
-        prepositionsAnswersExtraPara: window.prepositionsAnswersExtraPara
+        prepositionsAnswersExtraPara: window.prepositionsAnswersExtraPara,
+        prepositionsTopicAnswers: window.prepositionsTopicAnswers
     };
     localStorage.setItem('studentProgress', JSON.stringify(state));
     if(!silent) alert('✅ Tiến độ học tập của bạn đã được lưu lại!');
@@ -8442,6 +8443,7 @@ window.loadProgress = function() {
         if (state.prepositionsAnswers2) window.prepositionsAnswers2 = state.prepositionsAnswers2;
         if (state.prepositionsAnswersExtra1) window.prepositionsAnswersExtra1 = state.prepositionsAnswersExtra1;
         if (state.prepositionsAnswersExtraPara) window.prepositionsAnswersExtraPara = state.prepositionsAnswersExtraPara;
+        if (state.prepositionsTopicAnswers) window.prepositionsTopicAnswers = state.prepositionsTopicAnswers;
         
         if (typeof window.applyClassPermissions === 'function') {
             window.applyClassPermissions();
@@ -9920,6 +9922,196 @@ const prepositionsPracticeExtra3 = [
     { q: "Đừng quên nộp báo cáo trước thứ Sáu tuần này.", a: ["Do not forget to submit the report before this Friday."] }
 ];
 
+// ==================== PREPOSITIONS COMPREHENSIVE EXERCISES (EX 01 - 04) ====================
+const prepositionsTopicExercisesData = [
+    {
+        id: 'ex1',
+        code: 'EXERCISE 01',
+        shortTitle: 'THỜI GIAN & ĐỊA ĐIỂM',
+        title: 'EXERCISE 01: GIỚI TỪ CHỈ THỜI GIAN & ĐỊA ĐIỂM (12 câu)',
+        subtitle: 'Điền giới từ phù hợp vào ô trống (gợi ý: at, in, on, during, before, after, under, between, among).',
+        wordBank: ['at', 'in', 'on', 'during', 'before', 'after', 'under', 'between', 'among'],
+        accent: '#db2777',
+        lightBg: '#fdf2f8',
+        borderCol: '#fbcfe8',
+        questions: [
+            { before: 'The meeting starts', hint: '', after: '8 a.m. tomorrow.', a: ['at'], display: 'at', exp: '<b>at</b> + giờ cụ thể (<i>at 8 a.m.</i>).' },
+            { before: 'I was born', hint: '', after: '1996 in Can Tho.', a: ['in'], display: 'in', exp: '<b>in</b> + năm / tháng / mùa (<i>in 1996</i>).' },
+            { before: 'We will go out for dinner', hint: '', after: 'Sunday.', a: ['on'], display: 'on', exp: '<b>on</b> + ngày trong tuần / ngày cụ thể (<i>on Sunday</i>).' },
+            { before: 'I studied very hard', hint: '(trong suốt)', after: 'the exam week.', a: ['during'], display: 'during', exp: '<b>during</b> + Danh từ chỉ khoảng thời gian / sự kiện (<i>during the exam week</i>).' },
+            { before: 'Please wash your hands', hint: '(trước khi)', after: 'eating dinner.', a: ['before'], display: 'before', exp: '<b>before</b> = trước khi (<i>before eating dinner</i>).' },
+            { before: 'We felt tired', hint: '(sau khi)', after: 'working for ten hours.', a: ['after'], display: 'after', exp: '<b>after</b> = sau khi (<i>after working</i>).' },
+            { before: 'She is waiting for me', hint: '', after: 'the bus stop.', a: ['at'], display: 'at', exp: '<b>at</b> + điểm địa điểm cụ thể (<i>at the bus stop</i>).' },
+            { before: 'The laptop is', hint: '(ở trên)', after: 'the table in the living room.', a: ['on'], display: 'on', exp: '<b>on</b> = trên bề mặt (<i>on the table</i>).' },
+            { before: 'The cat is sleeping', hint: '(ở dưới)', after: 'the table.', a: ['under'], display: 'under', exp: '<b>under</b> = ở phía dưới (<i>under the table</i>).' },
+            { before: 'He is sitting', hint: '(ở giữa 2 người)', after: 'Minh and Lan.', a: ['between'], display: 'between', exp: '<b>between</b> = ở giữa <b>hai</b> người/vật (<i>between Minh and Lan</i>).' },
+            { before: 'This coffee shop is very popular', hint: '(trong số nhiều người)', after: 'university students.', a: ['among'], display: 'among', exp: '<b>among</b> = giữa <b>nhiều</b> người/vật từ 3 trở lên (<i>among university students</i>).' },
+            { before: 'All my textbooks are', hint: '(bên trong)', after: 'my backpack.', a: ['in'], display: 'in', exp: '<b>in</b> = ở bên trong không gian kín (<i>in my backpack</i>).' }
+        ]
+    },
+    {
+        id: 'ex2',
+        code: 'EXERCISE 02',
+        shortTitle: 'HƯỚNG ĐI & LÝ DO / MỤC ĐÍCH',
+        title: 'EXERCISE 02: GIỚI TỪ CHỈ HƯỚNG DI CHUYỂN & LÝ DO / MỤC ĐÍCH (12 câu)',
+        subtitle: 'Điền giới từ phù hợp vào ô trống (gợi ý: to, from, into, onto, out of, through, for, because of, due to, with).',
+        wordBank: ['to', 'from', 'into', 'onto', 'out of', 'through', 'for', 'because of', 'due to', 'with'],
+        accent: '#059669',
+        lightBg: '#ecfdf5',
+        borderCol: '#a7f3d0',
+        questions: [
+            { before: 'We walked', hint: '(đến)', after: 'the park after dinner.', a: ['to'], display: 'to', exp: '<b>to</b> chỉ hướng đi đến một địa điểm (<i>walked to the park</i>).' },
+            { before: 'She comes', hint: '(từ)', after: 'Can Tho, a peaceful city in the Mekong Delta.', a: ['from'], display: 'from', exp: '<b>from</b> chỉ xuất phát / đến từ đâu (<i>comes from Can Tho</i>).' },
+            { before: 'He opened the door and walked', hint: '(vào trong)', after: 'the room.', a: ['into'], display: 'into', exp: '<b>into</b> chỉ sự di chuyển từ ngoài vào bên trong (<i>walked into the room</i>).' },
+            { before: 'The cat jumped', hint: '(lên trên bề mặt)', after: 'the table to catch the toy.', a: ['onto'], display: 'onto', exp: '<b>onto</b> chỉ sự di chuyển lên trên bề mặt (<i>jumped onto the table</i>).' },
+            { before: 'She took her notebook', hint: '(ra khỏi)', after: 'her bag.', a: ['out of'], display: 'out of', exp: '<b>out of</b> chỉ sự di chuyển ra khỏi bên trong (<i>took ... out of her bag</i>).' },
+            { before: 'The river flows', hint: '(xuyên qua)', after: 'the city center.', a: ['through'], display: 'through', exp: '<b>through</b> = xuyên qua một không gian (<i>flows through the city</i>).' },
+            { before: 'I study English every day', hint: '(vì mục đích)', after: 'a better job in the future.', a: ['for'], display: 'for', exp: '<b>for</b> + Danh từ chỉ mục đích (<i>for a better job</i>).' },
+            { before: 'The flight was delayed', hint: '(vì / do)', after: 'bad weather.', a: ['because of', 'due to'], display: 'because of / due to', exp: '<b>because of / due to</b> + Cụm danh từ chỉ nguyên nhân (<i>because of / due to bad weather</i>).' },
+            { before: 'She felt very happy', hint: '(với)', after: 'her exam results.', a: ['with'], display: 'with', exp: '<b>happy with</b> = hài lòng / vui với kết quả (<i>happy with her results</i>).' },
+            { before: 'Many outdoor events were cancelled', hint: '(do nguyên nhân)', after: 'the heavy rain.', a: ['due to', 'because of'], display: 'due to / because of', exp: '<b>due to / because of</b> + Cụm danh từ chỉ nguyên nhân (<i>due to / because of the heavy rain</i>).' },
+            { before: 'The train passes', hint: '(xuyên qua)', after: 'a long tunnel before reaching the station.', a: ['through'], display: 'through', exp: '<b>through</b> = đi xuyên qua (<i>passes through a long tunnel</i>).' },
+            { before: 'They moved', hint: '(từ)', after: 'Ho Chi Minh City to Da Nang last year.', a: ['from'], display: 'from', exp: 'Cấu trúc <b>from ... to ...</b> = từ nơi này đến nơi kia.' }
+        ]
+    },
+    {
+        id: 'ex3',
+        code: 'EXERCISE 03',
+        shortTitle: 'VERB + PREPOSITION (VSTEP)',
+        title: 'EXERCISE 03: CỤM ĐỘNG TỪ + GIỚI TỪ CHUẨN VSTEP (15 câu)',
+        subtitle: 'Điền đúng giới từ đi kèm động từ (gợi ý: on, in, from, to, for, about, with, of).',
+        wordBank: ['on', 'in', 'from', 'to', 'for', 'about', 'with', 'of'],
+        accent: '#0284c7',
+        lightBg: '#f0f9ff',
+        borderCol: '#bae6fd',
+        questions: [
+            { before: 'Many students depend', hint: '', after: 'technology in their daily learning.', a: ['on'], display: 'on', exp: '<b>depend on</b> = phụ thuộc vào.' },
+            { before: 'You can rely', hint: '', after: 'your close friends when you have difficulties.', a: ['on'], display: 'on', exp: '<b>rely on</b> = dựa vào, tin cậy vào.' },
+            { before: 'People should focus', hint: '', after: 'improving their soft skills.', a: ['on'], display: 'on', exp: '<b>focus on</b> = tập trung vào (đồng nghĩa <i>concentrate on</i>).' },
+            { before: 'She insisted', hint: '', after: 'paying for the meal herself.', a: ['on'], display: 'on', exp: '<b>insist on (+ V-ing)</b> = khăng khăng, nhất quyết làm gì.' },
+            { before: 'More young people participate', hint: '', after: 'volunteer activities nowadays.', a: ['in'], display: 'in', exp: '<b>participate in</b> = tham gia vào.' },
+            { before: 'If you work hard, you will succeed', hint: '', after: 'passing the VSTEP exam.', a: ['in'], display: 'in', exp: '<b>succeed in (+ V-ing)</b> = thành công trong việc gì.' },
+            { before: 'Air pollution can result', hint: '', after: 'serious health problems.', a: ['in'], display: 'in', exp: '<b>result in</b> = dẫn đến (kết quả).' },
+            { before: 'Many office workers suffer', hint: '', after: 'stress and back pain.', a: ['from'], display: 'from', exp: '<b>suffer from</b> = chịu đựng, mắc phải (bệnh/áp lực).' },
+            { before: 'Students can benefit', hint: '', after: 'joining English clubs at university.', a: ['from'], display: 'from', exp: '<b>benefit from (+ N / V-ing)</b> = hưởng lợi từ.' },
+            { before: 'Strict laws help prevent people', hint: '', after: 'littering in public places.', a: ['from'], display: 'from', exp: '<b>prevent sb from (+ V-ing)</b> = ngăn cản ai khỏi làm gì.' },
+            { before: 'Green energy contributes', hint: '', after: 'protecting the environment.', a: ['to'], display: 'to', exp: '<b>contribute to (+ N / V-ing)</b> = đóng góp vào.' },
+            { before: 'She decided to apply', hint: '', after: 'a scholarship to study abroad.', a: ['for'], display: 'for', exp: '<b>apply for</b> = nộp đơn xin (học bổng, việc làm).' },
+            { before: 'Customers often complain', hint: '', after: 'the slow delivery service.', a: ['about'], display: 'about', exp: '<b>complain about</b> = phàn nàn về.' },
+            { before: 'We need to deal', hint: '', after: 'this problem as soon as possible.', a: ['with'], display: 'with', exp: '<b>deal with</b> = giải quyết, xử lý.' },
+            { before: 'The VSTEP exam consists', hint: '', after: 'four skills: Listening, Reading, Writing, and Speaking.', a: ['of'], display: 'of', exp: '<b>consist of</b> = bao gồm.' }
+        ]
+    },
+    {
+        id: 'ex4',
+        code: 'EXERCISE 04',
+        shortTitle: 'GIỚI TỪ + V-ING',
+        title: 'EXERCISE 04: CẤU TRÚC GIỚI TỪ + V-ING (12 câu)',
+        subtitle: 'Chia động từ trong ngoặc sang dạng đúng sau giới từ (lưu ý quy tắc gấp đôi phụ âm cuối hoặc bỏ -e trước -ing).',
+        wordBank: ['Sau mọi giới từ (in, on, at, for, from, about, before, after, without, look forward to...) + V-ing'],
+        accent: '#7c3aed',
+        lightBg: '#f5f3ff',
+        borderCol: '#ddd6fe',
+        questions: [
+            { before: 'She succeeded in', hint: '(learn)', after: 'English within one year.', a: ['learning'], display: 'learning', exp: 'Sau giới từ <b>in</b> (<i>succeed in</i>) dùng V-ing ➔ <b>learning</b>.' },
+            { before: 'Students should focus on', hint: '(improve)', after: 'their speaking skills.', a: ['improving'], display: 'improving', exp: 'Sau giới từ <b>on</b> (<i>focus on</i>); <i>improve</i> bỏ <b>-e</b> thêm <b>-ing</b> ➔ <b>improving</b>.' },
+            { before: 'New rules can prevent people from', hint: '(smoke)', after: 'in public areas.', a: ['smoking'], display: 'smoking', exp: 'Sau giới từ <b>from</b> (<i>prevent sb from</i>); <i>smoke</i> bỏ <b>-e</b> ➔ <b>smoking</b>.' },
+            { before: 'He apologized for', hint: '(be)', after: 'late for the meeting.', a: ['being'], display: 'being', exp: 'Sau giới từ <b>for</b> (<i>apologize for</i>); <i>be</i> + <i>-ing</i> ➔ <b>being</b>.' },
+            { before: 'My brother insisted on', hint: '(do)', after: 'the project by himself.', a: ['doing'], display: 'doing', exp: 'Sau giới từ <b>on</b> (<i>insist on</i>) ➔ <b>doing</b>.' },
+            { before: 'Are you interested in', hint: '(study)', after: 'abroad after graduation?', a: ['studying'], display: 'studying', exp: 'Sau giới từ <b>in</b> (<i>interested in</i>); giữ <b>y</b> thêm <b>-ing</b> ➔ <b>studying</b>.' },
+            { before: 'Lan is very good at', hint: '(speak)', after: 'in front of a crowd.', a: ['speaking'], display: 'speaking', exp: 'Sau giới từ <b>at</b> (<i>good at</i>) ➔ <b>speaking</b>.' },
+            { before: 'Learners can benefit from', hint: '(practice)', after: 'English every day.', a: ['practicing', 'practising'], display: 'practicing / practising', exp: 'Sau giới từ <b>from</b> (<i>benefit from</i>); bỏ <b>-e</b> thêm <b>-ing</b> ➔ <b>practicing</b> (Mỹ) hoặc <b>practising</b> (Anh).' },
+            { before: 'I am thinking about', hint: '(take)', after: 'an online writing course.', a: ['taking'], display: 'taking', exp: 'Sau giới từ <b>about</b> (<i>think about</i>); <i>take</i> bỏ <b>-e</b> ➔ <b>taking</b>.' },
+            { before: 'Always check your work carefully before', hint: '(submit)', after: 'the test.', a: ['submitting'], display: 'submitting', exp: 'Sau giới từ <b>before</b>; <i>submit</i> (trọng âm âm tiết 2, kết thúc 1 nguyên âm + 1 phụ âm) gấp đôi <b>t</b> ➔ <b>submitting</b>.' },
+            { before: 'He left the office without', hint: '(say)', after: 'goodbye to anyone.', a: ['saying'], display: 'saying', exp: 'Sau giới từ <b>without</b> (mà không...) ➔ <b>saying</b>.' },
+            { before: 'We are looking forward to', hint: '(meet)', after: 'you next weekend.', a: ['meeting'], display: 'meeting', exp: 'Trong cụm <b>look forward to</b>, <i>to</i> là giới từ ➔ theo sau là V-ing: <b>meeting</b>.' }
+        ]
+    }
+];
+
+window.checkPrepositionsTopicExercise = function(exIdx) {
+    const ex = prepositionsTopicExercisesData[exIdx];
+    if (!ex) return;
+    if (!window.prepositionsTopicAnswers) window.prepositionsTopicAnswers = {};
+    if (!window.prepositionsTopicAnswers[ex.id]) window.prepositionsTopicAnswers[ex.id] = new Array(ex.questions.length).fill('');
+
+    let correctCount = 0;
+    ex.questions.forEach((q, idx) => {
+        const inputEl = document.getElementById(`pt_${ex.id}_${idx}`);
+        const expEl = document.getElementById(`pt_exp_${ex.id}_${idx}`);
+        const rawVal = inputEl ? inputEl.value : (window.prepositionsTopicAnswers[ex.id][idx] || '');
+        window.prepositionsTopicAnswers[ex.id][idx] = rawVal;
+        const normalized = rawVal.trim().toLowerCase().replace(/\s+/g, ' ');
+        const isCorrect = q.a.some(ans => ans.toLowerCase() === normalized);
+
+        if (isCorrect) {
+            correctCount++;
+            if (inputEl) {
+                inputEl.style.borderColor = '#16a34a';
+                inputEl.style.background = '#f0fdf4';
+                inputEl.style.color = '#166534';
+            }
+            if (expEl) {
+                expEl.style.display = 'block';
+                expEl.style.background = '#f0fdf4';
+                expEl.style.borderLeft = '4px solid #16a34a';
+                expEl.style.color = '#14532d';
+                expEl.innerHTML = `✅ <b>Chính xác!</b> Đáp án: <b>${q.display}</b> — ${q.exp}`;
+            }
+        } else {
+            if (inputEl) {
+                inputEl.style.borderColor = '#dc2626';
+                inputEl.style.background = '#fef2f2';
+                inputEl.style.color = '#991b1b';
+            }
+            if (expEl) {
+                expEl.style.display = 'block';
+                expEl.style.background = '#fef2f2';
+                expEl.style.borderLeft = '4px solid #dc2626';
+                expEl.style.color = '#7f1d1d';
+                const userNote = normalized ? `Bạn nhập: <i>"${rawVal.trim()}"</i> · ` : '<i>(Chưa điền)</i> · ';
+                expEl.innerHTML = `❌ <b>Chưa đúng!</b> ${userNote}Đáp án đúng: <b style="color: #047857; background: #d1fae5; padding: 1px 7px; border-radius: 5px;">${q.display}</b><br><span style="color: #334155; display: inline-block; margin-top: 4px;">💡 <b>Giải thích:</b> ${q.exp}</span>`;
+            }
+        }
+    });
+
+    const scoreBox = document.getElementById(`pt_score_${ex.id}`);
+    if (scoreBox) {
+        const pct = Math.round((correctCount / ex.questions.length) * 100);
+        const passed = pct >= 80;
+        scoreBox.style.display = 'flex';
+        scoreBox.style.background = passed ? '#ecfdf5' : '#fffbeb';
+        scoreBox.style.borderColor = passed ? '#34d399' : '#fcd34d';
+        scoreBox.style.color = passed ? '#065f46' : '#92400e';
+        scoreBox.innerHTML = `<span>${passed ? '🎉' : '📝'} <b>Kết quả ${ex.code}:</b> Đúng <b>${correctCount}/${ex.questions.length}</b> câu (${pct}%)</span><span style="font-size: 0.9rem; font-weight: 600;">${passed ? 'Xuất sắc! Tiếp tục phát huy nhé!' : 'Xem lại các câu màu đỏ và giải thích bên trên nhé!'}</span>`;
+    }
+    if (typeof window.saveProgress === 'function') window.saveProgress(true);
+    if (typeof window.showExerciseResult === 'function') {
+        window.showExerciseResult(correctCount, ex.questions.length, `KẾT QUẢ ${ex.code}: ${ex.shortTitle}`);
+    }
+};
+
+window.resetPrepositionsTopicExercise = function(exIdx) {
+    const ex = prepositionsTopicExercisesData[exIdx];
+    if (!ex) return;
+    if (!window.prepositionsTopicAnswers) window.prepositionsTopicAnswers = {};
+    window.prepositionsTopicAnswers[ex.id] = new Array(ex.questions.length).fill('');
+    ex.questions.forEach((q, idx) => {
+        const inputEl = document.getElementById(`pt_${ex.id}_${idx}`);
+        const expEl = document.getElementById(`pt_exp_${ex.id}_${idx}`);
+        if (inputEl) {
+            inputEl.value = '';
+            inputEl.style.borderColor = '#cbd5e1';
+            inputEl.style.background = 'white';
+            inputEl.style.color = '#1e293b';
+        }
+        if (expEl) expEl.style.display = 'none';
+    });
+    const scoreBox = document.getElementById(`pt_score_${ex.id}`);
+    if (scoreBox) scoreBox.style.display = 'none';
+    if (typeof window.saveProgress === 'function') window.saveProgress(true);
+};
+
 window.renderPrepositionsDetail = function(activeTab = 'theory') {
     const contentWrapper = document.getElementById('content-wrapper');
     
@@ -9929,6 +10121,12 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
     if (!window.prepositionsAnswersExtra1) window.prepositionsAnswersExtra1 = new Array(prepositionsPracticeExtra1.length).fill('');
     if (!window.prepositionsAnswersExtra2) window.prepositionsAnswersExtra2 = new Array(prepositionsPracticeExtra2.length).fill('');
     if (!window.prepositionsAnswersExtra3) window.prepositionsAnswersExtra3 = new Array(prepositionsPracticeExtra3.length).fill('');
+    if (!window.prepositionsTopicAnswers) window.prepositionsTopicAnswers = {};
+    prepositionsTopicExercisesData.forEach(ex => {
+        if (!window.prepositionsTopicAnswers[ex.id] || window.prepositionsTopicAnswers[ex.id].length !== ex.questions.length) {
+            window.prepositionsTopicAnswers[ex.id] = new Array(ex.questions.length).fill('');
+        }
+    });
 
     const tabsHtml = `
         <div class="tabs-container">
@@ -10109,8 +10307,83 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
             </div>
         `).join('');
 
+        const prepJumpPillsHtml = prepositionsTopicExercisesData.map((ex) => `
+            <button type="button" onclick="document.getElementById('pt_card_${ex.id}')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" style="padding: 8px 14px; border-radius: 999px; border: 2px solid ${ex.borderCol}; background: ${ex.lightBg}; color: ${ex.accent}; font-weight: 800; font-size: 0.88rem; cursor: pointer;">
+                ${ex.code}: ${ex.shortTitle}
+            </button>
+        `).join('');
+
+        const prepTopicCardsHtml = prepositionsTopicExercisesData.map((ex, exIdx) => {
+            const bankPills = ex.wordBank.map(w => `<span style="background: white; color: ${ex.accent}; border: 1px solid ${ex.borderCol}; padding: 3px 10px; border-radius: 999px; font-weight: 800; font-size: 0.86rem;">${w}</span>`).join('');
+            const rowsHtml = ex.questions.map((q, idx) => {
+                const savedVal = (window.prepositionsTopicAnswers[ex.id][idx] || '').replace(/"/g, '&quot;');
+                const nextId = idx + 1 < ex.questions.length ? `pt_${ex.id}_${idx + 1}` : '';
+                return `
+                <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 13px 16px;">
+                    <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 1.07rem; line-height: 2; color: #1e293b;">
+                        <span style="background: ${ex.lightBg}; color: ${ex.accent}; border: 1px solid ${ex.borderCol}; min-width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.88rem; flex-shrink: 0;">${idx + 1}</span>
+                        <div style="flex: 1; min-width: 220px;">
+                            <span>${q.before}</span>
+                            <input type="text" id="pt_${ex.id}_${idx}" value="${savedVal}" placeholder="gõ đáp án..." autocomplete="off" spellcheck="false"
+                                style="width: 140px; max-width: 100%; padding: 4px 10px; margin: 0 5px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1.02rem; font-weight: 700; color: #1e293b; background: white; outline: none; text-align: center; transition: all 0.2s;"
+                                onfocus="this.style.borderColor='${ex.accent}'"
+                                onblur="if(this.style.background === 'white' || !this.style.background) this.style.borderColor='#cbd5e1'"
+                                oninput="window.prepositionsTopicAnswers['${ex.id}'][${idx}] = this.value; this.style.background='white'; this.style.color='#1e293b'; this.style.borderColor='${ex.accent}'; const e=document.getElementById('pt_exp_${ex.id}_${idx}'); if(e) e.style.display='none'; if(typeof window.saveProgress==='function') window.saveProgress(true);"
+                                onkeydown="if(event.key==='Enter'){ event.preventDefault(); ${nextId ? `document.getElementById('${nextId}')?.focus();` : `window.checkPrepositionsTopicExercise(${exIdx});`} }">
+                            ${q.hint ? `<b style="color: ${ex.accent}; font-size: 0.96rem;">${q.hint}</b> ` : ''}<span>${q.after}</span>
+                        </div>
+                    </div>
+                    <div id="pt_exp_${ex.id}_${idx}" style="display: none; margin-top: 10px; margin-left: 38px; padding: 9px 13px; border-radius: 8px; font-size: 0.94rem; line-height: 1.55;"></div>
+                </div>
+                `;
+            }).join('');
+
+            return `
+            <div id="pt_card_${ex.id}" style="background: white; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-md); margin-bottom: 28px; border-top: 6px solid ${ex.accent}; scroll-margin-top: 20px;">
+                <div style="margin-bottom: 12px;">
+                    <span style="display: inline-block; background: ${ex.lightBg}; color: ${ex.accent}; border: 1px solid ${ex.borderCol}; font-weight: 900; font-size: 0.8rem; padding: 3px 11px; border-radius: 999px; margin-bottom: 6px;">⚡ ${ex.questions.length} CÂU GÕ TỪ</span>
+                    <h2 style="color: ${ex.accent}; margin: 0 0 4px 0; font-size: 1.32rem; font-weight: 900;">${ex.title}</h2>
+                    <p style="font-size: 0.98rem; margin: 0; color: var(--text-muted);">${ex.subtitle}</p>
+                </div>
+                <div style="background: ${ex.lightBg}; border: 1.5px dashed ${ex.accent}; border-radius: 11px; padding: 9px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 16px;">
+                    <span style="font-weight: 900; color: ${ex.accent}; font-size: 0.86rem; margin-right: 4px;">📌 Gợi ý:</span>
+                    ${bankPills}
+                </div>
+                <div style="display: grid; gap: 10px;">
+                    ${rowsHtml}
+                </div>
+                <div id="pt_score_${ex.id}" style="display: none; margin-top: 18px; padding: 13px 18px; border-radius: 12px; border: 2px solid #34d399; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 1.02rem;"></div>
+                <div style="display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 22px;">
+                    <button type="button" onclick="window.checkPrepositionsTopicExercise(${exIdx})" style="padding: 12px 30px; background: ${ex.accent}; color: white; border: none; border-radius: 30px; font-weight: 800; cursor: pointer; font-size: 1.05rem; box-shadow: 0 4px 12px rgba(0,0,0,0.14); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                        ✅ KIỂM TRA ${ex.code}
+                    </button>
+                    <button type="button" onclick="window.resetPrepositionsTopicExercise(${exIdx})" style="padding: 11px 22px; background: white; color: #64748b; border: 2px solid #cbd5e1; border-radius: 30px; font-weight: 700; cursor: pointer; font-size: 0.98rem;" onmouseover="this.style.borderColor='#94a3b8'; this.style.color='#334155'" onmouseout="this.style.borderColor='#cbd5e1'; this.style.color='#64748b'">
+                        🔄 Làm lại
+                    </button>
+                </div>
+            </div>
+            `;
+        }).join('');
+
         contentHtml = `
             <div style="margin-top: 24px;">
+                <!-- THANH CHỌN NHANH BỘ 4 BÀI PHỦ TRỌN KIẾN THỨC GIỚI TỪ -->
+                <div style="background: linear-gradient(135deg, #f0f9ff 0%, #fdf2f8 100%); border: 2px solid #bae6fd; border-radius: 16px; padding: 16px 18px; margin-bottom: 24px;">
+                    <div style="font-weight: 900; color: #0369a1; font-size: 1.04rem; margin-bottom: 10px;">⚡ BỘ 4 BÀI LUYỆN PHỦ TRỌN KIẾN THỨC GIỚI TỪ (51 CÂU):</div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        ${prepJumpPillsHtml}
+                        <button type="button" onclick="document.getElementById('prep-extra-legacy-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" style="padding: 8px 14px; border-radius: 999px; border: 2px solid #e2e8f0; background: white; color: #475569; font-weight: 700; font-size: 0.88rem; cursor: pointer;">
+                            📚 Bài chọn từ &amp; dịch câu ↓
+                        </button>
+                    </div>
+                </div>
+
+                ${prepTopicCardsHtml}
+
+                <div id="prep-extra-legacy-section" style="margin: 36px 0 24px 0; padding: 10px 16px; background: #f1f5f9; border-left: 5px solid var(--primary-color); border-radius: 10px; font-weight: 900; color: #334155; font-size: 1.08rem; scroll-margin-top: 20px;">
+                    📚 BÀI TẬP CHỌN TỪ &amp; DỊCH CÂU TỔNG HỢP
+                </div>
+
                 <div style="margin-bottom: 40px;">
                     <h2 style="color: var(--primary-color); font-size: 1.4rem; margin-bottom: 16px;">BÀI TẬP THÊM 1 (CHỌN TỪ ĐÚNG)</h2>
                     <p style="font-size: 1.05rem; color: #475569; margin-bottom: 24px;"><i>Chọn từ trong ngoặc để điền vào chỗ trống sao cho phù hợp.</i></p>
