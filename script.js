@@ -9568,245 +9568,299 @@ window.renderAdjectivesDetail = function(activeTab = 'theory') {
 
 const prepositionsTheoryData = [
     {
-        title: '⏰ 1. GIỚI TỪ CHỈ THỜI GIAN (PREPOSITIONS OF TIME)',
+        title: '📌 TỔNG QUAN: KIẾN THỨC GIỚI TỪ (PREPOSITIONS)',
         content: `
         <div class="adj-wrap">
-            <!-- Funnel Banner -->
-            <div class="adj-banner" style="background: linear-gradient(135deg, #1d4ed8 0%, #059669 55%, #dc2626 100%);">
+            <!-- Hero Banner + Toggle Poster -->
+            <div class="adj-banner" style="background: linear-gradient(135deg, #0369a1 0%, #0284c7 52%, #2563eb 100%);">
                 <div style="display: flex; align-items: center; gap: 12px;">
-                    <span style="font-size: 1.9rem;">⏳</span>
+                    <span style="font-size: 2rem;">🧭</span>
                     <div>
-                        <div style="font-weight: 900; font-size: 1.15rem;">QUY TẮC HÌNH PHỄU: IN ➔ ON ➔ AT (TỪ RỘNG ĐẾN HẸP)</div>
-                        <div style="font-size: 0.9rem; opacity: 0.95;">🌍 IN (Khoảng rộng) &nbsp;➔&nbsp; 📅 ON (Ngày / Thứ) &nbsp;➔&nbsp; 🎯 AT (Giờ / Mốc chính xác)</div>
+                        <div style="font-weight: 900; font-size: 1.2rem; letter-spacing: 0.3px;">KIẾN THỨC GIỚI TỪ (PREPOSITIONS) — CHUẨN VSTEP</div>
+                        <div style="font-size: 0.92rem; opacity: 0.96;">Từ dùng để chỉ mối quan hệ về <b>thời gian, địa điểm, hướng đi, mục đích, phương thức...</b> giữa các thành phần trong câu.</div>
                     </div>
                 </div>
+                <button type="button" onclick="const box = document.getElementById('prep-poster-box'); const open = box.style.display === 'none'; box.style.display = open ? 'block' : 'none'; this.innerHTML = open ? '🔼 Ẩn Infographic gốc' : '🖼️ Xem Infographic gốc';" style="background: white; color: #0369a1; border: none; padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 0.88rem; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.14); white-space: nowrap;">
+                    🖼️ Xem Infographic gốc
+                </button>
             </div>
 
-            <!-- 3 Cột IN - ON - AT -->
+            <!-- Collapsible Original Infographic Poster -->
+            <div id="prep-poster-box" style="display: none; background: #f8fafc; border: 2px solid #bae6fd; border-radius: 16px; padding: 14px; text-align: center;">
+                <a href="prepositions_vstep.jpg" target="_blank" title="Nhấp để mở ảnh cỡ lớn">
+                    <img src="prepositions_vstep.jpg?v=20261214" alt="Infographic Kiến thức Giới từ VSTEP" style="max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.1); cursor: zoom-in;">
+                </a>
+                <div style="margin-top: 8px; font-size: 0.88rem; color: #64748b; font-style: italic;">🔍 Nhấp vào ảnh để xem kích thước đầy đủ hoặc tải về ôn tập</div>
+            </div>
+
+            <!-- Hàng I, II, III dạng 3 cột -->
             <div class="adj-grid-3">
-                <!-- IN -->
+                <!-- I. Vai trò -->
+                <div class="cu-card" style="border-color: #7dd3fc; background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);">
+                    <div class="cu-card-head" style="background: linear-gradient(135deg, #0284c7, #0ea5e9);">
+                        <div style="font-weight: 900; font-size: 1.05rem;">🎯 I. Vai trò</div>
+                    </div>
+                    <div class="cu-card-body" style="gap: 9px; font-size: 0.96rem; color: #1e293b;">
+                        <div>✅ Chỉ <b>vị trí, thời gian, hướng đi</b>.</div>
+                        <div>✅ <b>Liên kết</b> các từ trong câu.</div>
+                        <div>✅ Giúp câu <b>rõ nghĩa, tự nhiên và chính xác</b> hơn.</div>
+                    </div>
+                </div>
+
+                <!-- II. Giới từ thông dụng -->
                 <div class="cu-card" style="border-color: #93c5fd; background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);">
                     <div class="cu-card-head" style="background: linear-gradient(135deg, #1d4ed8, #3b82f6);">
-                        <div style="font-weight: 900; font-size: 1.25rem; display: flex; align-items: center; justify-content: space-between;">
-                            <span>🌍 IN</span>
-                            <span style="font-size: 0.85rem; background: rgba(255,255,255,0.22); padding: 2px 10px; border-radius: 999px;">Khoảng rộng</span>
-                        </div>
+                        <div style="font-weight: 900; font-size: 1.05rem;">📋 II. Giới từ thông dụng</div>
                     </div>
-                    <div class="cu-card-body" style="gap: 10px;">
-                        <div class="cu-pill-list">
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">Năm</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">Tháng</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">Mùa</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">Buổi</span>
-                        </div>
-                        <div style="background: white; border: 1.5px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 10px; padding: 10px 12px; font-size: 0.94rem; color: #1e293b; line-height: 1.6;">
-                            • <b style="color: #1d4ed8;">in</b> 2024, <b style="color: #1d4ed8;">in</b> July<br>
-                            • <b style="color: #1d4ed8;">in</b> spring, <b style="color: #1d4ed8;">in</b> the morning
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ON -->
-                <div class="cu-card" style="border-color: #86efac; background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);">
-                    <div class="cu-card-head" style="background: linear-gradient(135deg, #15803d, #22c55e);">
-                        <div style="font-weight: 900; font-size: 1.25rem; display: flex; align-items: center; justify-content: space-between;">
-                            <span>📅 ON</span>
-                            <span style="font-size: 0.85rem; background: rgba(255,255,255,0.22); padding: 2px 10px; border-radius: 999px;">Cụ thể hơn</span>
-                        </div>
-                    </div>
-                    <div class="cu-card-body" style="gap: 10px;">
-                        <div class="cu-pill-list">
-                            <span class="cu-q-pill" style="background: #dcfce7; color: #166534;">Thứ</span>
-                            <span class="cu-q-pill" style="background: #dcfce7; color: #166534;">Ngày tháng</span>
-                            <span class="cu-q-pill" style="background: #dcfce7; color: #166534;">Dịp Lễ</span>
-                            <span class="cu-q-pill" style="background: #dcfce7; color: #166534;">Thứ + Buổi</span>
-                        </div>
-                        <div style="background: white; border: 1.5px solid #bbf7d0; border-left: 4px solid #16a34a; border-radius: 10px; padding: 10px 12px; font-size: 0.94rem; color: #1e293b; line-height: 1.6;">
-                            • <b style="color: #15803d;">on</b> Tuesday, <b style="color: #15803d;">on</b> July 5th<br>
-                            • <b style="color: #15803d;">on</b> Tet holiday, <b style="color: #15803d;">on</b> Monday morning
+                    <div class="cu-card-body">
+                        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">at</span>
+                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">in</span>
+                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">on</span>
+                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">of</span>
+                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">for</span>
+                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">to</span>
+                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">from</span>
+                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">with</span>
+                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">by</span>
+                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">about</span>
+                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">without</span>
+                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">during</span>
+                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">before</span>
+                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">after</span>
+                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">between</span>
+                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">among</span>
+                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">through</span>
+                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">into</span>
+                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">onto</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- AT -->
-                <div class="cu-card" style="border-color: #fca5a5; background: linear-gradient(180deg, #ffffff 0%, #fef2f2 100%);">
-                    <div class="cu-card-head" style="background: linear-gradient(135deg, #b91c1c, #ef4444);">
-                        <div style="font-weight: 900; font-size: 1.25rem; display: flex; align-items: center; justify-content: space-between;">
-                            <span>🎯 AT</span>
-                            <span style="font-size: 0.85rem; background: rgba(255,255,255,0.22); padding: 2px 10px; border-radius: 999px;">Chi tiết nhất</span>
+                <!-- III. Giới từ + Danh từ / V-ing -->
+                <div class="cu-card" style="border-color: #a5b4fc; background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%);">
+                    <div class="cu-card-head" style="background: linear-gradient(135deg, #4338ca, #6366f1);">
+                        <div style="font-weight: 900; font-size: 1.05rem;">📎 III. Giới từ + N / V-ing</div>
+                    </div>
+                    <div class="cu-card-body" style="gap: 8px; font-size: 0.95rem; color: #1e293b;">
+                        <div style="background: white; border: 1px solid #c7d2fe; border-radius: 9px; padding: 7px 10px;">
+                            • <b style="color: #dc2626;">after</b> the meeting <span style="color: #64748b;"><i>(sau cuộc họp)</i></span>
                         </div>
-                    </div>
-                    <div class="cu-card-body" style="gap: 10px;">
-                        <div class="cu-pill-list">
-                            <span class="cu-q-pill" style="background: #fee2e2; color: #991b1b;">Giờ giấc</span>
-                            <span class="cu-q-pill" style="background: #fee2e2; color: #991b1b;">Thời điểm cố định</span>
+                        <div style="background: white; border: 1px solid #c7d2fe; border-radius: 9px; padding: 7px 10px;">
+                            • interested <b style="color: #dc2626;">in</b> <u>learning</u> <span style="color: #64748b;"><i>(hứng thú với việc học)</i></span>
                         </div>
-                        <div style="background: white; border: 1.5px solid #fecaca; border-left: 4px solid #dc2626; border-radius: 10px; padding: 10px 12px; font-size: 0.94rem; color: #1e293b; line-height: 1.6;">
-                            • <b style="color: #dc2626;">at</b> 5:30 p.m., <b style="color: #dc2626;">at</b> noon<br>
-                            • <b style="color: #dc2626;">at</b> midnight, <b style="color: #dc2626;">at</b> night
+                        <div style="background: white; border: 1px solid #c7d2fe; border-radius: 9px; padding: 7px 10px;">
+                            • good <b style="color: #dc2626;">at</b> <u>speaking</u> <span style="color: #64748b;"><i>(giỏi về nói)</i></span>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 4 Giới từ thời gian khác -->
-            <div style="background: #faf5ff; border: 2px solid #d8b4fe; border-radius: 16px; padding: 16px;">
-                <div style="font-weight: 900; color: #6b21a8; font-size: 1.02rem; margin-bottom: 12px;">✨ 4 Giới từ chỉ thời gian quan trọng khác:</div>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
-                    <div style="background: white; border: 1.5px solid #e9d5ff; border-radius: 12px; padding: 12px;">
-                        <span style="background: #ede9fe; color: #7c3aed; font-weight: 900; padding: 2px 10px; border-radius: 999px; font-size: 0.95rem;">⏳ FOR</span>
-                        <div style="margin-top: 6px; font-size: 0.92rem; color: #334155;"><b>Khoảng</b> thời gian<br><i style="color: #64748b;">(for 3 years, for 2 weeks)</i></div>
-                    </div>
-                    <div style="background: white; border: 1.5px solid #e9d5ff; border-radius: 12px; padding: 12px;">
-                        <span style="background: #ede9fe; color: #7c3aed; font-weight: 900; padding: 2px 10px; border-radius: 999px; font-size: 0.95rem;">📌 SINCE</span>
-                        <div style="margin-top: 6px; font-size: 0.92rem; color: #334155;"><b>Mốc</b> thời gian bắt đầu<br><i style="color: #64748b;">(since 2023, since last year)</i></div>
-                    </div>
-                    <div style="background: white; border: 1.5px solid #e9d5ff; border-radius: 12px; padding: 12px;">
-                        <span style="background: #ede9fe; color: #7c3aed; font-weight: 900; padding: 2px 10px; border-radius: 999px; font-size: 0.95rem;">🗓️ DURING</span>
-                        <div style="margin-top: 6px; font-size: 0.92rem; color: #334155;">Trong suốt <b>sự kiện (+ N)</b><br><i style="color: #64748b;">(during class, during holiday)</i></div>
-                    </div>
-                    <div style="background: white; border: 1.5px solid #e9d5ff; border-radius: 12px; padding: 12px;">
-                        <span style="background: #ede9fe; color: #7c3aed; font-weight: 900; padding: 2px 10px; border-radius: 999px; font-size: 0.95rem;">⏩ BEFORE / AFTER / UNTIL</span>
-                        <div style="margin-top: 6px; font-size: 0.92rem; color: #334155;">Trước khi / Sau khi / Cho đến khi<br><i style="color: #64748b;">(before the exam, after work)</i></div>
                     </div>
                 </div>
             </div>
         </div>`
     },
     {
-        title: '📍 2. GIỚI TỪ CHỈ NƠI CHỐN (PREPOSITIONS OF PLACE)',
+        title: '📖 IV. CÁC NHÓM GIỚI TỪ THƯỜNG GẶP VÀ CÁCH DÙNG',
         content: `
         <div class="adj-wrap">
-            <!-- Funnel Banner -->
-            <div class="adj-banner" style="background: linear-gradient(135deg, #0284c7 0%, #10b981 55%, #f43f5e 100%);">
-                <div style="display: flex; align-items: center; gap: 12px;">
-                    <span style="font-size: 1.9rem;">🗺️</span>
-                    <div>
-                        <div style="font-weight: 900; font-size: 1.15rem;">QUY TẮC HÌNH PHỄU NƠI CHỐN: IN ➔ ON ➔ AT</div>
-                        <div style="font-size: 0.9rem; opacity: 0.95;">🏙️ IN (Vùng rộng / Bên trong) &nbsp;➔&nbsp; 🛣️ ON (Bề mặt / Đường / MXH) &nbsp;➔&nbsp; 📌 AT (Địa chỉ cụ thể)</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 3 Cột IN - ON - AT -->
-            <div class="adj-grid-3">
-                <!-- IN -->
-                <div class="cu-card" style="border-color: #93c5fd; background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);">
-                    <div class="cu-card-head" style="background: linear-gradient(135deg, #1d4ed8, #3b82f6);">
-                        <div style="font-weight: 900; font-size: 1.25rem; display: flex; align-items: center; justify-content: space-between;">
-                            <span>🏙️ IN</span>
-                            <span style="font-size: 0.84rem; background: rgba(255,255,255,0.22); padding: 2px 10px; border-radius: 999px;">Vùng rộng / Bên trong</span>
-                        </div>
-                    </div>
-                    <div class="cu-card-body" style="gap: 10px;">
-                        <div class="cu-pill-list">
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">Quốc gia</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">Thành phố</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">Không gian kín</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">Sách / Ảnh</span>
-                        </div>
-                        <div style="background: white; border: 1.5px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 10px; padding: 10px 12px; font-size: 0.94rem; color: #1e293b; line-height: 1.6;">
-                            • <b style="color: #1d4ed8;">in</b> Viet Nam, <b style="color: #1d4ed8;">in</b> Can Tho city<br>
-                            • <b style="color: #1d4ed8;">in</b> a book, <b style="color: #1d4ed8;">in</b> a picture
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ON -->
-                <div class="cu-card" style="border-color: #86efac; background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);">
-                    <div class="cu-card-head" style="background: linear-gradient(135deg, #15803d, #22c55e);">
-                        <div style="font-weight: 900; font-size: 1.25rem; display: flex; align-items: center; justify-content: space-between;">
-                            <span>🛣️ ON</span>
-                            <span style="font-size: 0.84rem; background: rgba(255,255,255,0.22); padding: 2px 10px; border-radius: 999px;">Bề mặt / Mạng XH</span>
-                        </div>
-                    </div>
-                    <div class="cu-card-body" style="gap: 10px;">
-                        <div class="cu-pill-list">
-                            <span class="cu-q-pill" style="background: #dcfce7; color: #166534;">Tên đường</span>
-                            <span class="cu-q-pill" style="background: #dcfce7; color: #166534;">Tầng lầu</span>
-                            <span class="cu-q-pill" style="background: #dcfce7; color: #166534;">Màn hình / MXH</span>
-                        </div>
-                        <div style="background: white; border: 1.5px solid #bbf7d0; border-left: 4px solid #16a34a; border-radius: 10px; padding: 10px 12px; font-size: 0.94rem; color: #1e293b; line-height: 1.6;">
-                            • <b style="color: #15803d;">on</b> 3/2 street, <b style="color: #15803d;">on</b> the first floor<br>
-                            • <b style="color: #15803d;">on</b> Facebook, <b style="color: #15803d;">on</b> campus
-                        </div>
-                    </div>
-                </div>
-
-                <!-- AT -->
-                <div class="cu-card" style="border-color: #fca5a5; background: linear-gradient(180deg, #ffffff 0%, #fef2f2 100%);">
-                    <div class="cu-card-head" style="background: linear-gradient(135deg, #b91c1c, #ef4444);">
-                        <div style="font-weight: 900; font-size: 1.25rem; display: flex; align-items: center; justify-content: space-between;">
-                            <span>📌 AT</span>
-                            <span style="font-size: 0.84rem; background: rgba(255,255,255,0.22); padding: 2px 10px; border-radius: 999px;">Điểm cụ thể</span>
-                        </div>
-                    </div>
-                    <div class="cu-card-body" style="gap: 10px;">
-                        <div class="cu-pill-list">
-                            <span class="cu-q-pill" style="background: #fee2e2; color: #991b1b;">Địa chỉ có số nhà</span>
-                            <span class="cu-q-pill" style="background: #fee2e2; color: #991b1b;">Địa điểm công cộng</span>
-                        </div>
-                        <div style="background: white; border: 1.5px solid #fecaca; border-left: 4px solid #dc2626; border-radius: 10px; padding: 10px 12px; font-size: 0.94rem; color: #1e293b; line-height: 1.6;">
-                            • <b style="color: #dc2626;">at</b> 132 3/2 street<br>
-                            • <b style="color: #dc2626;">at</b> the hospital, <b style="color: #dc2626;">at</b> the bookstore
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Giới từ chỉ khoảng cách gần -->
-            <div style="background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 2px solid #fdba74; border-radius: 14px; padding: 14px 18px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-                <span style="font-size: 1.8rem;">📍</span>
-                <div style="flex: 1;">
-                    <div style="font-weight: 900; color: #c2410c; font-size: 1.05rem;">BY / NEAR / CLOSE TO — Nghĩa là "gần với"</div>
-                    <div style="color: #7c2d12; font-size: 0.96rem; margin-top: 2px;">VD: <b>by</b> the lake <i>(cạnh hồ)</i> · <b>near</b> the cinema <i>(gần rạp phim)</i> · <b>close to</b> the school library <i>(gần thư viện)</i>.</div>
-                </div>
-            </div>
-        </div>`
-    },
-    {
-        title: '🔗 3. CỤM GIỚI TỪ CỐ ĐỊNH (COLLOCATIONS HAY THI VSTEP)',
-        content: `
-        <div class="adj-wrap">
-            <p style="margin: 0; color: #334155; font-size: 1.02rem;">Nhiều động từ và tính từ luôn đi kèm với một <b>giới từ cố định</b> — học thuộc theo cụm sẽ giúp bạn tránh sai ngữ pháp tuyệt đối khi viết câu:</p>
-
             <div class="adj-grid-2">
-                <!-- ĐỘNG TỪ + GIỚI TỪ -->
-                <div class="cu-card" style="border-color: #7dd3fc;">
-                    <div class="cu-card-head" style="background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);">
-                        <div style="font-weight: 900; font-size: 1.1rem;">⚡ ĐỘNG TỪ + GIỚI TỪ</div>
-                        <div style="font-size: 0.88rem; opacity: 0.95;">Verb + Preposition Collocations</div>
+                <!-- 1. Chỉ thời gian -->
+                <div class="cu-card" style="border-color: #f9a8d4; background: linear-gradient(180deg, #ffffff 0%, #fdf2f8 100%);">
+                    <div class="cu-card-head" style="background: linear-gradient(135deg, #be185d, #ec4899);">
+                        <div style="font-weight: 900; font-size: 1.12rem;">📅 1. Chỉ thời gian</div>
+                        <div style="font-size: 0.86rem; opacity: 0.95;">Diễn tả thời điểm, khoảng thời gian.</div>
                     </div>
                     <div class="cu-card-body" style="gap: 8px;">
-                        <div class="adj-word-row" style="padding: 8px 12px;"><span><b>depend</b> <span style="background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 999px; font-weight: 800;">on</span></span><span style="color: #64748b; font-size: 0.9rem;">phụ thuộc vào</span></div>
-                        <div class="adj-word-row" style="padding: 8px 12px;"><span><b>focus / concentrate</b> <span style="background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 999px; font-weight: 800;">on</span></span><span style="color: #64748b; font-size: 0.9rem;">tập trung vào</span></div>
-                        <div class="adj-word-row" style="padding: 8px 12px;"><span><b>wait</b> <span style="background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 999px; font-weight: 800;">for</span></span><span style="color: #64748b; font-size: 0.9rem;">chờ đợi</span></div>
-                        <div class="adj-word-row" style="padding: 8px 12px;"><span><b>apologize</b> <span style="background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 999px; font-weight: 800;">for</span></span><span style="color: #64748b; font-size: 0.9rem;">xin lỗi vì</span></div>
-                        <div class="adj-word-row" style="padding: 8px 12px;"><span><b>listen</b> <span style="background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 999px; font-weight: 800;">to</span></span><span style="color: #64748b; font-size: 0.9rem;">lắng nghe</span></div>
-                        <div class="adj-word-row" style="padding: 8px 12px;"><span><b>look forward</b> <span style="background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 999px; font-weight: 800;">to (+ V-ing)</span></span><span style="color: #64748b; font-size: 0.9rem;">mong đợi</span></div>
+                        <div style="display: grid; gap: 5px; font-size: 0.95rem; color: #1e293b;">
+                            <div style="border-bottom: 1px dashed #fbcfe8; padding-bottom: 4px;"><b style="color: #be185d;">at:</b> vào lúc <i>(giờ cụ thể, at night, at noon)</i></div>
+                            <div style="border-bottom: 1px dashed #fbcfe8; padding-bottom: 4px;"><b style="color: #be185d;">in:</b> vào <i>(tháng, năm, mùa, buổi trong ngày)</i></div>
+                            <div style="border-bottom: 1px dashed #fbcfe8; padding-bottom: 4px;"><b style="color: #be185d;">on:</b> vào <i>(ngày trong tuần, ngày cụ thể, dịp lễ)</i></div>
+                            <div style="border-bottom: 1px dashed #fbcfe8; padding-bottom: 4px;"><b style="color: #be185d;">during:</b> trong suốt <i>(một khoảng / sự kiện + N)</i></div>
+                            <div style="border-bottom: 1px dashed #fbcfe8; padding-bottom: 4px;"><b style="color: #be185d;">before / after:</b> trước khi / sau khi</div>
+                            <div><b style="color: #be185d;">for / since:</b> trong khoảng <i>(for 2 years)</i> / kể từ mốc <i>(since 2018)</i></div>
+                        </div>
+                        <div style="background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 11px; padding: 10px 12px; font-size: 0.93rem; line-height: 1.65; color: #1e293b;">
+                            <div style="font-weight: 900; color: #b45309; margin-bottom: 3px;">Ví dụ:</div>
+                            • The meeting starts <b style="color: #dc2626;">at</b> 8 a.m.<br>
+                            • I was born <b style="color: #dc2626;">in</b> 1996.<br>
+                            • We will go out <b style="color: #dc2626;">on</b> Sunday.<br>
+                            • I studied a lot <b style="color: #dc2626;">during</b> the exam.
+                        </div>
                     </div>
                 </div>
 
-                <!-- TÍNH TỪ + GIỚI TỪ -->
-                <div class="cu-card" style="border-color: #6ee7b7;">
-                    <div class="cu-card-head" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%);">
-                        <div style="font-weight: 900; font-size: 1.1rem;">🎨 TÍNH TỪ + GIỚI TỪ</div>
-                        <div style="font-size: 0.88rem; opacity: 0.95;">Adjective + Preposition Collocations</div>
+                <!-- 2. Chỉ địa điểm -->
+                <div class="cu-card" style="border-color: #7dd3fc; background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);">
+                    <div class="cu-card-head" style="background: linear-gradient(135deg, #0369a1, #0ea5e9);">
+                        <div style="font-weight: 900; font-size: 1.12rem;">📍 2. Chỉ địa điểm</div>
+                        <div style="font-size: 0.86rem; opacity: 0.95;">Diễn tả vị trí, nơi chốn.</div>
                     </div>
                     <div class="cu-card-body" style="gap: 8px;">
-                        <div class="adj-word-row" style="padding: 8px 12px;"><span><b>good / bad</b> <span style="background: #d1fae5; color: #047857; padding: 2px 8px; border-radius: 999px; font-weight: 800;">at</span></span><span style="color: #64748b; font-size: 0.9rem;">giỏi / tệ về</span></div>
-                        <div class="adj-word-row" style="padding: 8px 12px;"><span><b>interested</b> <span style="background: #d1fae5; color: #047857; padding: 2px 8px; border-radius: 999px; font-weight: 800;">in</span></span><span style="color: #64748b; font-size: 0.9rem;">thích thú với</span></div>
-                        <div class="adj-word-row" style="padding: 8px 12px;"><span><b>famous</b> <span style="background: #d1fae5; color: #047857; padding: 2px 8px; border-radius: 999px; font-weight: 800;">for</span></span><span style="color: #64748b; font-size: 0.9rem;">nổi tiếng vì</span></div>
-                        <div class="adj-word-row" style="padding: 8px 12px;"><span><b>responsible</b> <span style="background: #d1fae5; color: #047857; padding: 2px 8px; border-radius: 999px; font-weight: 800;">for</span></span><span style="color: #64748b; font-size: 0.9rem;">chịu trách nhiệm</span></div>
-                        <div class="adj-word-row" style="padding: 8px 12px;"><span><b>afraid</b> <span style="background: #d1fae5; color: #047857; padding: 2px 8px; border-radius: 999px; font-weight: 800;">of</span></span><span style="color: #64748b; font-size: 0.9rem;">sợ hãi</span></div>
+                        <div style="display: grid; gap: 5px; font-size: 0.95rem; color: #1e293b;">
+                            <div style="border-bottom: 1px dashed #bae6fd; padding-bottom: 4px;"><b style="color: #0369a1;">at:</b> tại <i>(điểm cụ thể, số nhà, công cộng)</i></div>
+                            <div style="border-bottom: 1px dashed #bae6fd; padding-bottom: 4px;"><b style="color: #0369a1;">in:</b> trong <i>(không gian lớn, thành phố, quốc gia)</i></div>
+                            <div style="border-bottom: 1px dashed #bae6fd; padding-bottom: 4px;"><b style="color: #0369a1;">on:</b> trên <i>(bề mặt, tên đường, on campus, on Facebook)</i></div>
+                            <div style="border-bottom: 1px dashed #bae6fd; padding-bottom: 4px;"><b style="color: #0369a1;">under:</b> dưới &nbsp;|&nbsp; <b style="color: #0369a1;">near / close to:</b> gần với</div>
+                            <div style="border-bottom: 1px dashed #bae6fd; padding-bottom: 4px;"><b style="color: #0369a1;">between:</b> giữa <i>(hai người/vật)</i></div>
+                            <div><b style="color: #0369a1;">among:</b> giữa <i>(nhiều người/vật)</i></div>
+                        </div>
+                        <div style="background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 11px; padding: 10px 12px; font-size: 0.93rem; line-height: 1.65; color: #1e293b;">
+                            <div style="font-weight: 900; color: #b45309; margin-bottom: 3px;">Ví dụ:</div>
+                            • She is <b style="color: #dc2626;">at</b> the bus stop.<br>
+                            • The books are <b style="color: #dc2626;">in</b> the bag.<br>
+                            • The laptop is <b style="color: #dc2626;">on</b> the table.<br>
+                            • He is sitting <b style="color: #dc2626;">between</b> his friends.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Chỉ hướng / sự di chuyển -->
+                <div class="cu-card" style="border-color: #86efac; background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);">
+                    <div class="cu-card-head" style="background: linear-gradient(135deg, #15803d, #22c55e);">
+                        <div style="font-weight: 900; font-size: 1.12rem;">🧭 3. Chỉ hướng / sự di chuyển</div>
+                        <div style="font-size: 0.86rem; opacity: 0.95;">Diễn tả hướng đi, sự di chuyển từ đâu đến đâu.</div>
+                    </div>
+                    <div class="cu-card-body" style="gap: 8px;">
+                        <div style="display: grid; gap: 5px; font-size: 0.95rem; color: #1e293b;">
+                            <div style="border-bottom: 1px dashed #bbf7d0; padding-bottom: 4px;"><b style="color: #15803d;">to:</b> đến &nbsp;|&nbsp; <b style="color: #15803d;">from:</b> từ</div>
+                            <div style="border-bottom: 1px dashed #bbf7d0; padding-bottom: 4px;"><b style="color: #15803d;">into:</b> vào trong</div>
+                            <div style="border-bottom: 1px dashed #bbf7d0; padding-bottom: 4px;"><b style="color: #15803d;">onto:</b> lên trên <i>(bề mặt)</i></div>
+                            <div style="border-bottom: 1px dashed #bbf7d0; padding-bottom: 4px;"><b style="color: #15803d;">out of:</b> ra khỏi</div>
+                            <div><b style="color: #15803d;">through:</b> xuyên qua</div>
+                        </div>
+                        <div style="background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 11px; padding: 10px 12px; font-size: 0.93rem; line-height: 1.65; color: #1e293b;">
+                            <div style="font-weight: 900; color: #b45309; margin-bottom: 3px;">Ví dụ:</div>
+                            • We walked <b style="color: #dc2626;">to</b> the park.<br>
+                            • She came <b style="color: #dc2626;">from</b> Can Tho.<br>
+                            • He went <b style="color: #dc2626;">into</b> the room.<br>
+                            • The river flows <b style="color: #dc2626;">through</b> the city.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Chỉ lý do / mục đích -->
+                <div class="cu-card" style="border-color: #c4b5fd; background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);">
+                    <div class="cu-card-head" style="background: linear-gradient(135deg, #6d28d9, #8b5cf6);">
+                        <div style="font-weight: 900; font-size: 1.12rem;">🎯 4. Chỉ lý do / mục đích</div>
+                        <div style="font-size: 0.86rem; opacity: 0.95;">Diễn tả lý do, mục đích, hoặc đối tượng hướng tới.</div>
+                    </div>
+                    <div class="cu-card-body" style="gap: 8px;">
+                        <div style="display: grid; gap: 5px; font-size: 0.95rem; color: #1e293b;">
+                            <div style="border-bottom: 1px dashed #ddd6fe; padding-bottom: 4px;"><b style="color: #6d28d9;">for:</b> cho, để <i>(mục đích)</i></div>
+                            <div style="border-bottom: 1px dashed #ddd6fe; padding-bottom: 4px;"><b style="color: #6d28d9;">because of:</b> vì, do <i>(+ Cụm danh từ / V-ing)</i></div>
+                            <div style="border-bottom: 1px dashed #ddd6fe; padding-bottom: 4px;"><b style="color: #6d28d9;">due to:</b> do <i>(nguyên nhân, trang trọng)</i></div>
+                            <div><b style="color: #6d28d9;">with:</b> với, cùng <i>(nguyên nhân / kèm theo)</i></div>
+                        </div>
+                        <div style="background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 11px; padding: 10px 12px; font-size: 0.93rem; line-height: 1.65; color: #1e293b;">
+                            <div style="font-weight: 900; color: #b45309; margin-bottom: 3px;">Ví dụ:</div>
+                            • I study English <b style="color: #dc2626;">for</b> a better job.<br>
+                            • The flight was delayed <b style="color: #dc2626;">because of</b> bad weather.<br>
+                            • She felt happy <b style="color: #dc2626;">with</b> her results.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>`
+    },
+    {
+        title: '⚙️ V. GIỚI TỪ ĐI KÈM ĐỘNG TỪ (VERB + PREPOSITION)',
+        content: `
+        <div class="adj-wrap">
+            <!-- Ghi chú định nghĩa -->
+            <div style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 2px solid #fcd34d; border-radius: 14px; padding: 13px 16px; font-size: 0.98rem; color: #78350f; display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 1.45rem;">💡</span>
+                <div>Là những <b>cụm động từ cố định</b>, trong đó động từ luôn đi với một giới từ nhất định. <b>Cần học thuộc theo cụm</b> để dùng chính xác trong VSTEP Writing &amp; Speaking!</div>
+            </div>
+
+            <!-- Bảng 30 cụm Verb + Preposition (2 cột cân đối) -->
+            <div style="background: #fffbeb; border: 2px solid #fde68a; border-radius: 16px; padding: 16px;">
+                <div style="display: inline-block; background: linear-gradient(135deg, #0284c7, #2563eb); color: white; font-weight: 900; font-size: 0.95rem; padding: 5px 16px; border-radius: 999px; margin-bottom: 14px;">
+                    ⚡ 30 CỤM ĐỘNG TỪ + GIỚI TỪ THƯỜNG GẶP NHẤT
+                </div>
+                <div class="adj-grid-2" style="gap: 10px;">
+                    <!-- Cột trái (15 cụm) -->
+                    <div style="display: grid; gap: 6px; font-size: 0.94rem;">
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>depend</b> <b style="color: #dc2626;">on</b></span><span style="color: #475569;">phụ thuộc vào</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>rely</b> <b style="color: #dc2626;">on</b></span><span style="color: #475569;">dựa vào</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>focus</b> <b style="color: #dc2626;">on</b></span><span style="color: #475569;">tập trung vào</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>concentrate</b> <b style="color: #dc2626;">on</b></span><span style="color: #475569;">tập trung vào</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>insist</b> <b style="color: #dc2626;">on</b></span><span style="color: #475569;">khăng khăng, nhất quyết</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>participate</b> <b style="color: #dc2626;">in</b></span><span style="color: #475569;">tham gia vào</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>succeed</b> <b style="color: #dc2626;">in</b></span><span style="color: #475569;">thành công trong</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>believe</b> <b style="color: #dc2626;">in</b></span><span style="color: #475569;">tin tưởng vào</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>result</b> <b style="color: #dc2626;">in</b></span><span style="color: #475569;">dẫn đến</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>suffer</b> <b style="color: #dc2626;">from</b></span><span style="color: #475569;">chịu đựng, mắc phải</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>benefit</b> <b style="color: #dc2626;">from</b></span><span style="color: #475569;">hưởng lợi từ</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>prevent ...</b> <b style="color: #dc2626;">from</b></span><span style="color: #475569;">ngăn cản ... khỏi</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>protect ...</b> <b style="color: #dc2626;">from</b></span><span style="color: #475569;">bảo vệ ... khỏi</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>contribute</b> <b style="color: #dc2626;">to</b></span><span style="color: #475569;">đóng góp vào</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>lead</b> <b style="color: #dc2626;">to</b></span><span style="color: #475569;">dẫn đến</span></div>
+                    </div>
+
+                    <!-- Cột phải (15 cụm) -->
+                    <div style="display: grid; gap: 6px; font-size: 0.94rem;">
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>belong</b> <b style="color: #dc2626;">to</b></span><span style="color: #475569;">thuộc về</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>refer</b> <b style="color: #dc2626;">to</b></span><span style="color: #475569;">đề cập đến</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>listen</b> <b style="color: #dc2626;">to</b></span><span style="color: #475569;">lắng nghe</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>apologize</b> <b style="color: #dc2626;">for</b></span><span style="color: #475569;">xin lỗi về</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>prepare</b> <b style="color: #dc2626;">for</b></span><span style="color: #475569;">chuẩn bị cho</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>apply</b> <b style="color: #dc2626;">for</b></span><span style="color: #475569;">nộp đơn xin</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>pay</b> <b style="color: #dc2626;">for</b></span><span style="color: #475569;">trả tiền cho</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>complain</b> <b style="color: #dc2626;">about</b></span><span style="color: #475569;">phàn nàn về</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>care</b> <b style="color: #dc2626;">about</b></span><span style="color: #475569;">quan tâm đến</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>think</b> <b style="color: #dc2626;">about</b></span><span style="color: #475569;">suy nghĩ về</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>deal</b> <b style="color: #dc2626;">with</b></span><span style="color: #475569;">giải quyết, xử lý</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>communicate</b> <b style="color: #dc2626;">with</b></span><span style="color: #475569;">giao tiếp với</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>provide ...</b> <b style="color: #dc2626;">with</b></span><span style="color: #475569;">cung cấp cho ...</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>agree</b> <b style="color: #dc2626;">with</b></span><span style="color: #475569;">đồng ý với</span></div>
+                        <div class="adj-word-row" style="padding: 7px 11px;"><span><b>consist</b> <b style="color: #dc2626;">of</b></span><span style="color: #475569;">bao gồm</span></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Quy tắc vàng V-ing sau Giới từ -->
-            <div style="background: #fffbeb; border: 2px dashed #f59e0b; border-radius: 14px; padding: 12px 16px; font-size: 0.96rem; color: #78350f; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                <span style="font-size: 1.35rem;">💡</span>
-                <div><b>Quy tắc vàng:</b> Sau mọi <b>Giới từ</b>, nếu đi kèm động từ thì luôn chia <span style="background: #fef08a; color: #b45309; padding: 1px 8px; border-radius: 6px; font-weight: 900;">V-ing</span>! &nbsp;<i>(VD: good at <b>playing</b>, interested in <b>learning</b>, apologize for <b>being</b> late.)</i></div>
+            <!-- Ví dụ trong VSTEP & Lưu ý cấu trúc V-ing -->
+            <div class="adj-grid-2">
+                <!-- Ví dụ trong VSTEP -->
+                <div class="cu-card" style="border-color: #7dd3fc; background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);">
+                    <div class="cu-card-head" style="background: linear-gradient(135deg, #0284c7, #0ea5e9);">
+                        <div style="font-weight: 900; font-size: 1.05rem;">🎓 Ví dụ ứng dụng trong VSTEP</div>
+                    </div>
+                    <div class="cu-card-body" style="gap: 9px; font-size: 0.95rem; color: #1e293b; line-height: 1.6;">
+                        <div>• Many students <b style="color: #dc2626;">depend on</b> technology in their daily learning. <span style="color: #64748b;"><i>(phụ thuộc vào)</i></span></div>
+                        <div>• People should <b style="color: #dc2626;">focus on</b> improving their soft skills. <span style="color: #64748b;"><i>(tập trung vào)</i></span></div>
+                        <div>• We need to <b style="color: #dc2626;">deal with</b> the problem soon. <span style="color: #64748b;"><i>(giải quyết)</i></span></div>
+                        <div>• Students can <b style="color: #dc2626;">benefit from</b> gaining practical experience. <span style="color: #64748b;"><i>(hưởng lợi từ)</i></span></div>
+                    </div>
+                </div>
+
+                <!-- Lưu ý cấu trúc V-ing -->
+                <div class="cu-card" style="border-color: #fda4af; background: linear-gradient(180deg, #ffffff 0%, #fff1f2 100%);">
+                    <div class="cu-card-head" style="background: linear-gradient(135deg, #be123c, #e11d48);">
+                        <div style="font-weight: 900; font-size: 1.05rem;">📖 Lưu ý cấu trúc: Giới từ + V-ing</div>
+                    </div>
+                    <div class="cu-card-body" style="gap: 8px; font-size: 0.95rem; color: #1e293b;">
+                        <div style="background: #ffe4e6; color: #9f1239; font-weight: 800; padding: 8px 11px; border-radius: 9px; text-align: center;">
+                            Sau giới từ, nếu dùng động từ thì luôn chia <span style="background: #be123c; color: white; padding: 1px 8px; border-radius: 6px;">V-ing</span>
+                        </div>
+                        <div>✅ succeed <b style="color: #dc2626;">in learning</b> English</div>
+                        <div>✅ focus <b style="color: #dc2626;">on improving</b> skills</div>
+                        <div>✅ prevent people <b style="color: #dc2626;">from smoking</b></div>
+                        <div>✅ apologize <b style="color: #dc2626;">for being</b> late</div>
+                        <div>✅ insist <b style="color: #dc2626;">on doing</b> something</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bonus strip: Tính từ + Giới từ hay gặp trong bài tập -->
+            <div style="background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 14px; padding: 12px 16px;">
+                <div style="font-weight: 900; color: #065f46; font-size: 0.94rem; margin-bottom: 8px;">🎨 Mở rộng thêm — Một số cụm Tính từ + Giới từ hay gặp:</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 7px;">
+                    <span class="cu-q-pill" style="background: white; color: #065f46; border: 1px solid #a7f3d0;"><b>good / bad at</b> <small>(giỏi / tệ về)</small></span>
+                    <span class="cu-q-pill" style="background: white; color: #065f46; border: 1px solid #a7f3d0;"><b>interested in</b> <small>(hứng thú với)</small></span>
+                    <span class="cu-q-pill" style="background: white; color: #065f46; border: 1px solid #a7f3d0;"><b>famous for</b> <small>(nổi tiếng vì)</small></span>
+                    <span class="cu-q-pill" style="background: white; color: #065f46; border: 1px solid #a7f3d0;"><b>responsible for</b> <small>(chịu trách nhiệm)</small></span>
+                    <span class="cu-q-pill" style="background: white; color: #065f46; border: 1px solid #a7f3d0;"><b>afraid of</b> <small>(sợ hãi)</small></span>
+                    <span class="cu-q-pill" style="background: white; color: #065f46; border: 1px solid #a7f3d0;"><b>wait for</b> <small>(chờ đợi)</small></span>
+                    <span class="cu-q-pill" style="background: white; color: #065f46; border: 1px solid #a7f3d0;"><b>look forward to + V-ing</b> <small>(mong đợi)</small></span>
+                </div>
             </div>
         </div>`
     }
@@ -9888,9 +9942,9 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
     
     if (activeTab === 'theory') {
         const theoryCards = prepositionsTheoryData.map((item) => `
-            <div class="theory-card" style="background: var(--bg-card); border-radius: 12px; padding: 24px; box-shadow: var(--shadow-sm); border-left: 5px solid var(--primary-color);">
-                <h3 style="color: var(--primary-color); margin-bottom: 12px; font-size: 1.3rem; font-weight: 800;">${item.title}</h3>
-                <div style="color: var(--text-main); font-size: 1.1rem; line-height: 1.6;">${item.content}</div>
+            <div class="theory-card" style="background: white; border-radius: 12px; padding: 24px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='var(--shadow-sm)'">
+                <h2 style="color: var(--primary-color); font-size: 1.38rem; font-weight: 800; margin-bottom: 16px;">${item.title}</h2>
+                ${item.content}
             </div>
         `).join('');
 
