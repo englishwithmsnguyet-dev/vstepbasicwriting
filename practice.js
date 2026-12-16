@@ -2719,7 +2719,7 @@ window.getTopicStatus = function(topicId) {
         return 'unlocked';
     }
     if (sClass === 'cb220') {
-        return ['components', 'nouns', 'pronouns'].includes(topicId) ? 'unlocked' : 'locked';
+        return ['components', 'nouns', 'pronouns', 'verbs'].includes(topicId) ? 'unlocked' : 'locked';
     }
     if (sClass === 'cb219') {
         return ['components', 'nouns', 'pronouns', 'verbs', 'adjectives', 'adverbs', 'prepositions'].includes(topicId) ? 'unlocked' : 'locked';
@@ -2921,7 +2921,7 @@ window.switchSelfTopic = function(topicId) {
             'structures': allPasses,
             'nouns': [...fullPasses, 'cb213', 'cb219', 'cb220'],
             'pronouns': [...fullPasses, 'cb213', 'cb219', 'cb220'],
-            'verbs': [...fullPasses, 'cb213', 'cb219'],
+            'verbs': [...fullPasses, 'cb213', 'cb219', 'cb220'],
             'adjectives': [...fullPasses, 'cb213', 'cb219'],
             'adverbs': [...fullPasses, 'cb213', 'cb219'],
             'prepositions': [...fullPasses, 'cb213', 'cb219'],
@@ -2955,7 +2955,7 @@ window.switchSelfTopic = function(topicId) {
             renderSelfPracticeView();
         } else {
             if (enteredPass === 'cb220') {
-                alert('❌ Lớp CB220 chỉ được mở khóa đến Thành phần câu, Danh từ và Đại từ. Bài tập này chưa được mở!');
+                alert('❌ Lớp CB220 chỉ được mở khóa đến Thành phần câu và Từ loại tới Động từ (Danh từ, Đại từ, Động từ). Bài tập này chưa được mở!');
             } else if (enteredPass === 'cb219') {
                 alert('❌ Lớp CB219 chỉ được mở khóa đến Thành phần câu và Từ loại tới Giới từ (Danh từ, Đại từ, Động từ, Tính từ, Trạng từ, Giới từ). Bài tập này chưa được mở!');
             } else {
