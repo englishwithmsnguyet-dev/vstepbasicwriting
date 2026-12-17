@@ -770,7 +770,7 @@ window.applyClassPermissions = function(classCheck, nameCheck) {
     const sName = (nameCheck || localStorage.getItem('studentName') || document.getElementById('student-name')?.value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').trim();
     const sClass = (classCheck || localStorage.getItem('studentClass') || document.getElementById('student-class')?.value || '').toLowerCase().replace(/^(lop|lớp)\s*/i, '').replace(/\s+/g, '').trim();
 
-    const masterPasses = ['cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'onb103', 'b212'];
+    const masterPasses = ['cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'cb213', 'onb103', 'b212'];
 
     if (window.isGiaTueUser(sName, sClass) || masterPasses.includes(sClass)) {
         // Full access
@@ -2684,23 +2684,23 @@ window.openTopic = function(topicId, status) {
     if (status === 'locked') {
         const pass = prompt('Vui lòng nhập mật khẩu để mở khóa chủ điểm này:');
         const allPasses = ['missnguyet2026', 'cb206', 'cb210', 'cb211', 'cb213', 'onb103', 'b212', 'cb212'];
-        const fullPasses = ['missnguyet2026', 'cb206', 'cb210', 'cb211', 'cb212', 'onb103', 'b212'];
+        const fullPasses = ['missnguyet2026', 'cb206', 'cb210', 'cb211', 'cb212', 'cb213', 'onb103', 'b212'];
         const topicPasswords = {
             'components': [...allPasses, 'cb219', 'cb220'],
             'structures': allPasses,
-            'nouns': [...fullPasses, 'cb213', 'cb219', 'cb220'],
-            'pronouns': [...fullPasses, 'cb213', 'cb219', 'cb220'],
-            'verbs': [...fullPasses, 'cb213', 'cb219', 'cb220'],
-            'adjectives': [...fullPasses, 'cb213', 'cb219'],
-            'adverbs': [...fullPasses, 'cb213', 'cb219'],
-            'prepositions': [...fullPasses, 'cb213', 'cb219'],
+            'nouns': [...fullPasses, 'cb219', 'cb220'],
+            'pronouns': [...fullPasses, 'cb219', 'cb220'],
+            'verbs': [...fullPasses, 'cb219', 'cb220'],
+            'adjectives': [...fullPasses, 'cb219'],
+            'adverbs': [...fullPasses, 'cb219'],
+            'prepositions': [...fullPasses, 'cb219'],
             'conjunctions': fullPasses
         };
         const enteredPass = pass ? pass.trim().toLowerCase().replace(/^(lop|lớp)\s*/i, '').replace(/\s+/g, '') : '';
         const validPasses = topicPasswords[topicId] || fullPasses;
         
         // Mật khẩu đặc biệt mở khóa tất cả các chủ điểm
-        const masterPasses = ['cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'onb103', 'b212'];
+        const masterPasses = ['cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'cb213', 'onb103', 'b212'];
         
         if (enteredPass && (validPasses.includes(enteredPass) || masterPasses.includes(enteredPass))) {
             const topic1 = topicsData.find(t => t.id === topicId);

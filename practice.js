@@ -2714,7 +2714,7 @@ window.getTopicStatus = function(topicId) {
     if (typeof window.isGiaTueUser === 'function' && window.isGiaTueUser(sName, sClass)) {
         return 'unlocked';
     }
-    const masterPasses = ['cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'onb103', 'b212'];
+    const masterPasses = ['cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'cb213', 'onb103', 'b212'];
     if (masterPasses.includes(sClass)) {
         return 'unlocked';
     }
@@ -2915,21 +2915,21 @@ window.switchSelfTopic = function(topicId) {
         if (pass === null) return; // User cancelled
         
         const allPasses = ['missnguyet2026', 'cb206', 'cb210', 'cb211', 'cb213', 'onb103', 'b212', 'cb212'];
-        const fullPasses = ['missnguyet2026', 'cb206', 'cb210', 'cb211', 'cb212', 'onb103', 'b212'];
+        const fullPasses = ['missnguyet2026', 'cb206', 'cb210', 'cb211', 'cb212', 'cb213', 'onb103', 'b212'];
         const topicPasswords = {
             'components': [...allPasses, 'cb219', 'cb220'],
             'structures': allPasses,
-            'nouns': [...fullPasses, 'cb213', 'cb219', 'cb220'],
-            'pronouns': [...fullPasses, 'cb213', 'cb219', 'cb220'],
-            'verbs': [...fullPasses, 'cb213', 'cb219', 'cb220'],
-            'adjectives': [...fullPasses, 'cb213', 'cb219'],
-            'adverbs': [...fullPasses, 'cb213', 'cb219'],
-            'prepositions': [...fullPasses, 'cb213', 'cb219'],
+            'nouns': [...fullPasses, 'cb219', 'cb220'],
+            'pronouns': [...fullPasses, 'cb219', 'cb220'],
+            'verbs': [...fullPasses, 'cb219', 'cb220'],
+            'adjectives': [...fullPasses, 'cb219'],
+            'adverbs': [...fullPasses, 'cb219'],
+            'prepositions': [...fullPasses, 'cb219'],
             'conjunctions': fullPasses
         };
         const enteredPass = pass.trim().toLowerCase().replace(/^(lop|lớp)\s*/i, '').replace(/\s+/g, '');
         const validPasses = topicPasswords[topicId] || fullPasses;
-        const masterPasses = ['cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'onb103', 'b212'];
+        const masterPasses = ['cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'cb213', 'onb103', 'b212'];
         
         if (enteredPass && (validPasses.includes(enteredPass) || masterPasses.includes(enteredPass))) {
             if (typeof topicsData !== 'undefined') {
