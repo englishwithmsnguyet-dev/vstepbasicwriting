@@ -3005,48 +3005,30 @@ window.saveSelfTransInput = function(topicId, exIdx, qIdx, val) {
     if (expDiv) expDiv.style.display = 'none';
 };
 
-window.checkSelfTransSingle = function(qIdx) {
+window.checkSelfTransSingle = async function(qIdx) {
     const curEx = selfPracticeData[currentSelfTopicId][currentSelfExerciseIdx];
     const q = curEx.questions[qIdx];
     const ansKey = `${currentSelfTopicId}_${currentSelfExerciseIdx}_${qIdx}`;
-    const rawVal = selfPracticeUserAnswers[ansKey] || "";
-    const val = rawVal.trim();
     const expDiv = document.getElementById(`self_exp_${qIdx}`);
+    const requireSentenceForm = !/cụm|phrase/i.test(curEx.title || '');
 
-    if (!val) {
-        expDiv.style.display = 'block';
-        expDiv.style.background = '#fffbeb';
-        expDiv.style.color = '#b45309';
-        expDiv.style.border = '1px solid #fde68a';
-        expDiv.innerHTML = "⚠️ Bạn chưa nhập câu trả lời!";
-        return;
-    }
-
-    const cleanUser = window.normalizeText(val);
-    const isCorrect = q.a.some(ans => window.normalizeText(ans) === cleanUser);
-    const formCheck = window.checkSentencePunctuation ? window.checkSentencePunctuation(rawVal, isCorrect) : { valid: isCorrect && rawVal.trim().endsWith('.'), isNear: isCorrect && !rawVal.trim().endsWith('.'), message: '⚠️ <b>Gần đúng!</b> Cuối câu bắt buộc phải có dấu chấm nhé!' };
-
-    expDiv.style.display = 'block';
-
-    if (formCheck.valid) {
-        expDiv.style.background = '#f0fdf4';
-        expDiv.style.color = '#166534';
-        expDiv.style.border = '1px solid #bbf7d0';
-        expDiv.innerHTML = "✅ <b>Chính xác!</b> Bạn dịch câu rất chuẩn xác.";
-    } else if (formCheck.isNear) {
-        expDiv.style.background = '#fffbeb';
-        expDiv.style.color = '#b45309';
-        expDiv.style.border = '1px solid #fde68a';
-        expDiv.innerHTML = formCheck.message;
-    } else {
-        expDiv.style.background = '#fef2f2';
-        expDiv.style.color = '#991b1b';
-        expDiv.style.border = '1px solid #fecaca';
-        expDiv.innerHTML = `❌ <b>Chưa chính xác.</b><br><br><b>💡 Gợi ý đáp án chuẩn:</b><br>- ${q.a.join('<br>- ')}`;
-    }
+    return window.VstepSmartGrader.gradeAndRenderSingle({
+        expEl: expDiv,
+        item: {
+            userRaw: selfPracticeUserAnswers[ansKey] || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm,
+            topicHint: curEx.title || currentSelfTopicId
+        },
+        validAnswers: q.a,
+        okMessage: requireSentenceForm
+            ? '✅ <b>Chính xác!</b> Bạn dịch câu rất chuẩn xác.'
+            : '✅ <b>Chính xác!</b> Cụm từ chuẩn xác.'
+    });
 };
 
-window.submitCurrentSelfExercise = function() {
+window.submitCurrentSelfExercise = async function() {
     const curEx = selfPracticeData[currentSelfTopicId][currentSelfExerciseIdx];
     let correctCount = 0;
     let completed = true;
@@ -3076,22 +3058,29 @@ window.submitCurrentSelfExercise = function() {
                 expDiv.innerHTML = `❌ <b>Sai rồi!</b> Đáp án đúng là <b>${String.fromCharCode(65 + q.a)}. ${q.options[q.a]}</b>.<br>${q.exp}`;
             }
         });
+        if (!completed) {
+            alert("Vui lòng hoàn thành tất cả các câu trước khi nộp bài!");
+            return;
+        }
+        window.showExerciseResult(correctCount, curEx.questions.length, `KẾT QUẢ: ${curEx.title.toUpperCase()}`);
     } else if (curEx.type === 'trans') {
-        curEx.questions.forEach((q, qIdx) => {
-            const ansKey = `${currentSelfTopicId}_${currentSelfExerciseIdx}_${qIdx}`;
-            const val = (selfPracticeUserAnswers[ansKey] || "").trim();
-            if (!val) completed = false;
-            if (val && q.a.some(ans => window.normalizeText(ans) === window.normalizeText(val)) && val.endsWith('.')) {
-                correctCount++;
-            }
-            window.checkSelfTransSingle(qIdx);
+        const requireSentenceForm = !/cụm|phrase/i.test(curEx.title || '');
+        await window.VstepSmartGrader.gradeAndSubmitBatch({
+            items: curEx.questions.map((q, qIdx) => ({
+                userRaw: selfPracticeUserAnswers[`${currentSelfTopicId}_${currentSelfExerciseIdx}_${qIdx}`] || '',
+                prompt: q.q || '',
+                validAnswers: q.a,
+                requireSentenceForm,
+                topicHint: curEx.title || currentSelfTopicId
+            })),
+            getExpEl: qIdx => document.getElementById(`self_exp_${qIdx}`),
+            getOpts: () => ({
+                okMessage: requireSentenceForm
+                    ? '✅ <b>Chính xác!</b> Bạn dịch câu rất chuẩn xác.'
+                    : '✅ <b>Chính xác!</b> Cụm từ chuẩn xác.'
+            }),
+            incompleteMsg: "Vui lòng hoàn thành tất cả các câu trước khi nộp bài!",
+            title: `KẾT QUẢ: ${curEx.title.toUpperCase()}`
         });
     }
-
-    if (!completed) {
-        alert("Vui lòng hoàn thành tất cả các câu trước khi nộp bài!");
-        return;
-    }
-
-    window.showExerciseResult(correctCount, curEx.questions.length, `KẾT QUẢ: ${curEx.title.toUpperCase()}`);
 };

@@ -734,10 +734,10 @@ window.switchReviewTest = function(testId) {
     renderFinalReviewView();
 };
 
-// Hàm phân tích và bắt lỗi sâu: Đầu câu không viết hoa, thiếu dấu câu, từ vựng/ngữ pháp
-function evaluateReviewSentence(userVal, q) {
+// Chuyển kết quả từ VstepSmartGrader sang định dạng chấm điểm chi tiết của Tổng ôn tập
+function toReviewEvalResult(userVal, q, gradeRes) {
     const trimmed = (userVal || '').trim();
-    if (!trimmed) {
+    if (!trimmed || (gradeRes && gradeRes.status === 'empty')) {
         return {
             status: 'empty',
             isCorrect: false,
@@ -749,48 +749,44 @@ function evaluateReviewSentence(userVal, q) {
     const firstChar = trimmed.charAt(0);
     const isFirstCharLetter = /[a-zA-Z]/.test(firstChar);
     const isCapitalized = isFirstCharLetter ? (firstChar === firstChar.toUpperCase()) : true;
-    const hasDot = trimmed.endsWith('.') || trimmed.endsWith('?');
+    const hasDot = trimmed.endsWith('.') || trimmed.endsWith('?') || trimmed.endsWith('!');
 
-    const cleanUser = window.normalizeText ? window.normalizeText(trimmed) : trimmed.toLowerCase().trim();
-    
-    // Kiểm tra trùng khớp đáp án chuẩn
-    const matchedAns = q.a.find(ans => {
-        const cleanAns = window.normalizeText ? window.normalizeText(ans) : ans.toLowerCase().trim();
-        return cleanAns === cleanUser;
-    });
+    const isContentCorrect = gradeRes
+        ? !!gradeRes.isContentCorrect
+        : (window.VstepSmartGrader ? window.VstepSmartGrader.matchOffline(trimmed, q.a) : false);
+    const aiNote = (gradeRes && window.VstepSmartGrader) ? window.VstepSmartGrader.formatAiNote(gradeRes) : '';
 
-    if (matchedAns) {
+    if (isContentCorrect) {
         if (isCapitalized && hasDot) {
             return {
                 status: 'perfect',
                 isCorrect: true,
                 score: 1,
-                errorMsg: '✅ <b>Xuất sắc!</b> Câu dịch hoàn toàn chính xác cả ngữ pháp, từ vựng và dấu câu.'
+                errorMsg: `✅ <b>Xuất sắc!</b> Câu dịch hoàn toàn chính xác cả ngữ pháp, từ vựng và dấu câu.${aiNote}`
             };
         } else if (!isCapitalized && !hasDot) {
             return {
                 status: 'punctuation_error',
                 isCorrect: false,
                 score: 0.5,
-                errorMsg: '⚠️ <b>Lỗi hình thức câu:</b> Bạn dịch đúng nghĩa nhưng chưa <b>VIẾT HOA chữ cái đầu câu</b> và <b>thiếu DẤU CHẤM ở cuối câu</b>.'
+                errorMsg: `⚠️ <b>Lỗi hình thức câu:</b> Bạn dịch đúng nghĩa nhưng chưa <b>VIẾT HOA chữ cái đầu câu</b> và <b>thiếu DẤU CHẤM ở cuối câu</b>.${aiNote}`
             };
         } else if (!isCapitalized) {
             return {
                 status: 'capital_error',
                 isCorrect: false,
                 score: 0.75,
-                errorMsg: '⚠️ <b>Lỗi viết hoa:</b> Bạn dịch đúng nhưng chưa <b>VIẾT HOA chữ cái đầu câu</b>.'
+                errorMsg: `⚠️ <b>Lỗi viết hoa:</b> Bạn dịch đúng nhưng chưa <b>VIẾT HOA chữ cái đầu câu</b>.${aiNote}`
             };
         } else {
             return {
                 status: 'dot_error',
                 isCorrect: false,
                 score: 0.75,
-                errorMsg: '⚠️ <b>Lỗi dấu câu:</b> Cuối câu bắt buộc phải có <b>DẤU CHẤM (.)</b> hoặc dấu chấm hỏi nhé.'
+                errorMsg: `⚠️ <b>Lỗi dấu câu:</b> Cuối câu bắt buộc phải có <b>DẤU CHẤM (.)</b> hoặc dấu chấm hỏi nhé.${aiNote}`
             };
         }
     } else {
-        // Sai từ vựng / ngữ pháp
         let note = '';
         if (!isCapitalized) note += ' (Đồng thời đầu câu chưa viết hoa)';
         if (!hasDot) note += ' (Đồng thời cuối câu thiếu dấu chấm)';
@@ -799,21 +795,17 @@ function evaluateReviewSentence(userVal, q) {
             status: 'grammar_error',
             isCorrect: false,
             score: 0,
-            errorMsg: `❌ <b>Chưa chính xác về từ vựng / ngữ pháp!</b>${note}<br><br><b>💡 Gợi ý câu chuẩn:</b><br>- ${q.a.slice(0, 3).join('<br>- ')}`
+            errorMsg: `❌ <b>Chưa chính xác về từ vựng / ngữ pháp!</b>${note}${aiNote}<br><br><b>💡 Gợi ý câu chuẩn:</b><br>- ${q.a.slice(0, 3).join('<br>- ')}`
         };
     }
 }
 
-// Kiểm tra 1 câu đơn lẻ (nếu học viên muốn check thử)
-window.checkSingleReviewSentence = function(testId, qIdx) {
-    const test = finalReviewTests.find(t => t.id === testId);
-    if (!test) return;
-    const q = test.questions[qIdx];
-    const val = (reviewUserAnswers[testId][qIdx] || '').trim();
-    const expDiv = document.getElementById(`review-exp-${testId}-${qIdx}`);
-    if (!expDiv) return;
+function evaluateReviewSentence(userVal, q) {
+    return toReviewEvalResult(userVal, q, null);
+}
 
-    const evalResult = evaluateReviewSentence(val, q);
+function renderReviewEvalCard(expDiv, evalResult, q) {
+    if (!expDiv) return;
     expDiv.style.display = 'block';
 
     if (evalResult.status === 'perfect') {
@@ -832,10 +824,36 @@ window.checkSingleReviewSentence = function(testId, qIdx) {
         expDiv.style.border = '1px solid #fecaca';
         expDiv.innerHTML = `${evalResult.errorMsg}<br><div style="margin-top: 8px; font-size: 0.95rem; color: #475569; border-top: 1px dashed #cbd5e1; padding-top: 6px;"><b>Phân tích:</b> ${q.exp}</div>`;
     }
+}
+
+// Kiểm tra 1 câu đơn lẻ (nếu học viên muốn check thử)
+window.checkSingleReviewSentence = async function(testId, qIdx) {
+    const test = finalReviewTests.find(t => t.id === testId);
+    if (!test) return;
+    const q = test.questions[qIdx];
+    const val = (reviewUserAnswers[testId][qIdx] || '').trim();
+    const expDiv = document.getElementById(`review-exp-${testId}-${qIdx}`);
+    if (!expDiv) return;
+
+    let gradeRes = null;
+    if (window.VstepSmartGrader) {
+        if (val && !window.VstepSmartGrader.matchOffline(val, q.a) && window.VstepSmartGrader.isAiEnabled()) {
+            window.VstepSmartGrader.setCheckingState(expDiv);
+        }
+        gradeRes = await window.VstepSmartGrader.gradeOne({
+            userRaw: val,
+            prompt: q.vi || q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: `Final review - ${test.title || testId}`
+        });
+    }
+    const evalResult = toReviewEvalResult(val, q, gradeRes);
+    renderReviewEvalCard(expDiv, evalResult, q);
 };
 
 // NỘP BÀI & KIỂM TRA ĐÁP ÁN (Rà soát toàn diện, chấm điểm, bắt lỗi chi tiết)
-window.submitFinalReview = function(testId, isAutoSubmit = false) {
+window.submitFinalReview = async function(testId, isAutoSubmit = false) {
     const test = finalReviewTests.find(t => t.id === testId);
     if (!test) return;
 
@@ -859,13 +877,41 @@ window.submitFinalReview = function(testId, isAutoSubmit = false) {
     }
     reviewSubmitted[testId] = true;
 
+    const submitBtn = document.getElementById(`review-submit-btn-${testId}`);
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.7';
+        submitBtn.style.cursor = 'not-allowed';
+        if (window.VstepSmartGrader && window.VstepSmartGrader.isAiEnabled()) {
+            submitBtn.innerHTML = '⏳ ĐANG CHẤM BÀI BẰNG AI...';
+        }
+    }
+
+    const items = test.questions.map((q, idx) => ({
+        userRaw: (reviewUserAnswers[testId][idx] || '').trim(),
+        prompt: q.vi || q.q || '',
+        validAnswers: q.a,
+        requireSentenceForm: true,
+        topicHint: `Final review - ${test.title || testId}`
+    }));
+
+    let gradeResults = null;
+    if (window.VstepSmartGrader) {
+        items.forEach((it, idx) => {
+            if (it.userRaw && !window.VstepSmartGrader.matchOffline(it.userRaw, it.validAnswers) && window.VstepSmartGrader.isAiEnabled()) {
+                window.VstepSmartGrader.setCheckingState(document.getElementById(`review-exp-${testId}-${idx}`));
+            }
+        });
+        gradeResults = await window.VstepSmartGrader.gradeBatch(items);
+    }
+
     let perfectCount = 0;
     let totalScore = 0;
     let detailReports = [];
 
     test.questions.forEach((q, idx) => {
         const val = (reviewUserAnswers[testId][idx] || '').trim();
-        const evalResult = evaluateReviewSentence(val, q);
+        const evalResult = toReviewEvalResult(val, q, gradeResults ? gradeResults[idx] : null);
         
         if (evalResult.status === 'perfect') perfectCount++;
         totalScore += evalResult.score;
@@ -877,17 +923,12 @@ window.submitFinalReview = function(testId, isAutoSubmit = false) {
             standard: q.a[0]
         });
 
-        // Hiển thị trực tiếp vào thẻ câu hỏi
-        window.checkSingleReviewSentence(testId, idx);
+        renderReviewEvalCard(document.getElementById(`review-exp-${testId}-${idx}`), evalResult, q);
     });
 
     // Cập nhật trạng thái nút
-    const submitBtn = document.getElementById(`review-submit-btn-${testId}`);
     if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.style.opacity = '0.7';
-        submitBtn.style.cursor = 'not-allowed';
-        submitBtn.innerHTML = `✅ ĐÃ NỘP BÀI & KIỂM TRA XONG (${perfectCount}/10 CÂU HOÀN HẢO)`;
+        submitBtn.innerHTML = `✅ ĐÃ NỘP BÀI & KIỂM TRA XONG (${perfectCount}/${test.questions.length} CÂU HOÀN HẢO)`;
     }
 
     // Mở Phiếu Báo Cáo Kết Quả Chuyên Nghiệp để học viên chụp màn hình gửi giáo viên

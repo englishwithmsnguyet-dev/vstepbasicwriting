@@ -56,7 +56,10 @@ function normalizeVietnameseName(str) {
     return str.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').replace(/\s+/g, ' ');
 }
 
-window.checkSentencePunctuation = function(rawVal, isContentCorrect) {
+window.checkSentencePunctuation = function(rawVal, isContentCorrect, validAnswers) {
+    if (window.VstepSmartGrader) {
+        return window.VstepSmartGrader.checkForm(rawVal, isContentCorrect, validAnswers);
+    }
     if (!isContentCorrect) return { valid: false, isNear: false, message: '' };
     const trimmed = (rawVal || '').trim();
     if (!trimmed) return { valid: false, isNear: false, message: 'empty' };
@@ -64,7 +67,7 @@ window.checkSentencePunctuation = function(rawVal, isContentCorrect) {
     const firstChar = trimmed.charAt(0);
     const isFirstCharLetter = /[a-zA-Z]/.test(firstChar);
     const isCapitalized = isFirstCharLetter ? (firstChar === firstChar.toUpperCase()) : true;
-    const hasDot = trimmed.endsWith('.');
+    const hasDot = trimmed.endsWith('.') || trimmed.endsWith('?') || trimmed.endsWith('!');
     
     if (isCapitalized && hasDot) {
         return { valid: true, isNear: false, message: 'perfect' };
@@ -5527,7 +5530,7 @@ window.selectTrueFalseNouns = function(idx, isTrue) {
     }
 };
 
-window.checkNounsTranslation = function(type, idx) {
+window.checkNounsTranslation = async function(type, idx) {
     let dataArr, ansArr, prefix;
     if (type === 'book3') {
         dataArr = nounsPracticeBook3Data;
@@ -5543,54 +5546,21 @@ window.checkNounsTranslation = function(type, idx) {
         prefix = 'transexp_extra3_';
     }
     
-    const userInput = ansArr[idx];
+    const q = dataArr[idx];
     const expDiv = document.getElementById(prefix + idx);
-    
-    if (!userInput || userInput.trim() === '') {
-        expDiv.style.display = 'block';
-        expDiv.style.background = '#fffbeb'; expDiv.style.color = '#b45309'; expDiv.style.borderLeft = '4px solid #f59e0b';
-        expDiv.innerHTML = `<b>⚠️ Bạn chưa nhập bản dịch!</b> Vui lòng nhập đáp án của bạn.`;
-        return;
-    }
-
-    const cleanUser = userInput.trim().toLowerCase().replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ');
-    const validAnswers = dataArr[idx].a;
-    let isCorrect = false;
-    for (let ans of validAnswers) {
-        let cleanAns = ans.toLowerCase().replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ');
-        if (cleanUser === cleanAns) {
-            isCorrect = true;
-            break;
-        }
-    }
-    
-    expDiv.style.display = 'block';
-    
-    // Nếu là bài dịch câu hoàn chỉnh (extra3) thì mới kiểm tra viết hoa và dấu chấm câu
-    if (type === 'extra3') {
-        const formCheck = window.checkSentencePunctuation(userInput, isCorrect);
-        if (formCheck.valid) {
-            expDiv.style.background = '#f0fdf4'; expDiv.style.color = '#166534'; expDiv.style.borderLeft = '4px solid #22c55e';
-            expDiv.innerHTML = `<b>✅ CHÍNH XÁC!</b>` + (dataArr[idx].exp ? ` ${dataArr[idx].exp}` : '');
-        } else if (formCheck.isNear) {
-            expDiv.style.background = '#fffbeb'; expDiv.style.color = '#b45309'; expDiv.style.borderLeft = '4px solid #f59e0b';
-            expDiv.innerHTML = formCheck.message + (dataArr[idx].exp ? `<br><div style="margin-top: 8px; font-size: 0.95rem; color: #b45309;">📝 <b>Giải thích:</b> ${dataArr[idx].exp}</div>` : '');
-        } else {
-            const smartFeedback = window.generateFeedback ? window.generateFeedback(cleanUser, validAnswers) : '';
-            expDiv.style.background = '#fef2f2'; expDiv.style.color = '#991b1b'; expDiv.style.borderLeft = '4px solid #ef4444';
-            expDiv.innerHTML = `<b>❌ CHƯA CHÍNH XÁC.</b> ${smartFeedback} <br><div style="margin-top: 8px; font-size: 0.95rem; color: #b91c1c;">💡 <b>Gợi ý đáp án:</b> ${validAnswers[0]}</div>` + (dataArr[idx].exp ? `<div style="margin-top: 8px; font-size: 0.95rem; color: #b91c1c;">📝 <b>Giải thích:</b> ${dataArr[idx].exp}</div>` : '');
-        }
-    } else {
-        // Dịch cụm danh từ (book3, extra2): chỉ cần đúng từ và đúng ngữ pháp cụm
-        if (isCorrect) {
-            expDiv.style.background = '#f0fdf4'; expDiv.style.color = '#166534'; expDiv.style.borderLeft = '4px solid #22c55e';
-            expDiv.innerHTML = `<b>✅ CHÍNH XÁC!</b>` + (dataArr[idx].exp ? ` ${dataArr[idx].exp}` : '');
-        } else {
-            const smartFeedback = window.generateFeedback ? window.generateFeedback(cleanUser, validAnswers) : '';
-            expDiv.style.background = '#fef2f2'; expDiv.style.color = '#991b1b'; expDiv.style.borderLeft = '4px solid #ef4444';
-            expDiv.innerHTML = `<b>❌ CHƯA CHÍNH XÁC.</b> ${smartFeedback} <br><div style="margin-top: 8px; font-size: 0.95rem; color: #b91c1c;">💡 <b>Gợi ý đáp án:</b> ${validAnswers[0]}</div>` + (dataArr[idx].exp ? `<div style="margin-top: 8px; font-size: 0.95rem; color: #b91c1c;">📝 <b>Giải thích:</b> ${dataArr[idx].exp}</div>` : '');
-        }
-    }
+    return window.VstepSmartGrader.gradeAndRenderSingle({
+        expEl: expDiv,
+        item: {
+            userRaw: ansArr[idx] || '',
+            prompt: q.q || q.vi || '',
+            validAnswers: q.a,
+            requireSentenceForm: type === 'extra3',
+            topicHint: type === 'extra3' ? 'Nouns - full sentence translation' : 'Noun phrases'
+        },
+        validAnswers: q.a,
+        okMessage: '✅ <b>CHÍNH XÁC!</b>',
+        expHtml: q.exp || ''
+    });
 }
 
 
@@ -5850,27 +5820,19 @@ window.submitNouns2 = function() {
     window.showExerciseResult(p2Correct, nounsPracticeBook2Data.length, "KẾT QUẢ BÀI 2 (TRONG TÀI LIỆU)");
 };
 
-window.submitNounsBook3 = function() {
-    let correctCount = 0;
-    let completed = true;
-    nounsPracticeBook3Data.forEach((q, idx) => {
-        const userInput = (window.nounsAnswersBook3[idx] || "").trim();
-        if (!userInput) {
-            completed = false;
-        } else {
-            const cleanUser = window.normalizeText(userInput);
-            const validAnswers = q.a;
-            if (validAnswers.some(ans => window.normalizeText(ans) === cleanUser)) {
-                correctCount++;
-            }
-        }
-        window.checkNounsTranslation('book3', idx);
+window.submitNounsBook3 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: nounsPracticeBook3Data.map((q, idx) => ({
+            userRaw: window.nounsAnswersBook3[idx] || '',
+            prompt: q.q || q.vi || '',
+            validAnswers: q.a,
+            requireSentenceForm: false,
+            topicHint: 'Noun phrases'
+        })),
+        getExpEl: idx => document.getElementById('transexp_book3_' + idx),
+        getOpts: idx => ({ okMessage: '✅ <b>CHÍNH XÁC!</b>', expHtml: nounsPracticeBook3Data[idx].exp || '' }),
+        title: "KẾT QUẢ BÀI 3 (TRONG TÀI LIỆU)"
     });
-    if (!completed) {
-        alert("Vui lòng điền hết tất cả các câu trước khi nộp bài!");
-        return;
-    }
-    window.showExerciseResult(correctCount, nounsPracticeBook3Data.length, "KẾT QUẢ BÀI 3 (TRONG TÀI LIỆU)");
 };
 
 window.submitNounsExtra1 = function() {
@@ -5898,51 +5860,34 @@ window.submitNounsExtra1 = function() {
     window.showExerciseResult(p1Correct, 10, "KẾT QUẢ BÀI TẬP THÊM 1 (DANH TỪ)");
 };
 
-window.submitNounsExtra2 = function() {
-    let correctCount = 0;
-    let completed = true;
-    nounsPracticeExtra2Data.forEach((q, idx) => {
-        const userInput = (window.nounsAnswersExtra2[idx] || "").trim();
-        if (!userInput) {
-            completed = false;
-        } else {
-            const cleanUser = window.normalizeText(userInput);
-            const validAnswers = q.a;
-            if (validAnswers.some(ans => window.normalizeText(ans) === cleanUser)) {
-                correctCount++;
-            }
-        }
-        window.checkNounsTranslation('extra2', idx);
+window.submitNounsExtra2 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: nounsPracticeExtra2Data.map((q, idx) => ({
+            userRaw: window.nounsAnswersExtra2[idx] || '',
+            prompt: q.q || q.vi || '',
+            validAnswers: q.a,
+            requireSentenceForm: false,
+            topicHint: 'Noun phrases'
+        })),
+        getExpEl: idx => document.getElementById('transexp_extra2_' + idx),
+        getOpts: idx => ({ okMessage: '✅ <b>CHÍNH XÁC!</b>', expHtml: nounsPracticeExtra2Data[idx].exp || '' }),
+        title: "KẾT QUẢ BÀI TẬP THÊM 2 (DANH TỪ)"
     });
-    if (!completed) {
-        alert("Vui lòng điền hết tất cả các câu trước khi nộp bài!");
-        return;
-    }
-    window.showExerciseResult(correctCount, nounsPracticeExtra2Data.length, "KẾT QUẢ BÀI TẬP THÊM 2 (DANH TỪ)");
 };
 
-window.submitNounsExtra3 = function() {
-    let correctCount = 0;
-    let completed = true;
-    nounsPracticeExtra3Data.forEach((q, idx) => {
-        const userInput = (window.nounsAnswersExtra3[idx] || "").trim();
-        if (!userInput) {
-            completed = false;
-        } else {
-            const cleanUser = window.normalizeText(userInput);
-            const validAnswers = q.a;
-            const formCheck = window.checkSentencePunctuation(userInput, validAnswers.some(ans => window.normalizeText(ans) === cleanUser));
-            if (formCheck.valid) {
-                correctCount++;
-            }
-        }
-        window.checkNounsTranslation('extra3', idx);
+window.submitNounsExtra3 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: nounsPracticeExtra3Data.map((q, idx) => ({
+            userRaw: window.nounsAnswersExtra3[idx] || '',
+            prompt: q.q || q.vi || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Nouns - full sentence translation'
+        })),
+        getExpEl: idx => document.getElementById('transexp_extra3_' + idx),
+        getOpts: idx => ({ okMessage: '✅ <b>CHÍNH XÁC!</b>', expHtml: nounsPracticeExtra3Data[idx].exp || '' }),
+        title: "KẾT QUẢ BÀI TẬP THÊM 3 (DANH TỪ)"
     });
-    if (!completed) {
-        alert("Vui lòng điền hết tất cả các câu trước khi nộp bài!");
-        return;
-    }
-    window.showExerciseResult(correctCount, nounsPracticeExtra3Data.length, "KẾT QUẢ BÀI TẬP THÊM 3 (DANH TỪ)");
 };
 
 // ==================== PRONOUNS LOGIC ====================
@@ -6680,50 +6625,39 @@ window.submitPronounsExtra1 = function() {
     window.showExerciseResult(score, pronounsPracticeExtra1Data.length, "KẾT QUẢ BÀI TẬP THÊM 1 (ĐẠI TỪ)");
 };
 
-window.checkPronounsExtra2 = function(idx) {
-    const userInput = window.pronounsAnswersExtra2[idx];
+window.checkPronounsExtra2 = async function(idx) {
+    const q = pronounsPracticeExtra2Data[idx];
     const expDiv = document.getElementById(`proexp_extra2_${idx}`);
     if (!expDiv) return;
-    
-    if (!userInput || userInput.trim() === '') {
-        expDiv.style.display = 'block';
-        expDiv.style.background = '#fffbeb'; expDiv.style.color = '#b45309'; expDiv.style.borderLeft = '4px solid #f59e0b';
-        expDiv.innerHTML = '<b>⚠️ Bạn chưa nhập!</b> Vui lòng nhập đáp án của bạn.';
-        return;
-    }
-    
-    const cleanUser = userInput.trim().toLowerCase().replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ');
-    const validAnswers = pronounsPracticeExtra2Data[idx].a;
-    let isCorrect = false;
-    
-    for (let ans of validAnswers) {
-        if (cleanUser === ans.toLowerCase()) {
-            isCorrect = true;
-            break;
-        }
-    }
-    
-    expDiv.style.display = 'block';
-    if (isCorrect) {
-        expDiv.style.background = '#f0fdf4'; expDiv.style.color = '#166534'; expDiv.style.borderLeft = '4px solid #22c55e';
-        expDiv.innerHTML = `<b>✅ CHÍNH XÁC!</b> ${pronounsPracticeExtra2Data[idx].exp}`;
-    } else {
-        expDiv.style.background = '#fef2f2'; expDiv.style.color = '#991b1b'; expDiv.style.borderLeft = '4px solid #ef4444';
-        expDiv.innerHTML = `<b>❌ CHƯA ĐÚNG.</b> Tham khảo: <b>${validAnswers[0]}</b>. ${pronounsPracticeExtra2Data[idx].exp}`;
-    }
+    return window.VstepSmartGrader.gradeAndRenderSingle({
+        expEl: expDiv,
+        item: {
+            userRaw: window.pronounsAnswersExtra2[idx] || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: false,
+            topicHint: 'Pronouns fill-in (This/These + summary noun)'
+        },
+        validAnswers: q.a,
+        okMessage: '✅ <b>CHÍNH XÁC!</b>',
+        expHtml: q.exp || ''
+    });
 };
 
-window.submitPronounsExtra2 = function() {
-    let score = 0;
-    pronounsPracticeExtra2Data.forEach((q, idx) => {
-        const userInput = window.pronounsAnswersExtra2[idx];
-        if (userInput) {
-            const cleanUser = userInput.trim().toLowerCase().replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ');
-            if (q.a.some(ans => cleanUser === ans.toLowerCase())) score++;
-        }
-        window.checkPronounsExtra2(idx);
+window.submitPronounsExtra2 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: pronounsPracticeExtra2Data.map((q, idx) => ({
+            userRaw: window.pronounsAnswersExtra2[idx] || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: false,
+            topicHint: 'Pronouns fill-in (This/These + summary noun)'
+        })),
+        getExpEl: idx => document.getElementById(`proexp_extra2_${idx}`),
+        getOpts: idx => ({ okMessage: '✅ <b>CHÍNH XÁC!</b>', expHtml: pronounsPracticeExtra2Data[idx].exp || '' }),
+        requireAll: false,
+        title: "KẾT QUẢ BÀI TẬP THÊM 2 (ĐẠI TỪ)"
     });
-    window.showExerciseResult(score, pronounsPracticeExtra2Data.length, "KẾT QUẢ BÀI TẬP THÊM 2 (ĐẠI TỪ)");
 };
 
 window.checkPronounsLetter = function() {
@@ -7557,116 +7491,80 @@ window.renderVerbsDetail = function(activeTab = 'theory') {
 
 
 // ==================== VERBS BOOK LOGIC ====================
-window.checkVerbsBook = function(bookId, idx) {
+window.checkVerbsBook = async function(bookId, idx) {
     const dataArray = bookId === 1 ? verbsPracticeBook1 : bookId === 2 ? verbsPracticeBook2 : bookId === 3 ? verbsPracticeBook3 : verbsPracticeBook4;
     const ansArray = bookId === 1 ? window.verbsAnswersBook1 : bookId === 2 ? window.verbsAnswersBook2 : bookId === 3 ? window.verbsAnswersBook3 : window.verbsAnswersBook4;
     const q = dataArray[idx];
-    const rawVal = ansArray[idx] || "";
-    const val = rawVal.trim();
     const expDiv = document.getElementById(`verbexp_book${bookId}_${idx}`);
-    
-    if (!val) {
-        expDiv.style.display = 'block';
-        expDiv.style.background = '#fef2f2';
-        expDiv.style.color = '#991b1b';
-        expDiv.style.border = '1px solid #fecaca';
-        expDiv.innerHTML = "❌ Bạn chưa nhập câu trả lời!";
-        return;
-    }
-
-    const isCorrect = q.a.some(ans => window.normalizeText(ans) === window.normalizeText(val));
-    const formCheck = window.checkSentencePunctuation(rawVal, isCorrect);
-    
-    expDiv.style.display = 'block';
-    if (formCheck.valid) {
-        expDiv.style.background = '#f0fdf4';
-        expDiv.style.color = '#166534';
-        expDiv.style.border = '1px solid #bbf7d0';
-        expDiv.innerHTML = "✅ Chính xác!";
-    } else if (formCheck.isNear) {
-        expDiv.style.background = '#fffbeb';
-        expDiv.style.color = '#b45309';
-        expDiv.style.border = '1px solid #fde68a';
-        expDiv.innerHTML = formCheck.message;
-    } else {
-        expDiv.style.background = '#fef2f2';
-        expDiv.style.color = '#991b1b';
-        expDiv.style.border = '1px solid #fecaca';
-        expDiv.innerHTML = `❌ Chưa chính xác. <br><br><b>💡 Gợi ý đáp án đúng:</b><br>- ${q.a.join('<br>- ')}`;
-    }
+    return window.VstepSmartGrader.gradeAndRenderSingle({
+        expEl: expDiv,
+        item: {
+            userRaw: ansArray[idx] || '',
+            prompt: q.q || q.vi || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Verbs and tenses - full sentence translation'
+        },
+        validAnswers: q.a,
+        okMessage: '✅ <b>Chính xác!</b>'
+    });
 }
 
-window.submitVerbsBook1 = function() {
-    let correctCount = 0;
-    let completed = true;
-    verbsPracticeBook1.forEach((q, idx) => {
-        const val = (window.verbsAnswersBook1[idx] || "").trim().toLowerCase();
-        if (!val) completed = false;
-        if (val && q.a.some(ans => window.normalizeText(ans) === window.normalizeText(val))) {
-            correctCount++;
-        }
-        window.checkVerbsBook(1, idx);
+window.submitVerbsBook1 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: verbsPracticeBook1.map((q, idx) => ({
+            userRaw: window.verbsAnswersBook1[idx] || '',
+            prompt: q.q || q.vi || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Verbs and tenses - full sentence translation'
+        })),
+        getExpEl: idx => document.getElementById(`verbexp_book1_${idx}`),
+        title: "KẾT QUẢ BÀI 1 (ĐỘNG TỪ TRONG SÁCH)"
     });
-    if (!completed) {
-        alert("Vui lòng điền hết tất cả các câu trước khi nộp bài!");
-        return;
-    }
-    window.showExerciseResult(correctCount, verbsPracticeBook1.length, "KẾT QUẢ BÀI 1 (ĐỘNG TỪ TRONG SÁCH)");
 }
 
-window.submitVerbsBook2 = function() {
-    let correctCount = 0;
-    let completed = true;
-    verbsPracticeBook2.forEach((q, idx) => {
-        const val = (window.verbsAnswersBook2[idx] || "").trim().toLowerCase();
-        if (!val) completed = false;
-        if (val && q.a.some(ans => window.normalizeText(ans) === window.normalizeText(val))) {
-            correctCount++;
-        }
-        window.checkVerbsBook(2, idx);
+window.submitVerbsBook2 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: verbsPracticeBook2.map((q, idx) => ({
+            userRaw: window.verbsAnswersBook2[idx] || '',
+            prompt: q.q || q.vi || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Verbs and tenses - full sentence translation'
+        })),
+        getExpEl: idx => document.getElementById(`verbexp_book2_${idx}`),
+        title: "KẾT QUẢ BÀI 2 (ĐỘNG TỪ TRONG SÁCH)"
     });
-    if (!completed) {
-        alert("Vui lòng điền hết tất cả các câu trước khi nộp bài!");
-        return;
-    }
-    window.showExerciseResult(correctCount, verbsPracticeBook2.length, "KẾT QUẢ BÀI 2 (ĐỘNG TỪ TRONG SÁCH)");
 }
 
 
-window.submitVerbsBook4 = function() {
-    let correctCount = 0;
-    let completed = true;
-    verbsPracticeBook4.forEach((q, idx) => {
-        const val = (window.verbsAnswersBook4[idx] || "").trim().toLowerCase();
-        if (!val) completed = false;
-        if (val && q.a.some(ans => window.normalizeText(ans) === window.normalizeText(val))) {
-            correctCount++;
-        }
-        window.checkVerbsBook(4, idx);
+window.submitVerbsBook4 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: verbsPracticeBook4.map((q, idx) => ({
+            userRaw: window.verbsAnswersBook4[idx] || '',
+            prompt: q.q || q.vi || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Verbs and tenses - full sentence translation'
+        })),
+        getExpEl: idx => document.getElementById(`verbexp_book4_${idx}`),
+        title: "KẾT QUẢ BÀI 4 (LUYỆN TẬP CHUNG)"
     });
-    if (!completed) {
-        alert("Vui lòng điền hết tất cả các câu trước khi nộp bài!");
-        return;
-    }
-    window.showExerciseResult(correctCount, verbsPracticeBook4.length, "KẾT QUẢ BÀI 4 (LUYỆN TẬP CHUNG)");
 }
 
-window.submitVerbsBook3 = function() {
-    let correctCount = 0;
-    let completed = true;
-    verbsPracticeBook3.forEach((q, idx) => {
-        const val = (window.verbsAnswersBook3[idx] || "").trim().toLowerCase();
-        if (!val) completed = false;
-        if (val && q.a.some(ans => window.normalizeText(ans) === window.normalizeText(val))) {
-            correctCount++;
-        }
-        window.checkVerbsBook(3, idx);
+window.submitVerbsBook3 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: verbsPracticeBook3.map((q, idx) => ({
+            userRaw: window.verbsAnswersBook3[idx] || '',
+            prompt: q.q || q.vi || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Verbs and tenses - full sentence translation'
+        })),
+        getExpEl: idx => document.getElementById(`verbexp_book3_${idx}`),
+        title: "KẾT QUẢ BÀI 3 (ĐỘNG TỪ TRONG SÁCH)"
     });
-    if (!completed) {
-        alert("Vui lòng điền hết tất cả các câu trước khi nộp bài!");
-        return;
-    }
-    window.showExerciseResult(correctCount, verbsPracticeBook3.length, "KẾT QUẢ BÀI 3 (ĐỘNG TỪ TRONG SÁCH)");
 }
 
 window.submitVerbs4 = function() {
@@ -7716,61 +7614,36 @@ window.submitVerbs5 = function() {
 }
 
 
-window.checkVerbsExtra3 = function(idx) {
-    const userInput = window.verbsAnswersExtra3[idx];
+window.checkVerbsExtra3 = async function(idx) {
+    const q = verbsPracticeExtra3Data[idx];
     const expDiv = document.getElementById(`verbexp_extra3_${idx}`);
-    
-    if (!userInput || userInput.trim() === '') {
-        expDiv.style.display = 'block';
-        expDiv.style.background = '#fffbeb'; expDiv.style.color = '#b45309'; expDiv.style.borderLeft = '4px solid #f59e0b';
-        expDiv.innerHTML = '<b>⚠️ Bạn chưa nhập!</b> Vui lòng nhập bản dịch của bạn.';
-        return;
-    }
-    
-    const cleanUser = userInput.trim().toLowerCase().replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ');
-    const validAnswers = verbsPracticeExtra3Data[idx].a;
-    let isCorrect = false;
-    
-    for (let ans of validAnswers) {
-        let cleanAns = ans.toLowerCase().replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ');
-        if (cleanUser === cleanAns) {
-            isCorrect = true;
-            break;
-        }
-    }
-    
-    const formCheck = window.checkSentencePunctuation(userInput, isCorrect);
-    
-    expDiv.style.display = 'block';
-    if (formCheck.valid) {
-        expDiv.style.background = '#f0fdf4'; expDiv.style.color = '#166534'; expDiv.style.borderLeft = '4px solid #22c55e';
-        expDiv.innerHTML = `<b>✅ CHÍNH XÁC!</b>`;
-    } else if (formCheck.isNear) {
-        expDiv.style.background = '#fffbeb'; expDiv.style.color = '#b45309'; expDiv.style.borderLeft = '4px solid #f59e0b';
-        expDiv.innerHTML = formCheck.message;
-    } else {
-        expDiv.style.background = '#fef2f2'; expDiv.style.color = '#991b1b'; expDiv.style.borderLeft = '4px solid #ef4444';
-        expDiv.innerHTML = `<b>❌ CHƯA ĐÚNG.</b> Tham khảo: <b>${validAnswers[0]}</b>`;
-    }
+    return window.VstepSmartGrader.gradeAndRenderSingle({
+        expEl: expDiv,
+        item: {
+            userRaw: window.verbsAnswersExtra3[idx] || '',
+            prompt: q.q || q.vi || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Modal verbs - full sentence translation'
+        },
+        validAnswers: q.a,
+        okMessage: '✅ <b>CHÍNH XÁC!</b>'
+    });
 }
 
-window.submitVerbsExtra3 = function() {
-    let correctCount = 0;
-    verbsPracticeExtra3Data.forEach((q, idx) => {
-        window.checkVerbsExtra3(idx);
-        const userInput = window.verbsAnswersExtra3[idx];
-        if (userInput) {
-            const cleanUser = userInput.trim().toLowerCase().replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ');
-            const hasDot = userInput.trim().endsWith('.');
-            for (let ans of q.a) {
-                if (cleanUser === ans.toLowerCase().replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ') && hasDot) {
-                    correctCount++;
-                    break;
-                }
-            }
-        }
+window.submitVerbsExtra3 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: verbsPracticeExtra3Data.map((q, idx) => ({
+            userRaw: window.verbsAnswersExtra3[idx] || '',
+            prompt: q.q || q.vi || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Modal verbs - full sentence translation'
+        })),
+        getExpEl: idx => document.getElementById(`verbexp_extra3_${idx}`),
+        requireAll: false,
+        title: "KẾT QUẢ BÀI 3 (ĐỘNG TỪ KHIẾM KHUYẾT)"
     });
-    window.showExerciseResult(correctCount, verbsPracticeExtra3Data.length, "KẾT QUẢ BÀI 3 (ĐỘNG TỪ KHIẾM KHUYẾT)");
 }
 
 window.submitVerbs6 = function() {
@@ -9118,109 +8991,76 @@ const adjectivesPracticeExtra2 = [
 ];
 
 // Logic functions for Adjectives
-window.checkAdjectivesBook1 = function(idx) {
-    const inputId = `adj_book1_${idx}`;
-    const expId = `adjexp_book1_${idx}`;
-    const inputEl = document.getElementById(inputId);
-    const expEl = document.getElementById(expId);
-    
+window.checkAdjectivesBook1 = async function(idx) {
+    const inputEl = document.getElementById(`adj_book1_${idx}`);
+    const expEl = document.getElementById(`adjexp_book1_${idx}`);
     if (!inputEl || !expEl) return;
-    
-    const val = (inputEl.value || '').trim();
-    if (!val) {
-        expEl.style.display = 'block';
-        expEl.style.background = '#fef2f2';
-        expEl.style.color = '#ef4444';
-        expEl.innerHTML = 'Vui lòng nhập câu trả lời!';
-        return;
-    }
-    
-    const correctAnswers = adjectivesPracticeBook1[idx].a;
-    const isCorrect = correctAnswers.some(ans => window.normalizeText(val) === window.normalizeText(ans));
-    
-    expEl.style.display = 'block';
-    if (isCorrect) {
-        expEl.style.background = '#dcfce7';
-        expEl.style.color = '#16a34a';
-        expEl.innerHTML = '<b>Chính xác!</b>';
-        inputEl.style.borderColor = '#16a34a';
-    } else {
-        expEl.style.background = '#fef2f2';
-        expEl.style.color = '#ef4444';
-        expEl.innerHTML = `<b>Chưa chính xác.</b><br>Đáp án tham khảo: <b>${correctAnswers[0]}</b>`;
-        inputEl.style.borderColor = '#ef4444';
-    }
+    const q = adjectivesPracticeBook1[idx];
+    window.adjectivesAnswersBook1[idx] = inputEl.value || '';
+    return window.VstepSmartGrader.gradeAndRenderSingle({
+        expEl,
+        inputEl,
+        item: {
+            userRaw: inputEl.value || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: false,
+            topicHint: 'Adjectives - noun phrase translation'
+        },
+        validAnswers: q.a
+    });
 };
 
-window.checkAdjectivesBook2 = function(idx) {
-    const inputId = `adj_book2_${idx}`;
-    const expId = `adjexp_book2_${idx}`;
-    const inputEl = document.getElementById(inputId);
-    const expEl = document.getElementById(expId);
-    
+window.checkAdjectivesBook2 = async function(idx) {
+    const inputEl = document.getElementById(`adj_book2_${idx}`);
+    const expEl = document.getElementById(`adjexp_book2_${idx}`);
     if (!inputEl || !expEl) return;
-    
-    const rawVal = inputEl.value || '';
-    const val = rawVal.trim();
-    if (!val) {
-        expEl.style.display = 'block';
-        expEl.style.background = '#fef2f2';
-        expEl.style.color = '#ef4444';
-        expEl.innerHTML = 'Vui lòng nhập câu trả lời!';
-        return;
-    }
-    
-    const correctAnswers = adjectivesPracticeBook2[idx].a;
-    const isCorrect = correctAnswers.some(ans => window.normalizeText(val) === window.normalizeText(ans));
-    const formCheck = window.checkSentencePunctuation(rawVal, isCorrect);
-    
-    expEl.style.display = 'block';
-    if (formCheck.valid) {
-        expEl.style.background = '#dcfce7';
-        expEl.style.color = '#16a34a';
-        expEl.innerHTML = '<b>Chính xác!</b>';
-        inputEl.style.borderColor = '#16a34a';
-    } else if (formCheck.isNear) {
-        expEl.style.background = '#fffbeb';
-        expEl.style.color = '#b45309';
-        expEl.style.border = '1px solid #fde68a';
-        expEl.innerHTML = formCheck.message;
-        inputEl.style.borderColor = '#f59e0b';
-    } else {
-        expEl.style.background = '#fef2f2';
-        expEl.style.color = '#ef4444';
-        expEl.innerHTML = `<b>Chưa chính xác.</b><br>Đáp án tham khảo: <b>${correctAnswers[0]}</b>`;
-        inputEl.style.borderColor = '#ef4444';
-    }
+    const q = adjectivesPracticeBook2[idx];
+    window.adjectivesAnswersBook2[idx] = inputEl.value || '';
+    return window.VstepSmartGrader.gradeAndRenderSingle({
+        expEl,
+        inputEl,
+        item: {
+            userRaw: inputEl.value || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Adjectives - full sentence translation'
+        },
+        validAnswers: q.a
+    });
 };
 
-window.submitAdjectivesBook1 = function() {
-    let score = 0;
-    adjectivesPracticeBook1.forEach((q, i) => {
-        window.checkAdjectivesBook1(i);
-        const val = (window.adjectivesAnswersBook1[i] || '').trim();
-        if (val && q.a.some(ans => window.normalizeText(val) === window.normalizeText(ans))) {
-            score++;
-        }
+window.submitAdjectivesBook1 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: adjectivesPracticeBook1.map((q, i) => ({
+            userRaw: (document.getElementById(`adj_book1_${i}`)?.value ?? window.adjectivesAnswersBook1[i]) || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: false,
+            topicHint: 'Adjectives - noun phrase translation'
+        })),
+        getExpEl: i => document.getElementById(`adjexp_book1_${i}`),
+        getInputEl: i => document.getElementById(`adj_book1_${i}`),
+        requireAll: false,
+        title: "KẾT QUẢ BÀI 1 (TÍNH TỪ TRONG TÀI LIỆU)"
     });
-    window.showExerciseResult(score, adjectivesPracticeBook1.length, "KẾT QUẢ BÀI 1 (TÍNH TỪ TRONG TÀI LIỆU)");
 };
 
-window.submitAdjectivesBook2 = function() {
-    let score = 0;
-    adjectivesPracticeBook2.forEach((q, i) => {
-        window.checkAdjectivesBook2(i);
-        const rawVal = window.adjectivesAnswersBook2[i] || '';
-        const val = rawVal.trim();
-        if (val) {
-            const isCorrect = q.a.some(ans => window.normalizeText(val) === window.normalizeText(ans));
-            const formCheck = window.checkSentencePunctuation(rawVal, isCorrect);
-            if (formCheck.valid) {
-                score++;
-            }
-        }
+window.submitAdjectivesBook2 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: adjectivesPracticeBook2.map((q, i) => ({
+            userRaw: (document.getElementById(`adj_book2_${i}`)?.value ?? window.adjectivesAnswersBook2[i]) || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Adjectives - full sentence translation'
+        })),
+        getExpEl: i => document.getElementById(`adjexp_book2_${i}`),
+        getInputEl: i => document.getElementById(`adj_book2_${i}`),
+        requireAll: false,
+        title: "KẾT QUẢ BÀI 2 (TÍNH TỪ TRONG TÀI LIỆU)"
     });
-    window.showExerciseResult(score, adjectivesPracticeBook2.length, "KẾT QUẢ BÀI 2 (TÍNH TỪ TRONG TÀI LIỆU)");
 };
 
 window.submitAdjectivesExtra1 = function() {
@@ -9256,63 +9096,40 @@ window.submitAdjectivesExtra1 = function() {
     window.showExerciseResult(score, adjectivesPracticeExtra1.length, "KẾT QUẢ BÀI TẬP THÊM 1 (TÍNH TỪ)");
 };
 
-window.checkAdjectivesExtra2 = function(idx) {
-    const inputId = `adj_extra2_${idx}`;
-    const expId = `adjexp_extra2_${idx}`;
-    const inputEl = document.getElementById(inputId);
-    const expEl = document.getElementById(expId);
-    
+window.checkAdjectivesExtra2 = async function(idx) {
+    const inputEl = document.getElementById(`adj_extra2_${idx}`);
+    const expEl = document.getElementById(`adjexp_extra2_${idx}`);
     if (!inputEl || !expEl) return;
-    
-    const rawVal = inputEl.value || '';
-    const val = rawVal.trim();
-    if (!val) {
-        expEl.style.display = 'block';
-        expEl.style.background = '#fef2f2';
-        expEl.style.color = '#ef4444';
-        expEl.innerHTML = 'Vui lòng nhập câu trả lời!';
-        return;
-    }
-    
-    const correctAnswers = adjectivesPracticeExtra2[idx].a;
-    const isCorrect = correctAnswers.some(ans => window.normalizeText(val) === window.normalizeText(ans));
-    const formCheck = window.checkSentencePunctuation(rawVal, isCorrect);
-    
-    expEl.style.display = 'block';
-    if (formCheck.valid) {
-        expEl.style.background = '#dcfce7';
-        expEl.style.color = '#16a34a';
-        expEl.innerHTML = '<b>Chính xác!</b>';
-        inputEl.style.borderColor = '#16a34a';
-    } else if (formCheck.isNear) {
-        expEl.style.background = '#fffbeb';
-        expEl.style.color = '#b45309';
-        expEl.style.border = '1px solid #fde68a';
-        expEl.innerHTML = formCheck.message;
-        inputEl.style.borderColor = '#f59e0b';
-    } else {
-        expEl.style.background = '#fef2f2';
-        expEl.style.color = '#ef4444';
-        expEl.innerHTML = `<b>Chưa chính xác.</b><br>Đáp án tham khảo: <b>${correctAnswers[0]}</b>`;
-        inputEl.style.borderColor = '#ef4444';
-    }
+    const q = adjectivesPracticeExtra2[idx];
+    window.adjectivesAnswersExtra2[idx] = inputEl.value || '';
+    return window.VstepSmartGrader.gradeAndRenderSingle({
+        expEl,
+        inputEl,
+        item: {
+            userRaw: inputEl.value || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Adjectives - full sentence translation'
+        },
+        validAnswers: q.a
+    });
 };
 
-window.submitAdjectivesExtra2 = function() {
-    let score = 0;
-    adjectivesPracticeExtra2.forEach((q, i) => {
-        window.checkAdjectivesExtra2(i);
-        const rawVal = window.adjectivesAnswersExtra2[i] || '';
-        const val = rawVal.trim();
-        if (val) {
-            const isCorrect = q.a.some(ans => window.normalizeText(val) === window.normalizeText(ans));
-            const formCheck = window.checkSentencePunctuation(rawVal, isCorrect);
-            if (formCheck.valid) {
-                score++;
-            }
-        }
+window.submitAdjectivesExtra2 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: adjectivesPracticeExtra2.map((q, i) => ({
+            userRaw: (document.getElementById(`adj_extra2_${i}`)?.value ?? window.adjectivesAnswersExtra2[i]) || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Adjectives - full sentence translation'
+        })),
+        getExpEl: i => document.getElementById(`adjexp_extra2_${i}`),
+        getInputEl: i => document.getElementById(`adj_extra2_${i}`),
+        requireAll: false,
+        title: "KẾT QUẢ BÀI TẬP THÊM 2 (TÍNH TỪ)"
     });
-    window.showExerciseResult(score, adjectivesPracticeExtra2.length, "KẾT QUẢ BÀI TẬP THÊM 2 (TÍNH TỪ)");
 };
 
 window.renderAdjectivesDetail = function(activeTab = 'theory') {
@@ -10567,141 +10384,99 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
 }
 
 // Checker functions
-window.checkPrepositions1 = function(idx) {
+window.checkPrepositions1 = async function(idx) {
     const q = prepositionsPracticeBook1[idx];
-    const rawVal = window.prepositionsAnswers1[idx] || '';
-    const userAns = rawVal.trim();
     const expDiv = document.getElementById('prepexp1_' + idx);
-    
-    if (!userAns) {
-        expDiv.style.display = 'block';
-        expDiv.style.background = '#fffbeb'; expDiv.style.color = '#b45309'; expDiv.style.borderLeft = '4px solid #f59e0b';
-        expDiv.innerHTML = `<b>⚠️ Bạn chưa nhập câu trả lời!</b>`;
-        return;
-    }
-
-    let isCorrect = q.a.some(ans => window.normalizeText(ans) === window.normalizeText(userAns));
-    
-    expDiv.style.display = 'block';
-    if (isCorrect) {
-        expDiv.style.background = '#dcfce7'; expDiv.style.color = '#166534'; expDiv.style.borderLeft = '4px solid #22c55e';
-        expDiv.innerHTML = `<b>✅ Chính xác!</b><br>Đáp án: ${q.a[0]}`;
-    } else {
-        expDiv.style.background = '#fee2e2'; expDiv.style.color = '#991b1b'; expDiv.style.borderLeft = '4px solid #ef4444';
-        expDiv.innerHTML = `<b>❌ Chưa đúng.</b><br>Đáp án tham khảo: <b>${q.a.join(' / ')}</b>`;
-    }
+    return window.VstepSmartGrader.gradeAndRenderSingle({
+        expEl: expDiv,
+        item: {
+            userRaw: window.prepositionsAnswers1[idx] || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: false,
+            topicHint: 'Prepositional phrases of time'
+        },
+        validAnswers: q.a
+    });
 }
 
-window.checkPrepositions2 = function(idx) {
+window.checkPrepositions2 = async function(idx) {
     const q = prepositionsPracticeBook2[idx];
-    const rawVal = window.prepositionsAnswers2[idx] || '';
-    const userAns = rawVal.trim();
     const expDiv = document.getElementById('prepexp2_' + idx);
-    
-    if (!userAns) {
-        expDiv.style.display = 'block';
-        expDiv.style.background = '#fffbeb'; expDiv.style.color = '#b45309'; expDiv.style.borderLeft = '4px solid #f59e0b';
-        expDiv.innerHTML = `<b>⚠️ Bạn chưa nhập câu trả lời!</b>`;
-        return;
-    }
-
-    let isCorrect = q.a.some(ans => window.normalizeText(ans) === window.normalizeText(userAns));
-    
-    expDiv.style.display = 'block';
-    if (isCorrect) {
-        expDiv.style.background = '#dcfce7'; expDiv.style.color = '#166534'; expDiv.style.borderLeft = '4px solid #22c55e';
-        expDiv.innerHTML = `<b>✅ Chính xác!</b><br>Đáp án: ${q.a[0]}`;
-    } else {
-        expDiv.style.background = '#fee2e2'; expDiv.style.color = '#991b1b'; expDiv.style.borderLeft = '4px solid #ef4444';
-        expDiv.innerHTML = `<b>❌ Chưa đúng.</b><br>Đáp án tham khảo: <b>${q.a.join(' / ')}</b>`;
-    }
+    return window.VstepSmartGrader.gradeAndRenderSingle({
+        expEl: expDiv,
+        item: {
+            userRaw: window.prepositionsAnswers2[idx] || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: false,
+            topicHint: 'Prepositional phrases of place'
+        },
+        validAnswers: q.a
+    });
 }
 
-window.checkPrepositionsExtra2 = function(idx) {
+window.checkPrepositionsExtra2 = async function(idx) {
     const q = prepositionsPracticeExtra2[idx];
-    const rawVal = window.prepositionsAnswersExtra2[idx] || '';
-    const userAns = rawVal.trim();
     const expDiv = document.getElementById('prepexp_extra2_' + idx);
-    
-    if (!userAns) {
-        expDiv.style.display = 'block';
-        expDiv.style.background = '#fffbeb'; expDiv.style.color = '#b45309'; expDiv.style.borderLeft = '4px solid #f59e0b';
-        expDiv.innerHTML = `<b>⚠️ Bạn chưa nhập câu trả lời!</b>`;
-        return;
-    }
-
-    let isCorrect = q.a.some(ans => window.normalizeText(ans) === window.normalizeText(userAns));
-    const formCheck = window.checkSentencePunctuation(rawVal, isCorrect);
-    
-    expDiv.style.display = 'block';
-    if (formCheck.valid) {
-        expDiv.style.background = '#dcfce7'; expDiv.style.color = '#166534'; expDiv.style.borderLeft = '4px solid #22c55e';
-        expDiv.innerHTML = `<b>✅ Chính xác!</b><br>Đáp án: ${q.a[0]}`;
-    } else if (formCheck.isNear) {
-        expDiv.style.background = '#fffbeb'; expDiv.style.color = '#b45309'; expDiv.style.borderLeft = '4px solid #f59e0b';
-        expDiv.innerHTML = formCheck.message;
-    } else {
-        expDiv.style.background = '#fee2e2'; expDiv.style.color = '#991b1b'; expDiv.style.borderLeft = '4px solid #ef4444';
-        expDiv.innerHTML = `<b>❌ Chưa đúng.</b><br>Đáp án tham khảo: <b>${q.a.join(' / ')}</b>`;
-    }
+    return window.VstepSmartGrader.gradeAndRenderSingle({
+        expEl: expDiv,
+        item: {
+            userRaw: window.prepositionsAnswersExtra2[idx] || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Prepositions - full sentence translation'
+        },
+        validAnswers: q.a
+    });
 }
 
-window.checkPrepositionsExtra3 = function(idx) {
+window.checkPrepositionsExtra3 = async function(idx) {
     const q = prepositionsPracticeExtra3[idx];
-    const rawVal = window.prepositionsAnswersExtra3[idx] || '';
-    const userAns = rawVal.trim();
     const expDiv = document.getElementById('prepexp_extra3_' + idx);
-    
-    if (!userAns) {
-        expDiv.style.display = 'block';
-        expDiv.style.background = '#fffbeb'; expDiv.style.color = '#b45309'; expDiv.style.borderLeft = '4px solid #f59e0b';
-        expDiv.innerHTML = `<b>⚠️ Bạn chưa nhập câu trả lời!</b>`;
-        return;
-    }
-
-    let isCorrect = q.a.some(ans => window.normalizeText(ans) === window.normalizeText(userAns));
-    const formCheck = window.checkSentencePunctuation(rawVal, isCorrect);
-    
-    expDiv.style.display = 'block';
-    if (formCheck.valid) {
-        expDiv.style.background = '#dcfce7'; expDiv.style.color = '#166534'; expDiv.style.borderLeft = '4px solid #22c55e';
-        expDiv.innerHTML = `<b>✅ Chính xác!</b><br>Đáp án: ${q.a[0]}`;
-    } else if (formCheck.isNear) {
-        expDiv.style.background = '#fffbeb'; expDiv.style.color = '#b45309'; expDiv.style.borderLeft = '4px solid #f59e0b';
-        expDiv.innerHTML = formCheck.message;
-    } else {
-        expDiv.style.background = '#fee2e2'; expDiv.style.color = '#991b1b'; expDiv.style.borderLeft = '4px solid #ef4444';
-        expDiv.innerHTML = `<b>❌ Chưa đúng.</b><br>Đáp án tham khảo: <b>${q.a.join(' / ')}</b>`;
-    }
+    return window.VstepSmartGrader.gradeAndRenderSingle({
+        expEl: expDiv,
+        item: {
+            userRaw: window.prepositionsAnswersExtra3[idx] || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Prepositions - full sentence translation'
+        },
+        validAnswers: q.a
+    });
 }
 
 
-window.submitPrepositions1 = function() {
-    let correct = 0, completed = true;
-    prepositionsPracticeBook1.forEach((q, idx) => {
-        const userAns = (window.prepositionsAnswers1[idx] || '').trim().toLowerCase().replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ');
-        if (!userAns) completed = false;
-        else {
-            if (q.a.some(ans => window.normalizeText(ans) === window.normalizeText(userAns))) correct++;
-            window.checkPrepositions1(idx);
-        }
+window.submitPrepositions1 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: prepositionsPracticeBook1.map((q, idx) => ({
+            userRaw: window.prepositionsAnswers1[idx] || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: false,
+            topicHint: 'Prepositional phrases of time'
+        })),
+        getExpEl: idx => document.getElementById('prepexp1_' + idx),
+        incompleteMsg: "Vui lòng trả lời hết các câu hỏi!",
+        title: "KẾT QUẢ BÀI ÁP DỤNG 1 (GIỚI TỪ)"
     });
-    if (!completed) return alert("Vui lòng trả lời hết các câu hỏi!");
-    window.showExerciseResult(correct, prepositionsPracticeBook1.length, "KẾT QUẢ BÀI ÁP DỤNG 1 (GIỚI TỪ)");
 }
 
-window.submitPrepositions2 = function() {
-    let correct = 0, completed = true;
-    prepositionsPracticeBook2.forEach((q, idx) => {
-        const userAns = (window.prepositionsAnswers2[idx] || '').trim().toLowerCase().replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ');
-        if (!userAns) completed = false;
-        else {
-            if (q.a.some(ans => window.normalizeText(ans) === window.normalizeText(userAns))) correct++;
-            window.checkPrepositions2(idx);
-        }
+window.submitPrepositions2 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: prepositionsPracticeBook2.map((q, idx) => ({
+            userRaw: window.prepositionsAnswers2[idx] || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: false,
+            topicHint: 'Prepositional phrases of place'
+        })),
+        getExpEl: idx => document.getElementById('prepexp2_' + idx),
+        incompleteMsg: "Vui lòng trả lời hết các câu hỏi!",
+        title: "KẾT QUẢ BÀI ÁP DỤNG 2 (GIỚI TỪ)"
     });
-    if (!completed) return alert("Vui lòng trả lời hết các câu hỏi!");
-    window.showExerciseResult(correct, prepositionsPracticeBook2.length, "KẾT QUẢ BÀI ÁP DỤNG 2 (GIỚI TỪ)");
 }
 
 window.submitPrepositionsExtra1 = function() {
@@ -10734,38 +10509,34 @@ window.submitPrepositionsExtra1 = function() {
     window.showExerciseResult(correct, prepositionsPracticeExtra1.length, "KẾT QUẢ BÀI THÊM 1 (CHỌN TỪ)");
 }
 
-window.submitPrepositionsExtra2 = function() {
-    let correct = 0, completed = true;
-    prepositionsPracticeExtra2.forEach((q, idx) => {
-        const rawVal = window.prepositionsAnswersExtra2[idx] || '';
-        const userAns = rawVal.trim();
-        if (!userAns) completed = false;
-        else {
-            const isCorrect = q.a.some(ans => window.normalizeText(ans) === window.normalizeText(userAns));
-            const formCheck = window.checkSentencePunctuation(rawVal, isCorrect);
-            if (formCheck.valid) correct++;
-            window.checkPrepositionsExtra2(idx);
-        }
+window.submitPrepositionsExtra2 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: prepositionsPracticeExtra2.map((q, idx) => ({
+            userRaw: window.prepositionsAnswersExtra2[idx] || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Prepositions - full sentence translation'
+        })),
+        getExpEl: idx => document.getElementById('prepexp_extra2_' + idx),
+        incompleteMsg: "Vui lòng trả lời hết các câu hỏi!",
+        title: "KẾT QUẢ LUYỆN TẬP CHUNG 1"
     });
-    if (!completed) return alert("Vui lòng trả lời hết các câu hỏi!");
-    window.showExerciseResult(correct, prepositionsPracticeExtra2.length, "KẾT QUẢ LUYỆN TẬP CHUNG 1");
 }
 
-window.submitPrepositionsExtra3 = function() {
-    let correct = 0, completed = true;
-    prepositionsPracticeExtra3.forEach((q, idx) => {
-        const rawVal = window.prepositionsAnswersExtra3[idx] || '';
-        const userAns = rawVal.trim();
-        if (!userAns) completed = false;
-        else {
-            const isCorrect = q.a.some(ans => window.normalizeText(ans) === window.normalizeText(userAns));
-            const formCheck = window.checkSentencePunctuation(rawVal, isCorrect);
-            if (formCheck.valid) correct++;
-            window.checkPrepositionsExtra3(idx);
-        }
+window.submitPrepositionsExtra3 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: prepositionsPracticeExtra3.map((q, idx) => ({
+            userRaw: window.prepositionsAnswersExtra3[idx] || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Prepositions - full sentence translation'
+        })),
+        getExpEl: idx => document.getElementById('prepexp_extra3_' + idx),
+        incompleteMsg: "Vui lòng trả lời hết các câu hỏi!",
+        title: "KẾT QUẢ LUYỆN TẬP CHUNG 2"
     });
-    if (!completed) return alert("Vui lòng trả lời hết các câu hỏi!");
-    window.showExerciseResult(correct, prepositionsPracticeExtra3.length, "KẾT QUẢ LUYỆN TẬP CHUNG 2");
 }
 
 
@@ -10888,37 +10659,25 @@ window.checkAdverbsExtra1 = function(idx, optIdx, ans) {
     window.saveProgress(true);
 };
 
-window.checkAdverbsExtra2 = function(idx) {
+window.checkAdverbsExtra2 = async function(idx) {
     const input = document.getElementById('adv_extra2_' + idx);
     const expDiv = document.getElementById('advexp_extra2_' + idx);
     if (!input || !expDiv) return;
-    
-    const val = input.value.trim();
-    if (!val) {
-        expDiv.innerHTML = `<span style="color: #ea580c;">⚠️ Vui lòng nhập câu trả lời!</span>`;
-        expDiv.style.display = 'block';
-        expDiv.style.background = '#fff7ed';
-        expDiv.style.border = '1px solid #fdba74';
-        return;
-    }
-    
-    window.adverbsAnswersExtra2[idx] = val;
+    window.adverbsAnswersExtra2[idx] = input.value || '';
     const q = adverbsPracticeExtra2[idx];
-    const isCorrect = q.a.some(ans => window.normalizeText(val) === window.normalizeText(ans));
-    
-    if (isCorrect) {
-        expDiv.innerHTML = `<span style="color: #16a34a;">✅ Tuyệt vời! Câu dịch hoàn toàn chính xác.</span>`;
-        expDiv.style.display = 'block';
-        expDiv.style.background = '#f0fdf4';
-        expDiv.style.border = '1px solid #bbf7d0';
-        input.style.borderColor = '#16a34a';
-    } else {
-        expDiv.innerHTML = `<span style="color: #dc2626;">❌ Chưa chính xác.</span><br><div style="margin-top: 6px;"><b>💡 Đáp án gợi ý:</b><br>- ${q.a.join('<br>- ')}</div>`;
-        expDiv.style.display = 'block';
-        expDiv.style.background = '#fef2f2';
-        expDiv.style.border = '1px solid #fecaca';
-        input.style.borderColor = '#ef4444';
-    }
+    await window.VstepSmartGrader.gradeAndRenderSingle({
+        expEl: expDiv,
+        inputEl: input,
+        item: {
+            userRaw: input.value || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Adverbs - full sentence translation'
+        },
+        validAnswers: q.a,
+        okMessage: '✅ <b>Tuyệt vời!</b> Câu dịch hoàn toàn chính xác.'
+    });
     window.saveProgress(true);
 };
 
@@ -11036,183 +10795,115 @@ window.submitAdverbsBook2 = function() {
     window.showExerciseResult(score, adverbsPracticeBook2.length, "KẾT QUẢ BÀI TẬP ÁP DỤNG 2 (CHỌN TRẠNG TỪ)");
 };
 
-window.checkAdverbsBook1 = function(idx) {
-    const inputId = `adv_book1_${idx}`;
-    const expId = `advexp_book1_${idx}`;
-    const inputEl = document.getElementById(inputId);
-    const expEl = document.getElementById(expId);
-    
+window.checkAdverbsBook1 = async function(idx) {
+    const inputEl = document.getElementById(`adv_book1_${idx}`);
+    const expEl = document.getElementById(`advexp_book1_${idx}`);
     if (!inputEl || !expEl) return;
-    
-    const val = (inputEl.value || '').trim();
-    if (!val) {
-        expEl.style.display = 'block';
-        expEl.style.background = '#fef2f2';
-        expEl.style.color = '#ef4444';
-        expEl.innerHTML = 'Vui lòng nhập câu trả lời!';
-        return;
-    }
-    
-    const correctAnswers = adverbsPracticeBook1[idx].a;
-    const isCorrect = correctAnswers.some(ans => window.normalizeText(val) === window.normalizeText(ans));
-    
-    expEl.style.display = 'block';
-    if (isCorrect) {
-        expEl.style.background = '#dcfce7';
-        expEl.style.color = '#16a34a';
-        expEl.innerHTML = '<b>Chính xác!</b>';
-        inputEl.style.borderColor = '#16a34a';
-    } else {
-        expEl.style.background = '#fef2f2';
-        expEl.style.color = '#ef4444';
-        expEl.innerHTML = `<b>Chưa chính xác!</b><br>Đáp án gợi ý: <b>${correctAnswers[0]}</b>`;
-        inputEl.style.borderColor = '#ef4444';
-    }
-    
-    window.adverbsAnswersBook1[idx] = val;
+    window.adverbsAnswersBook1[idx] = inputEl.value || '';
+    const q = adverbsPracticeBook1[idx];
+    await window.VstepSmartGrader.gradeAndRenderSingle({
+        expEl,
+        inputEl,
+        item: {
+            userRaw: inputEl.value || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Adverbs - full sentence translation'
+        },
+        validAnswers: q.a
+    });
     window.saveProgress(true);
 };
 
-window.checkAdverbsBook3 = function(idx) {
-    const inputId = `adv_book3_${idx}`;
-    const expId = `advexp_book3_${idx}`;
-    const inputEl = document.getElementById(inputId);
-    const expEl = document.getElementById(expId);
-    
+window.checkAdverbsBook3 = async function(idx) {
+    const inputEl = document.getElementById(`adv_book3_${idx}`);
+    const expEl = document.getElementById(`advexp_book3_${idx}`);
     if (!inputEl || !expEl) return;
-    
-    const rawVal = inputEl.value || '';
-    const val = rawVal.trim();
-    if (!val) {
-        expEl.style.display = 'block';
-        expEl.style.background = '#fef2f2';
-        expEl.style.color = '#ef4444';
-        expEl.innerHTML = 'Vui lòng nhập câu trả lời!';
-        return;
-    }
-    
+    window.adverbsAnswersBook3[idx] = inputEl.value || '';
     const q = adverbsPracticeBook3[idx];
-    const isCorrect = q.a.some(ans => window.normalizeText(val) === window.normalizeText(ans));
-    const formCheck = window.checkSentencePunctuation(rawVal, isCorrect);
-    
-    expEl.style.display = 'block';
-    if (formCheck.valid) {
-        expEl.style.background = '#dcfce7';
-        expEl.style.color = '#16a34a';
-        expEl.innerHTML = '<b>✅ Chính xác!</b>';
-        inputEl.style.borderColor = '#16a34a';
-    } else if (formCheck.isNear) {
-        expEl.style.background = '#fffbeb';
-        expEl.style.color = '#b45309';
-        expEl.innerHTML = formCheck.message;
-        inputEl.style.borderColor = '#f59e0b';
-    } else {
-        expEl.style.background = '#fef2f2';
-        expEl.style.color = '#ef4444';
-        expEl.innerHTML = `<b>❌ Chưa chính xác!</b><br>Đáp án gợi ý: <b>${q.a[0]}</b>`;
-        inputEl.style.borderColor = '#ef4444';
-    }
-    
-    window.adverbsAnswersBook3[idx] = val;
+    await window.VstepSmartGrader.gradeAndRenderSingle({
+        expEl,
+        inputEl,
+        item: {
+            userRaw: inputEl.value || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Adverbs - full sentence translation'
+        },
+        validAnswers: q.a
+    });
     window.saveProgress(true);
 };
 
-window.checkAdverbsBook4 = function(idx) {
-    const inputId = `adv_book4_${idx}`;
-    const expId = `advexp_book4_${idx}`;
-    const inputEl = document.getElementById(inputId);
-    const expEl = document.getElementById(expId);
-    
+window.checkAdverbsBook4 = async function(idx) {
+    const inputEl = document.getElementById(`adv_book4_${idx}`);
+    const expEl = document.getElementById(`advexp_book4_${idx}`);
     if (!inputEl || !expEl) return;
-    
-    const rawVal = inputEl.value || '';
-    const val = rawVal.trim();
-    if (!val) {
-        expEl.style.display = 'block';
-        expEl.style.background = '#fef2f2';
-        expEl.style.color = '#ef4444';
-        expEl.innerHTML = 'Vui lòng nhập câu trả lời!';
-        return;
-    }
-    
+    window.adverbsAnswersBook4[idx] = inputEl.value || '';
     const q = adverbsPracticeBook4[idx];
-    const isCorrect = q.a.some(ans => window.normalizeText(val) === window.normalizeText(ans));
-    const formCheck = window.checkSentencePunctuation(rawVal, isCorrect);
-    
-    expEl.style.display = 'block';
-    if (formCheck.valid) {
-        expEl.style.background = '#dcfce7';
-        expEl.style.color = '#16a34a';
-        expEl.innerHTML = '<b>✅ Chính xác!</b>';
-        inputEl.style.borderColor = '#16a34a';
-    } else if (formCheck.isNear) {
-        expEl.style.background = '#fffbeb';
-        expEl.style.color = '#b45309';
-        expEl.innerHTML = formCheck.message;
-        inputEl.style.borderColor = '#f59e0b';
-    } else {
-        expEl.style.background = '#fef2f2';
-        expEl.style.color = '#ef4444';
-        expEl.innerHTML = `<b>❌ Chưa chính xác!</b><br>Đáp án gợi ý: <b>${q.a[0]}</b>`;
-        inputEl.style.borderColor = '#ef4444';
-    }
-    
-    window.adverbsAnswersBook4[idx] = val;
+    await window.VstepSmartGrader.gradeAndRenderSingle({
+        expEl,
+        inputEl,
+        item: {
+            userRaw: inputEl.value || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Adverbs - full sentence translation'
+        },
+        validAnswers: q.a
+    });
     window.saveProgress(true);
 };
 
-window.submitAdverbsBook1 = function() {
-    let score = 0;
-    let completed = true;
-    adverbsPracticeBook1.forEach((q, i) => {
-        const val = (window.adverbsAnswersBook1[i] || '').trim();
-        if (!val) completed = false;
-        window.checkAdverbsBook1(i);
-        if (val && q.a.some(ans => window.normalizeText(val) === window.normalizeText(ans))) {
-            score++;
-        }
+window.submitAdverbsBook1 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: adverbsPracticeBook1.map((q, i) => ({
+            userRaw: (document.getElementById(`adv_book1_${i}`)?.value ?? window.adverbsAnswersBook1[i]) || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Adverbs - full sentence translation'
+        })),
+        getExpEl: i => document.getElementById(`advexp_book1_${i}`),
+        getInputEl: i => document.getElementById(`adv_book1_${i}`),
+        incompleteMsg: "Vui lòng trả lời hết các câu hỏi trước khi nộp bài!",
+        title: "KẾT QUẢ BÀI 1 (TRẠNG TỪ TRONG TÀI LIỆU)"
     });
-    if (!completed) {
-        alert("Vui lòng trả lời hết các câu hỏi trước khi nộp bài!");
-        return;
-    }
-    window.showExerciseResult(score, adverbsPracticeBook1.length, "KẾT QUẢ BÀI 1 (TRẠNG TỪ TRONG TÀI LIỆU)");
 };
 
-window.submitAdverbsBook3 = function() {
-    let score = 0;
-    let completed = true;
-    adverbsPracticeBook3.forEach((q, i) => {
-        const val = (window.adverbsAnswersBook3[i] || '').trim();
-        if (!val) completed = false;
-        window.checkAdverbsBook3(i);
-        if (val && q.a.some(ans => window.normalizeText(val) === window.normalizeText(ans))) {
-            score++;
-        }
+window.submitAdverbsBook3 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: adverbsPracticeBook3.map((q, i) => ({
+            userRaw: (document.getElementById(`adv_book3_${i}`)?.value ?? window.adverbsAnswersBook3[i]) || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Adverbs - full sentence translation'
+        })),
+        getExpEl: i => document.getElementById(`advexp_book3_${i}`),
+        getInputEl: i => document.getElementById(`adv_book3_${i}`),
+        incompleteMsg: "Vui lòng trả lời hết các câu hỏi trước khi nộp bài!",
+        title: "KẾT QUẢ EXERCISE 1 (TRẠNG TỪ)"
     });
-    if (!completed) {
-        alert("Vui lòng trả lời hết các câu hỏi trước khi nộp bài!");
-        return;
-    }
-    window.showExerciseResult(score, adverbsPracticeBook3.length, "KẾT QUẢ EXERCISE 1 (TRẠNG TỪ)");
 };
 
-window.submitAdverbsBook4 = function() {
-    let score = 0;
-    let completed = true;
-    adverbsPracticeBook4.forEach((q, i) => {
-        const val = (window.adverbsAnswersBook4[i] || '').trim();
-        if (!val) completed = false;
-        window.checkAdverbsBook4(i);
-        if (val && q.a.some(ans => window.normalizeText(val) === window.normalizeText(ans))) {
-            score++;
-        }
+window.submitAdverbsBook4 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: adverbsPracticeBook4.map((q, i) => ({
+            userRaw: (document.getElementById(`adv_book4_${i}`)?.value ?? window.adverbsAnswersBook4[i]) || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Adverbs - full sentence translation'
+        })),
+        getExpEl: i => document.getElementById(`advexp_book4_${i}`),
+        getInputEl: i => document.getElementById(`adv_book4_${i}`),
+        incompleteMsg: "Vui lòng trả lời hết các câu hỏi trước khi nộp bài!",
+        title: "KẾT QUẢ EXERCISE 2 (TRẠNG TỪ)"
     });
-    if (!completed) {
-        alert("Vui lòng trả lời hết các câu hỏi trước khi nộp bài!");
-        return;
-    }
-    window.showExerciseResult(score, adverbsPracticeBook4.length, "KẾT QUẢ EXERCISE 2 (TRẠNG TỪ)");
 };
 
 window.submitAdverbsExtra1 = function() {
@@ -11245,25 +10936,20 @@ window.submitAdverbsExtra1 = function() {
     window.showExerciseResult(score, adverbsPracticeExtra1.length, "KẾT QUẢ BÀI TẬP THÊM 1 (TRẠNG TỪ)");
 };
 
-window.submitAdverbsExtra2 = function() {
-    let score = 0;
-    let completed = true;
-    adverbsPracticeExtra2.forEach((q, idx) => {
-        const val = (window.adverbsAnswersExtra2[idx] || '').trim();
-        if (!val) {
-            completed = false;
-        } else {
-            if (q.a.some(ans => window.normalizeText(val) === window.normalizeText(ans))) {
-                score++;
-            }
-        }
-        window.checkAdverbsExtra2(idx);
+window.submitAdverbsExtra2 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: adverbsPracticeExtra2.map((q, idx) => ({
+            userRaw: (document.getElementById('adv_extra2_' + idx)?.value ?? window.adverbsAnswersExtra2[idx]) || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Adverbs - full sentence translation'
+        })),
+        getExpEl: idx => document.getElementById('advexp_extra2_' + idx),
+        getInputEl: idx => document.getElementById('adv_extra2_' + idx),
+        getOpts: () => ({ okMessage: '✅ <b>Tuyệt vời!</b> Câu dịch hoàn toàn chính xác.' }),
+        title: "KẾT QUẢ BÀI TẬP THÊM 2 (TRẠNG TỪ)"
     });
-    if (!completed) {
-        alert("Vui lòng điền hết tất cả các câu trước khi nộp bài!");
-        return;
-    }
-    window.showExerciseResult(score, adverbsPracticeExtra2.length, "KẾT QUẢ BÀI TẬP THÊM 2 (TRẠNG TỪ)");
 };
 
 window.submitAdverbsExtra3 = function() {
@@ -12742,137 +12428,95 @@ window.renderConjunctionsDetail = function(activeTab = 'theory') {
 };
 
 // ==================== CHECK & SUBMIT LOGIC ====================
-window.checkConjunctionsBook = function(bookId, idx) {
+window.checkConjunctionsBook = async function(bookId, idx) {
     if (bookId === 1 || bookId === 3) {
         const dataArray = bookId === 1 ? conjunctionsPracticeBook1 : conjunctionsPracticeBook3;
         const ansArray = bookId === 1 ? window.conjunctionsAnswersBook1 : window.conjunctionsAnswersBook3;
         const q = dataArray[idx];
-        const val = (ansArray[idx] || "").trim();
         const expDiv = document.getElementById(`conjexp_book${bookId}_${idx}`);
-        
-        if (!val) {
-            expDiv.style.display = 'block';
-            expDiv.style.background = '#fffbeb';
-            expDiv.style.color = '#b45309';
-            expDiv.style.border = '1px solid #fde68a';
-            expDiv.innerHTML = "⚠️ Bạn chưa nhập câu trả lời!";
-            return;
-        }
-
-        const cleanUser = window.normalizeText(val);
-        const isCorrect = q.a.some(ans => window.normalizeText(ans) === cleanUser);
-        const formCheck = window.checkSentencePunctuation(val, isCorrect);
-
-        expDiv.style.display = 'block';
-
-        if (formCheck.valid) {
-            expDiv.style.background = '#f0fdf4';
-            expDiv.style.color = '#166534';
-            expDiv.style.border = '1px solid #bbf7d0';
-            expDiv.innerHTML = "✅ <b>Chính xác!</b> Bạn đã dùng từ nối rất chuẩn.";
-        } else if (formCheck.isNear) {
-            expDiv.style.background = '#fffbeb';
-            expDiv.style.color = '#b45309';
-            expDiv.style.border = '1px solid #fde68a';
-            expDiv.innerHTML = formCheck.message;
-        } else {
-            expDiv.style.background = '#fef2f2';
-            expDiv.style.color = '#991b1b';
-            expDiv.style.border = '1px solid #fecaca';
-            expDiv.innerHTML = `❌ <b>Chưa chính xác.</b><br><br><b>💡 Gợi ý đáp án chuẩn:</b><br>- ${q.a.slice(0, 3).join('<br>- ')}`;
-        }
-    } else if (bookId === 2) {
-        // Hoàn thành câu Book 2
-        const q = conjunctionsPracticeBook2[idx];
-        const val = (window.conjunctionsAnswersBook2[idx] || "").trim();
-        const expDiv = document.getElementById(`conjexp_book2_${idx}`);
-        
-        if (!val) {
-            expDiv.style.display = 'block';
-            expDiv.style.background = '#fffbeb';
-            expDiv.style.color = '#b45309';
-            expDiv.style.border = '1px solid #fde68a';
-            expDiv.innerHTML = "⚠️ Bạn chưa nhập câu trả lời!";
-            return;
-        }
-
-        const cleanUser = window.normalizeText(val);
-        const isCorrect = q.acceptable.some(ans => {
-            const cleanAns = window.normalizeText(ans);
-            return cleanUser === cleanAns || cleanUser.endsWith(cleanAns);
+        return window.VstepSmartGrader.gradeAndRenderSingle({
+            expEl: expDiv,
+            item: {
+                userRaw: ansArray[idx] || '',
+                prompt: q.q || '',
+                validAnswers: q.a,
+                requireSentenceForm: true,
+                topicHint: 'Conjunctions / Linking words - full sentence translation'
+            },
+            validAnswers: q.a,
+            okMessage: '✅ <b>Chính xác!</b> Bạn đã dùng từ nối rất chuẩn.'
         });
-
-        expDiv.style.display = 'block';
-
-        if (isCorrect) {
-            expDiv.style.background = '#f0fdf4';
-            expDiv.style.color = '#166534';
-            expDiv.style.border = '1px solid #bbf7d0';
-            expDiv.innerHTML = `✅ <b>Chính xác!</b> Vế câu của bạn hoàn toàn hợp lý và đúng ngữ pháp.<br><br><b>💡 5 Đáp án tham khảo thêm:</b><br>${q.references.map((r, i) => `<b>${i+1}.</b> ${q.prompt} <i>${r}</i>`).join('<br>')}`;
-        } else {
-            expDiv.style.background = '#fef2f2';
-            expDiv.style.color = '#991b1b';
-            expDiv.style.border = '1px solid #fecaca';
-            expDiv.innerHTML = `❌ <b>Chưa phù hợp hoặc chưa đúng cấu trúc.</b><br><br><b>💡 5 Đáp án tham khảo mẫu:</b><br>${q.references.map((r, i) => `<b>${i+1}.</b> ${q.prompt} <i>${r}</i>`).join('<br>')}`;
-        }
+    } else if (bookId === 2) {
+        const q = conjunctionsPracticeBook2[idx];
+        const expDiv = document.getElementById(`conjexp_book2_${idx}`);
+        const refsHtml = `<div style="margin-top:8px;"><b>💡 5 Đáp án tham khảo thêm:</b><br>${q.references.map((r, i) => `<b>${i+1}.</b> ${q.prompt} <i>${r}</i>`).join('<br>')}</div>`;
+        return window.VstepSmartGrader.gradeAndRenderSingle({
+            expEl: expDiv,
+            item: {
+                userRaw: window.conjunctionsAnswersBook2[idx] || '',
+                prompt: `Complete the sentence naturally and grammatically: "${q.prompt} ___"`,
+                validAnswers: [...(q.acceptable || []), ...(q.references || [])],
+                requireSentenceForm: false,
+                isClauseCompletion: true,
+                topicHint: 'Conjunctions - open-ended clause completion'
+            },
+            validAnswers: q.references || [],
+            okMessage: '✅ <b>Chính xác!</b> Vế câu của bạn hoàn toàn hợp lý và đúng ngữ pháp.',
+            extraRefsHtml: refsHtml
+        });
     }
 };
 
-window.submitConjunctionsBook1 = function() {
-    let correctCount = 0;
-    let completed = true;
-    conjunctionsPracticeBook1.forEach((q, idx) => {
-        const val = (window.conjunctionsAnswersBook1[idx] || "").trim();
-        if (!val) completed = false;
-        if (val && q.a.some(ans => window.normalizeText(ans) === window.normalizeText(val)) && val.endsWith('.')) {
-            correctCount++;
-        }
-        window.checkConjunctionsBook(1, idx);
+window.submitConjunctionsBook1 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: conjunctionsPracticeBook1.map((q, idx) => ({
+            userRaw: window.conjunctionsAnswersBook1[idx] || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Conjunctions - full sentence translation'
+        })),
+        getExpEl: idx => document.getElementById(`conjexp_book1_${idx}`),
+        getOpts: () => ({ okMessage: '✅ <b>Chính xác!</b> Bạn đã dùng từ nối rất chuẩn.' }),
+        title: "KẾT QUẢ BÀI 1 (LIÊN TỪ)"
     });
-    if (!completed) {
-        alert("Vui lòng điền hết tất cả các câu trước khi nộp bài!");
-        return;
-    }
-    window.showExerciseResult(correctCount, conjunctionsPracticeBook1.length, "KẾT QUẢ BÀI 1 (LIÊN TỪ)");
 };
 
-window.submitConjunctionsBook2 = function() {
-    let correctCount = 0;
-    let completed = true;
-    conjunctionsPracticeBook2.forEach((q, idx) => {
-        const val = (window.conjunctionsAnswersBook2[idx] || "").trim();
-        if (!val) completed = false;
-        if (val) {
-            const cleanUser = window.normalizeText(val);
-            if (q.acceptable.some(ans => cleanUser === window.normalizeText(ans) || cleanUser.endsWith(window.normalizeText(ans)))) {
-                correctCount++;
-            }
-        }
-        window.checkConjunctionsBook(2, idx);
+window.submitConjunctionsBook2 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: conjunctionsPracticeBook2.map((q, idx) => ({
+            userRaw: window.conjunctionsAnswersBook2[idx] || '',
+            prompt: `Complete the sentence naturally and grammatically: "${q.prompt} ___"`,
+            validAnswers: [...(q.acceptable || []), ...(q.references || [])],
+            requireSentenceForm: false,
+            isClauseCompletion: true,
+            topicHint: 'Conjunctions - open-ended clause completion'
+        })),
+        getExpEl: idx => document.getElementById(`conjexp_book2_${idx}`),
+        getOpts: idx => {
+            const q = conjunctionsPracticeBook2[idx];
+            return {
+                okMessage: '✅ <b>Chính xác!</b> Vế câu của bạn hoàn toàn hợp lý và đúng ngữ pháp.',
+                extraRefsHtml: `<div style="margin-top:8px;"><b>💡 5 Đáp án tham khảo thêm:</b><br>${q.references.map((r, i) => `<b>${i+1}.</b> ${q.prompt} <i>${r}</i>`).join('<br>')}</div>`
+            };
+        },
+        title: "KẾT QUẢ BÀI 2 (HOÀN THÀNH CÂU)"
     });
-    if (!completed) {
-        alert("Vui lòng điền hết tất cả các câu trước khi nộp bài!");
-        return;
-    }
-    window.showExerciseResult(correctCount, conjunctionsPracticeBook2.length, "KẾT QUẢ BÀI 2 (HOÀN THÀNH CÂU)");
 };
 
-window.submitConjunctionsBook3 = function() {
-    let correctCount = 0;
-    let completed = true;
-    conjunctionsPracticeBook3.forEach((q, idx) => {
-        const val = (window.conjunctionsAnswersBook3[idx] || "").trim();
-        if (!val) completed = false;
-        if (val && q.a.some(ans => window.normalizeText(ans) === window.normalizeText(val))) {
-            correctCount++;
-        }
-        window.checkConjunctionsBook(3, idx);
+window.submitConjunctionsBook3 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: conjunctionsPracticeBook3.map((q, idx) => ({
+            userRaw: window.conjunctionsAnswersBook3[idx] || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Linking words - full sentence translation'
+        })),
+        getExpEl: idx => document.getElementById(`conjexp_book3_${idx}`),
+        getOpts: () => ({ okMessage: '✅ <b>Chính xác!</b> Bạn đã dùng từ nối rất chuẩn.' }),
+        title: "KẾT QUẢ BÀI 3 (TỪ LIÊN KẾT)"
     });
-    if (!completed) {
-        alert("Vui lòng điền hết tất cả các câu trước khi nộp bài!");
-        return;
-    }
-    window.showExerciseResult(correctCount, conjunctionsPracticeBook3.length, "KẾT QUẢ BÀI 3 (TỪ LIÊN KẾT)");
 };
 
 window.selectConjunctionsExtra1 = function(qIdx, optIdx) {
@@ -12932,61 +12576,36 @@ window.submitConjunctionsExtra1 = function() {
     window.showExerciseResult(correctCount, conjunctionsPracticeExtra1.length, "KẾT QUẢ BÀI 1 (TRẮC NGHIỆM TỪ NỐI)");
 };
 
-window.checkConjunctionsExtra2 = function(idx) {
+window.checkConjunctionsExtra2 = async function(idx) {
     const q = conjunctionsPracticeExtra2[idx];
-    const rawVal = window.conjunctionsAnswersExtra2[idx] || "";
-    const val = rawVal.trim();
     const expDiv = document.getElementById(`conjexp_extra2_${idx}`);
-    
-    if (!val) {
-        expDiv.style.display = 'block';
-        expDiv.style.background = '#fffbeb';
-        expDiv.style.color = '#b45309';
-        expDiv.style.border = '1px solid #fde68a';
-        expDiv.innerHTML = "⚠️ Bạn chưa nhập câu trả lời!";
-        return;
-    }
-
-    const cleanUser = window.normalizeText(val);
-    const isCorrect = q.a.some(ans => window.normalizeText(ans) === cleanUser);
-    const formCheck = window.checkSentencePunctuation(rawVal, isCorrect);
-
-    expDiv.style.display = 'block';
-
-    if (formCheck.valid) {
-        expDiv.style.background = '#f0fdf4';
-        expDiv.style.color = '#166534';
-        expDiv.style.border = '1px solid #bbf7d0';
-        expDiv.innerHTML = "✅ <b>Chính xác!</b> Bạn dịch câu rất chuẩn xác.";
-    } else if (formCheck.isNear) {
-        expDiv.style.background = '#fffbeb';
-        expDiv.style.color = '#b45309';
-        expDiv.style.border = '1px solid #fde68a';
-        expDiv.innerHTML = formCheck.message;
-    } else {
-        expDiv.style.background = '#fef2f2';
-        expDiv.style.color = '#991b1b';
-        expDiv.style.border = '1px solid #fecaca';
-        expDiv.innerHTML = `❌ <b>Chưa chính xác.</b><br><br><b>💡 Gợi ý đáp án chuẩn:</b><br>- ${q.a.slice(0, 3).join('<br>- ')}`;
-    }
+    return window.VstepSmartGrader.gradeAndRenderSingle({
+        expEl: expDiv,
+        item: {
+            userRaw: window.conjunctionsAnswersExtra2[idx] || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Conjunctions - advanced sentence translation'
+        },
+        validAnswers: q.a,
+        okMessage: '✅ <b>Chính xác!</b> Bạn dịch câu rất chuẩn xác.'
+    });
 };
 
-window.submitConjunctionsExtra2 = function() {
-    let correctCount = 0;
-    let completed = true;
-    conjunctionsPracticeExtra2.forEach((q, idx) => {
-        const val = (window.conjunctionsAnswersExtra2[idx] || "").trim();
-        if (!val) completed = false;
-        if (val && q.a.some(ans => window.normalizeText(ans) === window.normalizeText(val)) && val.endsWith('.')) {
-            correctCount++;
-        }
-        window.checkConjunctionsExtra2(idx);
+window.submitConjunctionsExtra2 = async function() {
+    await window.VstepSmartGrader.gradeAndSubmitBatch({
+        items: conjunctionsPracticeExtra2.map((q, idx) => ({
+            userRaw: window.conjunctionsAnswersExtra2[idx] || '',
+            prompt: q.q || '',
+            validAnswers: q.a,
+            requireSentenceForm: true,
+            topicHint: 'Conjunctions - advanced sentence translation'
+        })),
+        getExpEl: idx => document.getElementById(`conjexp_extra2_${idx}`),
+        getOpts: () => ({ okMessage: '✅ <b>Chính xác!</b> Bạn dịch câu rất chuẩn xác.' }),
+        title: "KẾT QUẢ BÀI 2 (DỊCH CÂU NÂNG CAO)"
     });
-    if (!completed) {
-        alert("Vui lòng điền hết tất cả các câu trước khi nộp bài!");
-        return;
-    }
-    window.showExerciseResult(correctCount, conjunctionsPracticeExtra2.length, "KẾT QUẢ BÀI 2 (DỊCH CÂU NÂNG CAO)");
 };
 
 // ============================================================================
