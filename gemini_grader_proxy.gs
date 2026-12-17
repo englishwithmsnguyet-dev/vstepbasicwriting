@@ -14,7 +14,7 @@
  *    rồi gửi lại để gắn vào biến DEFAULT_AI_PROXY_URL trong file smart_grader.js.
  */
 
-var GEMINI_MODEL = 'gemini-2.5-flash';
+var GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 function doGet() {
   return jsonResponse({ ok: true, service: 'vstep-smart-grader', model: GEMINI_MODEL });

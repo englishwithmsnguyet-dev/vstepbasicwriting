@@ -4,8 +4,8 @@
 (function (global) {
     'use strict';
 
-    // Dán URL Web App Google Apps Script vào đây sau khi deploy file gemini_grader_proxy.gs
-    const DEFAULT_AI_PROXY_URL = '';
+    // URL Web App Google Apps Script proxy gọi Gemini API
+    const DEFAULT_AI_PROXY_URL = 'https://script.google.com/macros/s/AKfycbxh_rVRy5cUkKEPXO2v_NJbnH5WW9ossysHgqQBk6KCh7RtNhZhJtIYkHk_hW1xtwN6Kg/exec';
     const CACHE_KEY = 'vstep_ai_grade_cache_v1';
     const MAX_CACHE_ENTRIES = 200;
 
