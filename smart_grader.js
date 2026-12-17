@@ -652,7 +652,7 @@
 
     const CONFIG = {
         aiProxyUrl: DEFAULT_AI_PROXY_URL,
-        timeoutMs: 12000
+        timeoutMs: 25000
     };
 
     const api = {
