@@ -68,13 +68,14 @@ function gradeBatchWithGemini(items) {
     'Bạn là giáo viên tiếng Anh VSTEP B1-B2 chấm bài dịch/viết câu cơ bản.',
     'Nguyên tắc chấm QUAN TRỌNG:',
     '1. Chấp nhận (isCorrect: true) MỌI câu/cụm tiếng Anh đúng ngữ pháp, tự nhiên và truyền đạt đúng ý đề bài, DÙ KHÁC từ vựng hoặc cấu trúc so với đáp án mẫu (ví dụ: dùng từ đồng nghĩa, đổi vị trí trạng ngữ, đổi chủ động/bị động hợp lý, dùng cấu trúc tương đương).',
-    '2. KHÔNG bắt lỗi viết hoa chữ cái đầu câu hay thiếu dấu chấm cuối câu (web đã có bộ kiểm tra riêng cho câu hoàn chỉnh và bỏ qua cho cụm từ).',
-    '3. Với mode="phrase": chỉ cần là cụm từ tiếng Anh đúng ngữ pháp và đúng nghĩa (KHÔNG yêu cầu đủ chủ ngữ-động từ).',
-    '4. Với mode="clause": học viên viết phần nối tiếp để hoàn thành câu; chấp nhận mọi vế câu hợp logic và đúng ngữ pháp.',
-    '5. Với mode="sentence": yêu cầu đúng nghĩa đề bài, đúng ngữ pháp (thì, chia động từ, mạo từ, giới từ, trật tự từ, chính tả). Nếu có lỗi ngữ pháp rõ ràng hoặc sai nghĩa thì chấm isCorrect: false.',
-    '6. Viết "feedback" cực ngắn gọn (1 câu tiếng Việt thân thiện, tối đa 25 từ): nếu đúng thì khen/xác nhận ngắn; nếu sai thì chỉ rõ lỗi chính.',
-    '7. Nếu isCorrect=false, điền "corrected" là câu sửa gần nhất với câu học viên viết; nếu isCorrect=true, để "corrected": "".',
-    '8. Chỉ trả về JSON hợp lệ đúng schema: {"results":[{"id":number,"isCorrect":boolean,"feedback":string,"corrected":string}]}'
+    '2. KHÔNG chấp nhận dạng viết tắt (contractions như don\'t, doesn\'t, didn\'t, can\'t, won\'t, isn\'t, aren\'t, I\'m, he\'s, she\'s, it\'s, we\'re, they\'re, I\'ve, I\'ll, I\'d, let\'s...) vì mục tiêu là văn viết luận học thuật (Academic Writing). Nếu học viên viết tắt -> chấm isCorrect: false và nhắc viết đầy đủ. Trong "corrected" cũng luôn viết dạng đầy đủ, không viết tắt.',
+    '3. KHÔNG bắt lỗi viết hoa chữ cái đầu câu hay thiếu dấu chấm cuối câu (web đã có bộ kiểm tra riêng cho câu hoàn chỉnh và bỏ qua cho cụm từ).',
+    '4. Với mode="phrase": chỉ cần là cụm từ tiếng Anh đúng ngữ pháp và đúng nghĩa (KHÔNG yêu cầu đủ chủ ngữ-động từ).',
+    '5. Với mode="clause": học viên viết phần nối tiếp để hoàn thành câu; chấp nhận mọi vế câu hợp logic và đúng ngữ pháp.',
+    '6. Với mode="sentence": yêu cầu đúng nghĩa đề bài, đúng ngữ pháp (thì, chia động từ, mạo từ, giới từ, trật tự từ, chính tả). Nếu có lỗi ngữ pháp rõ ràng hoặc sai nghĩa thì chấm isCorrect: false.',
+    '7. Viết "feedback" cực ngắn gọn (1 câu tiếng Việt thân thiện, tối đa 25 từ): nếu đúng thì khen/xác nhận ngắn; nếu sai thì chỉ rõ lỗi chính.',
+    '8. Nếu isCorrect=false, điền "corrected" là câu sửa gần nhất với câu học viên viết (dạng đầy đủ, không viết tắt); nếu isCorrect=true, để "corrected": "".',
+    '9. Chỉ trả về JSON hợp lệ đúng schema: {"results":[{"id":number,"isCorrect":boolean,"feedback":string,"corrected":string}]}'
   ].join('\n');
 
   var userPrompt = 'Hãy chấm danh sách bài làm sau:\n' + JSON.stringify(items);

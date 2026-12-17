@@ -746,6 +746,17 @@ function toReviewEvalResult(userVal, q, gradeRes) {
         };
     }
 
+    const contractions = (gradeRes && gradeRes.contractionFound)
+        || (window.VstepSmartGrader && window.VstepSmartGrader.findContractions ? window.VstepSmartGrader.findContractions(trimmed) : []);
+    if (contractions.length > 0) {
+        return {
+            status: 'contraction_error',
+            isCorrect: false,
+            score: 0,
+            errorMsg: `❌ <b>Không dùng dạng viết tắt (<i>${contractions.join(', ')}</i>)!</b> Trong văn viết luận (Academic Writing), bạn cần viết dạng đầy đủ (ví dụ: <i>do not, cannot, will not, is not, I am...</i>).`
+        };
+    }
+
     const firstChar = trimmed.charAt(0);
     const isFirstCharLetter = /[a-zA-Z]/.test(firstChar);
     const isCapitalized = isFirstCharLetter ? (firstChar === firstChar.toUpperCase()) : true;
@@ -837,7 +848,8 @@ window.checkSingleReviewSentence = async function(testId, qIdx) {
 
     let gradeRes = null;
     if (window.VstepSmartGrader) {
-        if (val && !window.VstepSmartGrader.matchOffline(val, q.a) && window.VstepSmartGrader.isAiEnabled()) {
+        const hasContraction = window.VstepSmartGrader.findContractions && window.VstepSmartGrader.findContractions(val).length > 0;
+        if (val && !hasContraction && !window.VstepSmartGrader.matchOffline(val, q.a) && window.VstepSmartGrader.isAiEnabled()) {
             window.VstepSmartGrader.setCheckingState(expDiv);
         }
         gradeRes = await window.VstepSmartGrader.gradeOne({
@@ -898,7 +910,8 @@ window.submitFinalReview = async function(testId, isAutoSubmit = false) {
     let gradeResults = null;
     if (window.VstepSmartGrader) {
         items.forEach((it, idx) => {
-            if (it.userRaw && !window.VstepSmartGrader.matchOffline(it.userRaw, it.validAnswers) && window.VstepSmartGrader.isAiEnabled()) {
+            const hasContraction = window.VstepSmartGrader.findContractions && window.VstepSmartGrader.findContractions(it.userRaw).length > 0;
+            if (it.userRaw && !hasContraction && !window.VstepSmartGrader.matchOffline(it.userRaw, it.validAnswers) && window.VstepSmartGrader.isAiEnabled()) {
                 window.VstepSmartGrader.setCheckingState(document.getElementById(`review-exp-${testId}-${idx}`));
             }
         });

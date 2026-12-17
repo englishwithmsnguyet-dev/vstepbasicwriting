@@ -44,9 +44,12 @@
         sixteen: '16', seventeen: '17', eighteen: '18', nineteen: '19', twenty: '20'
     };
 
-    const UNAMBIGUOUS_CONTRACTIONS = [
+    const CONTRACTION_RE = /\b(?:can't|won't|shan't|don't|doesn't|didn't|isn't|aren't|wasn't|weren't|haven't|hasn't|hadn't|wouldn't|shouldn't|couldn't|mustn't|needn't|i'm|you're|we're|they're|i've|you've|we've|they've|i'll|you'll|he'll|she'll|it'll|we'll|they'll|let's|there's|that's|what's|where's|who's|he's|she's|it's|i'd|you'd|he'd|she'd|it'd|we'd|they'd)\b/gi;
+
+    // Chỉ dùng để chuẩn hóa đáp án mẫu cũ trên web (nếu có) sang dạng viết đầy đủ,
+    // KHÔNG dùng để chấp nhận dạng viết tắt của học viên (vì hướng tới văn viết luận).
+    const REF_CONTRACTION_EXPANSIONS = [
         [/\bcan't\b/g, 'can not'],
-        [/\bcannot\b/g, 'can not'],
         [/\bwon't\b/g, 'will not'],
         [/\bshan't\b/g, 'shall not'],
         [/\bdon't\b/g, 'do not'],
@@ -87,6 +90,13 @@
         [/\bwho's\b/g, 'who is']
     ];
 
+    function findContractions(text) {
+        if (!text) return [];
+        const normalized = String(text).replace(/[\u2018\u2019\u02BC`]/g, "'");
+        const matches = normalized.match(CONTRACTION_RE) || [];
+        return Array.from(new Set(matches));
+    }
+
     const OPTIONAL_THAT_RE = /\b(think|thinks|thought|believe|believes|believed|know|knows|knew|say|says|said|hope|hopes|hoped|feel|feels|felt|find|finds|found|see|sees|saw|agree|agrees|agreed|understand|understands|understood|show|shows|showed|ensure|ensures|ensured|make sure|realize|realizes|realized|suggest|suggests|suggested|remember|remembers|remembered|hear|hears|heard|sure|glad|happy|afraid|sorry)\s+that\b/g;
 
     function loadCache() {
@@ -118,7 +128,7 @@
         return CONFIG.aiProxyUrl || DEFAULT_AI_PROXY_URL;
     }
 
-    function baseNormalize(text) {
+    function baseNormalize(text, expandRefContractions) {
         if (!text) return '';
         let s = String(text)
             .replace(/[\u2018\u2019\u02BC`]/g, "'")
@@ -131,8 +141,13 @@
         s = s.replace(/\b(\d{1,2})\s*:\s*00\b/g, '$1 oclock');
         s = s.replace(/\b(\d{1,2})\s+o'?\s*clock\b/g, '$1 oclock');
 
-        for (const [re, rep] of UNAMBIGUOUS_CONTRACTIONS) {
-            s = s.replace(re, rep);
+        // Formal full-form equivalence
+        s = s.replace(/\bcannot\b/g, 'can not');
+
+        if (expandRefContractions) {
+            for (const [re, rep] of REF_CONTRACTION_EXPANSIONS) {
+                s = s.replace(re, rep);
+            }
         }
 
         // Safe phrase equivalents
@@ -157,23 +172,20 @@
         return words.join(' ');
     }
 
-    // Generate ambiguous contraction variants ('s -> is/has, 'd -> would/had)
-    function canonicalVariants(text) {
-        const base = baseNormalize(text);
+    function canonicalVariants(text, expandRefContractions) {
+        const base = baseNormalize(text, expandRefContractions);
         if (!base) return [];
         const set = new Set([base]);
 
-        // Handle he's / she's / it's -> is | has
-        const sMatch = /\b(he|she|it)'s\b/g;
-        if (sMatch.test(base)) {
-            set.add(base.replace(/\b(he|she|it)'s\b/g, '$1 is'));
-            set.add(base.replace(/\b(he|she|it)'s\b/g, '$1 has'));
-        }
-        // Handle 'd -> would | had
-        const dMatch = /\b(i|you|he|she|it|we|they)'d\b/g;
-        if (dMatch.test(base)) {
-            set.add(base.replace(/\b(i|you|he|she|it|we|they)'d\b/g, '$1 would'));
-            set.add(base.replace(/\b(i|you|he|she|it|we|they)'d\b/g, '$1 had'));
+        if (expandRefContractions) {
+            if (/\b(he|she|it)'s\b/g.test(base)) {
+                set.add(base.replace(/\b(he|she|it)'s\b/g, '$1 is'));
+                set.add(base.replace(/\b(he|she|it)'s\b/g, '$1 has'));
+            }
+            if (/\b(i|you|he|she|it|we|they)'d\b/g.test(base)) {
+                set.add(base.replace(/\b(i|you|he|she|it|we|they)'d\b/g, '$1 would'));
+                set.add(base.replace(/\b(i|you|he|she|it|we|they)'d\b/g, '$1 had'));
+            }
         }
 
         // Handle comma-fronted adverbial swap (e.g., "Recently, I am busy" <-> "I am busy recently")
@@ -183,7 +195,7 @@
             const first = raw.slice(0, commaIdx).trim();
             const rest = raw.slice(commaIdx + 1).trim();
             if (first.split(/\s+/).length <= 5 && rest.split(/\s+/).length >= 3) {
-                set.add(baseNormalize(rest + ' ' + first));
+                set.add(baseNormalize(rest + ' ' + first, expandRefContractions));
             }
         }
 
@@ -192,13 +204,14 @@
 
     function matchOffline(userRaw, validAnswers, options) {
         const opts = options || {};
-        const userVariants = canonicalVariants(userRaw);
+        if (findContractions(userRaw).length > 0) return false;
+        const userVariants = canonicalVariants(userRaw, false);
         if (!userVariants.length) return false;
         const answers = Array.isArray(validAnswers) ? validAnswers : (validAnswers ? [validAnswers] : []);
         const userSet = new Set(userVariants);
 
         for (const ans of answers) {
-            const ansVariants = canonicalVariants(ans);
+            const ansVariants = canonicalVariants(ans, true);
             for (const av of ansVariants) {
                 if (userSet.has(av)) return true;
                 if (opts.isClauseCompletion) {
@@ -206,7 +219,7 @@
                         if (uv.endsWith(av) && av.length >= 4) return true;
                     }
                     if (opts.prompt) {
-                        const combined = canonicalVariants(opts.prompt + ' ' + ans);
+                        const combined = canonicalVariants(opts.prompt + ' ' + ans, true);
                         if (combined.some(cv => userSet.has(cv))) return true;
                     }
                 }
@@ -330,6 +343,20 @@
             };
         }
 
+        const contractions = findContractions(userRaw);
+        if (contractions.length > 0) {
+            return {
+                status: 'wrong',
+                isContentCorrect: false,
+                isFullyValid: false,
+                source: 'offline',
+                contractionFound: contractions,
+                formCheck: { valid: false, isNear: false, message: '', missingCap: false, missingDot: false },
+                aiFeedback: '',
+                aiCorrected: ''
+            };
+        }
+
         // Tier 1: Fast offline smart match
         if (matchOffline(userRaw, item.validAnswers, { isClauseCompletion: item.isClauseCompletion, prompt: item.prompt })) {
             return finalizeResult(item, true, 'offline');
@@ -381,6 +408,20 @@
                     isFullyValid: false,
                     source: 'offline',
                     formCheck: { valid: false, isNear: false, message: 'empty', missingCap: false, missingDot: false },
+                    aiFeedback: '',
+                    aiCorrected: ''
+                };
+                continue;
+            }
+            const contractions = findContractions(item.userRaw);
+            if (contractions.length > 0) {
+                results[i] = {
+                    status: 'wrong',
+                    isContentCorrect: false,
+                    isFullyValid: false,
+                    source: 'offline',
+                    contractionFound: contractions,
+                    formCheck: { valid: false, isNear: false, message: '', missingCap: false, missingDot: false },
                     aiFeedback: '',
                     aiCorrected: ''
                 };
@@ -522,6 +563,12 @@
         expEl.style.background = '#fef2f2';
         expEl.style.color = '#991b1b';
         expEl.style.border = '1px solid #fecaca';
+        if (result.contractionFound && result.contractionFound.length) {
+            const foundList = result.contractionFound.map(escapeHtml).join(', ');
+            expEl.innerHTML = `❌ <b>Không dùng dạng viết tắt (<i>${foundList}</i>)!</b> Trong văn viết luận (Academic Writing), bạn cần viết đầy đủ (ví dụ: <i>do not, cannot, will not, is not, I am...</i>) rồi kiểm tra lại nhé.${expHtml}`;
+            if (inputEl) inputEl.style.borderColor = '#ef4444';
+            return;
+        }
         const aiNote = formatAiNote(result);
         const refBlock = o.extraRefsHtml
             ? o.extraRefsHtml
@@ -541,7 +588,8 @@
             renderFeedback(expEl, emptyRes, cfg);
             return emptyRes;
         }
-        const willCallAi = !matchOffline(item.userRaw, item.validAnswers, { isClauseCompletion: item.isClauseCompletion, prompt: item.prompt })
+        const willCallAi = findContractions(item.userRaw).length === 0
+            && !matchOffline(item.userRaw, item.validAnswers, { isClauseCompletion: item.isClauseCompletion, prompt: item.prompt })
             && !Object.prototype.hasOwnProperty.call(memCache, buildCacheKey(item))
             && isAiEnabled()
             && isWorthCallingAi(item.userRaw);
@@ -574,7 +622,8 @@
         items.forEach((it, i) => {
             const trimmed = String(it.userRaw || '').trim();
             if (!trimmed) return;
-            const needsAi = !matchOffline(it.userRaw, it.validAnswers, { isClauseCompletion: it.isClauseCompletion, prompt: it.prompt })
+            const needsAi = findContractions(it.userRaw).length === 0
+                && !matchOffline(it.userRaw, it.validAnswers, { isClauseCompletion: it.isClauseCompletion, prompt: it.prompt })
                 && !Object.prototype.hasOwnProperty.call(memCache, buildCacheKey(it))
                 && isAiEnabled()
                 && isWorthCallingAi(it.userRaw);
@@ -609,6 +658,7 @@
     const api = {
         CONFIG,
         getProxyUrl,
+        findContractions,
         baseNormalize,
         canonicalVariants,
         matchOffline,
