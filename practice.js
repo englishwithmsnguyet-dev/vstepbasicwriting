@@ -2719,10 +2719,10 @@ window.getTopicStatus = function(topicId) {
         return 'unlocked';
     }
     if (sClass === 'cb220') {
-        return ['components', 'nouns', 'pronouns', 'verbs'].includes(topicId) ? 'unlocked' : 'locked';
+        return ['components', 'structures', 'nouns', 'pronouns', 'verbs'].includes(topicId) ? 'unlocked' : 'locked';
     }
     if (sClass === 'cb219') {
-        return ['components', 'nouns', 'pronouns', 'verbs', 'adjectives', 'adverbs', 'prepositions'].includes(topicId) ? 'unlocked' : 'locked';
+        return ['components', 'structures', 'nouns', 'pronouns', 'verbs', 'adjectives', 'adverbs', 'prepositions'].includes(topicId) ? 'unlocked' : 'locked';
     }
     if (typeof topicsData !== 'undefined') {
         const t1 = topicsData.find(t => t.id === topicId);
@@ -2918,7 +2918,7 @@ window.switchSelfTopic = function(topicId) {
         const fullPasses = ['missnguyet2026', 'cb206', 'cb210', 'cb211', 'cb212', 'cb213', 'onb103', 'b212'];
         const topicPasswords = {
             'components': [...allPasses, 'cb219', 'cb220'],
-            'structures': allPasses,
+            'structures': [...allPasses, 'cb219', 'cb220'],
             'nouns': [...fullPasses, 'cb219', 'cb220'],
             'pronouns': [...fullPasses, 'cb219', 'cb220'],
             'verbs': [...fullPasses, 'cb219', 'cb220'],
@@ -2955,9 +2955,9 @@ window.switchSelfTopic = function(topicId) {
             renderSelfPracticeView();
         } else {
             if (enteredPass === 'cb220') {
-                alert('❌ Lớp CB220 chỉ được mở khóa đến Thành phần câu và Từ loại tới Động từ (Danh từ, Đại từ, Động từ). Bài tập này chưa được mở!');
+                alert('❌ Lớp CB220 chỉ được mở khóa Chương 1 (Thành phần câu, Cấu trúc câu) và Từ loại tới Động từ (Danh từ, Đại từ, Động từ). Bài tập này chưa được mở!');
             } else if (enteredPass === 'cb219') {
-                alert('❌ Lớp CB219 chỉ được mở khóa đến Thành phần câu và Từ loại tới Giới từ (Danh từ, Đại từ, Động từ, Tính từ, Trạng từ, Giới từ). Bài tập này chưa được mở!');
+                alert('❌ Lớp CB219 chỉ được mở khóa Chương 1 (Thành phần câu, Cấu trúc câu) và Từ loại tới Giới từ (Danh từ, Đại từ, Động từ, Tính từ, Trạng từ, Giới từ). Bài tập này chưa được mở!');
             } else {
                 alert('❌ Mật khẩu không đúng!');
             }

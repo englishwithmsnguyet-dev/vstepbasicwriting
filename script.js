@@ -777,18 +777,18 @@ window.applyClassPermissions = function(classCheck, nameCheck) {
         if (typeof topicsData !== 'undefined') topicsData.forEach(t => t.status = 'unlocked');
         if (typeof chapter2TopicsData !== 'undefined') chapter2TopicsData.forEach(t => t.status = 'unlocked');
     } else if (sClass === 'cb219') {
-        // CB219: Mở 'components' (Các thành phần câu) và Chương 2 từ Danh từ tới Giới từ
+        // CB219: Mở Chương 1 (Thành phần câu, Cấu trúc câu) và Chương 2 từ Danh từ tới Giới từ
         if (typeof topicsData !== 'undefined') {
-            topicsData.forEach(t => t.status = (t.id === 'components') ? 'unlocked' : 'locked');
+            topicsData.forEach(t => t.status = ['components', 'structures'].includes(t.id) ? 'unlocked' : 'locked');
         }
         if (typeof chapter2TopicsData !== 'undefined') {
             const cb219Ch2 = ['nouns', 'pronouns', 'verbs', 'adjectives', 'adverbs', 'prepositions'];
             chapter2TopicsData.forEach(t => t.status = cb219Ch2.includes(t.id) ? 'unlocked' : 'locked');
         }
     } else if (sClass === 'cb220') {
-        // CB220: Mở 'components' (Các thành phần câu) và Chương 2 từ Danh từ tới Động từ
+        // CB220: Mở Chương 1 (Thành phần câu, Cấu trúc câu) và Chương 2 từ Danh từ tới Động từ
         if (typeof topicsData !== 'undefined') {
-            topicsData.forEach(t => t.status = (t.id === 'components') ? 'unlocked' : 'locked');
+            topicsData.forEach(t => t.status = ['components', 'structures'].includes(t.id) ? 'unlocked' : 'locked');
         }
         if (typeof chapter2TopicsData !== 'undefined') {
             const cb220Ch2 = ['nouns', 'pronouns', 'verbs'];
@@ -2687,7 +2687,7 @@ window.openTopic = function(topicId, status) {
         const fullPasses = ['missnguyet2026', 'cb206', 'cb210', 'cb211', 'cb212', 'cb213', 'onb103', 'b212'];
         const topicPasswords = {
             'components': [...allPasses, 'cb219', 'cb220'],
-            'structures': allPasses,
+            'structures': [...allPasses, 'cb219', 'cb220'],
             'nouns': [...fullPasses, 'cb219', 'cb220'],
             'pronouns': [...fullPasses, 'cb219', 'cb220'],
             'verbs': [...fullPasses, 'cb219', 'cb220'],
@@ -2744,9 +2744,9 @@ window.openTopic = function(topicId, status) {
             else alert('Chủ điểm này đang được cập nhật nội dung. Bạn vui lòng quay lại sau nhé!');
         } else if (pass !== null) {
             if (enteredPass === 'cb220') {
-                alert('❌ Lớp CB220 chỉ được mở khóa đến Thành phần câu và Từ loại tới Động từ (Danh từ, Đại từ, Động từ). Chủ điểm này chưa được mở!');
+                alert('❌ Lớp CB220 chỉ được mở khóa Chương 1 (Thành phần câu, Cấu trúc câu) và Từ loại tới Động từ (Danh từ, Đại từ, Động từ). Chủ điểm này chưa được mở!');
             } else if (enteredPass === 'cb219') {
-                alert('❌ Lớp CB219 chỉ được mở khóa đến Thành phần câu và Từ loại tới Giới từ (Danh từ, Đại từ, Động từ, Tính từ, Trạng từ, Giới từ). Chủ điểm này chưa được mở!');
+                alert('❌ Lớp CB219 chỉ được mở khóa Chương 1 (Thành phần câu, Cấu trúc câu) và Từ loại tới Giới từ (Danh từ, Đại từ, Động từ, Tính từ, Trạng từ, Giới từ). Chủ điểm này chưa được mở!');
             } else {
                 alert('Mật khẩu không đúng!');
             }
@@ -3328,7 +3328,7 @@ window.saveStudentInfo = function() {
     const infoEl = document.getElementById('student-info-display');
     if (infoEl) infoEl.textContent = `🎓 Học viên: ${name} (${className})`;
 
-    // Phân quyền theo lớp (CB220: thành phần câu + từ loại tới động từ; CB219: thành phần câu + từ loại tới giới từ; Master: mở hết)
+    // Phân quyền theo lớp (CB220: Chương 1 + từ loại tới động từ; CB219: Chương 1 + từ loại tới giới từ; Master: mở hết)
     if (typeof window.applyClassPermissions === 'function') {
         window.applyClassPermissions(className, name);
     }
