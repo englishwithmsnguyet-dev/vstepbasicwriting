@@ -5751,8 +5751,11 @@ window.showExerciseResult = function(score, total, title) {
         if (window.VstepAccessTracker && total > 0) {
             window.VstepAccessTracker.setContent(cleanTitle);
             window.VstepAccessTracker.setResult(`${cleanTitle}: ${score}/${total} (${pct}%)`);
+            const ssoObj = (() => { try { return JSON.parse(localStorage.getItem('vstep_elearning_sso_v1') || '{}'); } catch (_) { return {}; } })();
+            const realStName = (ssoObj && ssoObj.studentName) || studentName || 'hv';
+            const bwSlug = (realStName + '_' + cleanTitle).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').slice(0, 56);
             window.VstepAccessTracker.submitWork({
-                submissionId: 'bw_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+                submissionId: 'bw_' + bwSlug,
                 skillType: 'WRITING - BASIC',
                 topic: cleanTitle,
                 result: `${score}/${total} (${pct}%)`,
