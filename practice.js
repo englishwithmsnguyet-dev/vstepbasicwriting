@@ -2714,15 +2714,12 @@ window.getTopicStatus = function(topicId) {
     if (typeof window.isGiaTueUser === 'function' && window.isGiaTueUser(sName, sClass)) {
         return 'unlocked';
     }
-    const masterPasses = ['cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'cb213', 'onb103', 'b212'];
+    const masterPasses = ['cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'cb213', 'cb219', 'onb103', 'b212'];
     if (masterPasses.includes(sClass)) {
         return 'unlocked';
     }
     if (sClass === 'cb220') {
         return ['components', 'structures', 'nouns', 'pronouns', 'verbs'].includes(topicId) ? 'unlocked' : 'locked';
-    }
-    if (sClass === 'cb219') {
-        return ['components', 'structures', 'nouns', 'pronouns', 'verbs', 'adjectives', 'adverbs', 'prepositions'].includes(topicId) ? 'unlocked' : 'locked';
     }
     if (typeof topicsData !== 'undefined') {
         const t1 = topicsData.find(t => t.id === topicId);
@@ -2914,22 +2911,22 @@ window.switchSelfTopic = function(topicId) {
         const pass = prompt('Chủ điểm này đang bị khóa. Vui lòng nhập mã lớp để mở khóa:');
         if (pass === null) return; // User cancelled
         
-        const allPasses = ['missnguyet2026', 'cb206', 'cb210', 'cb211', 'cb213', 'onb103', 'b212', 'cb212'];
-        const fullPasses = ['missnguyet2026', 'cb206', 'cb210', 'cb211', 'cb212', 'cb213', 'onb103', 'b212'];
+        const allPasses = ['missnguyet2026', 'cb206', 'cb210', 'cb211', 'cb213', 'cb219', 'onb103', 'b212', 'cb212'];
+        const fullPasses = ['missnguyet2026', 'cb206', 'cb210', 'cb211', 'cb212', 'cb213', 'cb219', 'onb103', 'b212'];
         const topicPasswords = {
-            'components': [...allPasses, 'cb219', 'cb220'],
-            'structures': [...allPasses, 'cb219', 'cb220'],
-            'nouns': [...fullPasses, 'cb219', 'cb220'],
-            'pronouns': [...fullPasses, 'cb219', 'cb220'],
-            'verbs': [...fullPasses, 'cb219', 'cb220'],
-            'adjectives': [...fullPasses, 'cb219'],
-            'adverbs': [...fullPasses, 'cb219'],
-            'prepositions': [...fullPasses, 'cb219'],
+            'components': [...allPasses, 'cb220'],
+            'structures': [...allPasses, 'cb220'],
+            'nouns': [...fullPasses, 'cb220'],
+            'pronouns': [...fullPasses, 'cb220'],
+            'verbs': [...fullPasses, 'cb220'],
+            'adjectives': fullPasses,
+            'adverbs': fullPasses,
+            'prepositions': fullPasses,
             'conjunctions': fullPasses
         };
         const enteredPass = pass.trim().toLowerCase().replace(/^(lop|lớp)\s*/i, '').replace(/\s+/g, '');
         const validPasses = topicPasswords[topicId] || fullPasses;
-        const masterPasses = ['cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'cb213', 'onb103', 'b212'];
+        const masterPasses = ['cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'cb213', 'cb219', 'onb103', 'b212'];
         
         if (enteredPass && (validPasses.includes(enteredPass) || masterPasses.includes(enteredPass))) {
             if (typeof topicsData !== 'undefined') {
@@ -2956,8 +2953,6 @@ window.switchSelfTopic = function(topicId) {
         } else {
             if (enteredPass === 'cb220') {
                 alert('❌ Lớp CB220 chỉ được mở khóa Chương 1 (Thành phần câu, Cấu trúc câu) và Từ loại tới Động từ (Danh từ, Đại từ, Động từ). Bài tập này chưa được mở!');
-            } else if (enteredPass === 'cb219') {
-                alert('❌ Lớp CB219 chỉ được mở khóa Chương 1 (Thành phần câu, Cấu trúc câu) và Từ loại tới Giới từ (Danh từ, Đại từ, Động từ, Tính từ, Trạng từ, Giới từ). Bài tập này chưa được mở!');
             } else {
                 alert('❌ Mật khẩu không đúng!');
             }
