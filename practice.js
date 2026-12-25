@@ -2714,6 +2714,10 @@ window.getTopicStatus = function(topicId) {
     if (typeof window.isGiaTueUser === 'function' && window.isGiaTueUser(sName, sClass)) {
         return 'unlocked';
     }
+    if (typeof window._getCachedBwUnlockTopics === 'function') {
+        const remoteTopics = window._getCachedBwUnlockTopics(sClass.toUpperCase());
+        if (Array.isArray(remoteTopics)) return remoteTopics.includes(topicId) ? 'unlocked' : 'locked';
+    }
     const masterPasses = ['cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'cb213', 'cb219', 'onb103', 'b212'];
     if (masterPasses.includes(sClass)) {
         return 'unlocked';

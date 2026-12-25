@@ -768,13 +768,70 @@ const chapter2TopicsData = [
 window.isGiaTueUser = function(nameCheck, classCheck) { return false; };
 
 // Helper: Apply class-based access permissions
+window._getCachedBwUnlockTopics = function(cls) {
+    try {
+        const raw = JSON.parse(localStorage.getItem('vstep_remote_unlock_vstepbasicwriting_v1') || 'null');
+        if (raw && raw.classCode === String(cls || '').toUpperCase().trim() && raw.cfg && Array.isArray(raw.cfg.topics)) {
+            return raw.cfg.topics;
+        }
+    } catch (_) {}
+    return null;
+};
+
+window.refreshRemoteBwUnlock = async function() {
+    if (window._bwUnlockInFlight) return;
+    let sso = null;
+    try { sso = JSON.parse(localStorage.getItem('vstep_elearning_sso_v1') || 'null'); } catch (_) {}
+    if (!sso || sso.isTeacher || sso.isDemo || !sso.classCode || !sso.classPassword || !sso.studentName || !sso.email) return;
+    const cls = String(sso.classCode).toUpperCase().trim();
+    const apiUrl = 'https://script.google.com/macros/s/AKfycbyV8efK2p2EuHl24OVW3njDJfAl12OOsArvvxgXVX0du1aM1_EbmtkUrkac9d9uZLmL/exec';
+    window._bwUnlockInFlight = true;
+    try {
+        const url = `${apiUrl}?action=student_profile&classCode=${encodeURIComponent(sso.classCode)}&classPassword=${encodeURIComponent(sso.classPassword)}&studentName=${encodeURIComponent(sso.studentName)}&email=${encodeURIComponent(sso.email)}&_t=${Date.now()}`;
+        const resp = await fetch(url, { cache: 'no-store' });
+        const res = await resp.json();
+        if (res && res.ok && Array.isArray(res.assignments)) {
+            const rec = res.assignments.find(a => a && a.siteId === '__UNLOCK_CFG__' && a.siteName === 'vstepbasicwriting');
+            if (rec && rec.instructions) {
+                const cfg = JSON.parse(rec.instructions);
+                if (cfg && Array.isArray(cfg.topics)) {
+                    const prev = JSON.stringify(window._getCachedBwUnlockTopics(cls));
+                    try {
+                        localStorage.setItem('vstep_remote_unlock_vstepbasicwriting_v1', JSON.stringify({ classCode: cls, cfg, updatedAt: Date.now() }));
+                    } catch (_) {}
+                    if (prev !== JSON.stringify(cfg.topics)) {
+                        window.applyClassPermissions();
+                        if (typeof renderTopicsGrid === 'function' && currentView === 'chapter1') renderTopicsGrid();
+                        if (typeof renderChapter2TopicsGrid === 'function' && currentView === 'chapter2') renderChapter2TopicsGrid();
+                    }
+                }
+            }
+        }
+    } catch (_) {} finally {
+        window._bwUnlockInFlight = false;
+    }
+};
+
 window.applyClassPermissions = function(classCheck, nameCheck) {
     const sName = (nameCheck || localStorage.getItem('studentName') || document.getElementById('student-name')?.value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').trim();
     const sClass = (classCheck || localStorage.getItem('studentClass') || document.getElementById('student-class')?.value || '').toLowerCase().replace(/^(lop|lớp)\s*/i, '').replace(/\s+/g, '').trim();
 
+    if (window.isGiaTueUser(sName, sClass)) {
+        if (typeof topicsData !== 'undefined') topicsData.forEach(t => t.status = 'unlocked');
+        if (typeof chapter2TopicsData !== 'undefined') chapter2TopicsData.forEach(t => t.status = 'unlocked');
+        return;
+    }
+    const remoteTopics = window._getCachedBwUnlockTopics(sClass.toUpperCase());
+    if (Array.isArray(remoteTopics)) {
+        const set = new Set(remoteTopics);
+        if (typeof topicsData !== 'undefined') topicsData.forEach(t => t.status = set.has(t.id) ? 'unlocked' : 'locked');
+        if (typeof chapter2TopicsData !== 'undefined') chapter2TopicsData.forEach(t => t.status = set.has(t.id) ? 'unlocked' : 'locked');
+        return;
+    }
+
     const masterPasses = ['cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'cb213', 'cb219', 'onb103', 'b212'];
 
-    if (window.isGiaTueUser(sName, sClass) || masterPasses.includes(sClass)) {
+    if (masterPasses.includes(sClass)) {
         // Full access
         if (typeof topicsData !== 'undefined') topicsData.forEach(t => t.status = 'unlocked');
         if (typeof chapter2TopicsData !== 'undefined') chapter2TopicsData.forEach(t => t.status = 'unlocked');
@@ -789,6 +846,10 @@ window.applyClassPermissions = function(classCheck, nameCheck) {
         }
     }
 };
+setTimeout(() => { if (typeof window.refreshRemoteBwUnlock === 'function') window.refreshRemoteBwUnlock(); }, 800);
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && typeof window.refreshRemoteBwUnlock === 'function') window.refreshRemoteBwUnlock();
+});
 
 window.unlockAllTopicsForGiaTue = function() {
     window.applyClassPermissions('b2', 'giatue');
