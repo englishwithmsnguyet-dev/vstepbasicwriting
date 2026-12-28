@@ -5802,6 +5802,84 @@ window._vstepExerciseTimer = (function() {
     };
 })();
 
+// Chặn copy / cut / paste / kéo-thả chữ trong khu vực làm bài tập (#content-wrapper)
+(function initExerciseCopyPasteGuard() {
+    if (typeof document === 'undefined') return;
+    let toastTimer = null;
+
+    function showGuardToast(msg) {
+        let el = document.getElementById('vstep-nocopy-toast');
+        if (!el) {
+            el = document.createElement('div');
+            el.id = 'vstep-nocopy-toast';
+            el.style.cssText = 'position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#1e293b; color:#fff; padding:10px 20px; border-radius:999px; font-size:0.95rem; font-weight:700; box-shadow:0 10px 25px rgba(15,23,42,0.3); z-index:999999; pointer-events:none; transition:opacity 0.2s;';
+            document.body.appendChild(el);
+        }
+        el.textContent = msg;
+        el.style.opacity = '1';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.style.opacity = '0'; }, 2200);
+    }
+
+    function getRoot() { return document.getElementById('content-wrapper'); }
+
+    function isExerciseField(target) {
+        const root = getRoot();
+        const el = target && target.nodeType === 1 ? target : (target && target.parentElement);
+        return Boolean(root && el && root.contains(el) && el.matches('input, textarea'));
+    }
+
+    function isInExercise(target) {
+        const root = getRoot();
+        const el = target && target.nodeType === 1 ? target : (target && target.parentElement);
+        if (!root || !el || !root.contains(el)) return false;
+        if (el.matches('input, textarea') || el.closest('.quiz-item, .practice-card, [id^="pt_card_"], [id^="vt_card_"]')) return true;
+        return Boolean(root.querySelector('input, textarea, select, .quiz-item, .practice-card'));
+    }
+
+    document.addEventListener('paste', e => {
+        if (isExerciseField(e.target)) {
+            e.preventDefault();
+            showGuardToast('🚫 Không được dán (Paste) vào ô bài tập! Hãy tự gõ câu trả lời nhé.');
+        }
+    }, true);
+
+    document.addEventListener('drop', e => {
+        if (isExerciseField(e.target)) {
+            e.preventDefault();
+            showGuardToast('🚫 Không được kéo thả chữ vào ô bài tập!');
+        }
+    }, true);
+
+    document.addEventListener('beforeinput', e => {
+        if (isExerciseField(e.target) && (e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop')) {
+            e.preventDefault();
+            showGuardToast('🚫 Không được dán (Paste) vào ô bài tập! Hãy tự gõ câu trả lời nhé.');
+        }
+    }, true);
+
+    ['copy', 'cut'].forEach(evName => {
+        document.addEventListener(evName, e => {
+            if (isInExercise(e.target)) {
+                e.preventDefault();
+                showGuardToast('🚫 Không được sao chép (Copy/Cut) nội dung trong bài tập!');
+            }
+        }, true);
+    });
+
+    document.addEventListener('keydown', e => {
+        if (!(e.ctrlKey || e.metaKey)) return;
+        const k = String(e.key || '').toLowerCase();
+        if (k === 'v' && isExerciseField(e.target)) {
+            e.preventDefault();
+            showGuardToast('🚫 Không được dán (Paste) vào ô bài tập! Hãy tự gõ câu trả lời nhé.');
+        } else if ((k === 'c' || k === 'x') && isInExercise(e.target)) {
+            e.preventDefault();
+            showGuardToast('🚫 Không được sao chép (Copy/Cut) nội dung trong bài tập!');
+        }
+    }, true);
+})();
+
 window.showExerciseResult = function(score, total, title) {
     const studentName = localStorage.getItem('studentName') || 'Học viên';
     const studentClass = localStorage.getItem('studentClass') || 'Chưa nhập lớp';
