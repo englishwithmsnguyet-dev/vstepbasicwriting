@@ -8,9 +8,9 @@ const selfPracticeTopics = [
     { id: 'nouns', chapter: 'Chương 2', title: '3. Danh từ (Nouns)', icon: '📦', desc: 'Nhận biết đuôi danh từ, danh từ số ít/số nhiều, đếm được/không đếm được, cụm danh từ.' },
     { id: 'pronouns', chapter: 'Chương 2', title: '4. Đại từ (Pronouns)', icon: '👥', desc: 'Đại từ nhân xưng, tân ngữ, tính từ sở hữu, đại từ sở hữu, đại từ phản thân.' },
     { id: 'verbs', chapter: 'Chương 2', title: '5. Động từ (Verbs)', icon: '⚡', desc: 'Chia thì hiện tại, quá khứ, tương lai, to-be, động từ thường và động từ khiếm khuyết.' },
-    { id: 'adjectives', chapter: 'Chương 2', title: '6. Tính từ (Adjectives)', icon: '🎨', desc: 'Vị trí tính từ, hậu tố tính từ, trật tự tính từ OSASCOMP, tính từ -ing/-ed.' },
-    { id: 'adverbs', chapter: 'Chương 2', title: '7. Trạng từ (Adverbs)', icon: '🚀', desc: 'Trạng từ chỉ cách thức, tần suất, mức độ, nơi chốn, thời gian và vị trí trong câu.' },
-    { id: 'prepositions', chapter: 'Chương 2', title: '8. Giới từ (Prepositions)', icon: '📍', desc: 'Giới từ chỉ thời gian (in, on, at), nơi chốn, phương hướng và cụm giới từ đi kèm.' },
+    { id: 'prepositions', chapter: 'Chương 2', title: '6. Giới từ (Prepositions)', icon: '📍', desc: 'Giới từ chỉ thời gian (in, on, at), nơi chốn, phương hướng và cụm giới từ đi kèm.' },
+    { id: 'adjectives', chapter: 'Chương 2', title: '7. Tính từ (Adjectives)', icon: '🎨', desc: 'Vị trí tính từ, hậu tố tính từ, trật tự tính từ OSASCOMP, tính từ -ing/-ed.' },
+    { id: 'adverbs', chapter: 'Chương 2', title: '8. Trạng từ (Adverbs)', icon: '🚀', desc: 'Trạng từ chỉ cách thức, tần suất, mức độ, nơi chốn, thời gian và vị trí trong câu.' },
     { id: 'conjunctions', chapter: 'Chương 2', title: '9. Từ nối (Conjunctions)', icon: '🔗', desc: 'Liên từ kết hợp (FANBOYS), liên từ phụ thuộc (Because, Although...), từ liên kết (However, Therefore...).' }
 ];
 

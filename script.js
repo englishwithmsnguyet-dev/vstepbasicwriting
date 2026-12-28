@@ -739,21 +739,21 @@ const chapter2TopicsData = [
         status: 'locked'
     },
     {
+        id: 'prepositions',
+        title: 'CHỦ ĐIỂM 04: GIỚI TỪ',
+        desc: 'Sử dụng Giới từ chỉ thời gian, nơi chốn để tạo các Cụm trạng ngữ chính xác.',
+        status: 'locked'
+    },
+    {
         id: 'adjectives',
-        title: 'CHỦ ĐIỂM 04: TÍNH TỪ',
+        title: 'CHỦ ĐIỂM 05: TÍNH TỪ',
         desc: 'Cách dùng Tính từ để miêu tả đặc điểm và bổ sung ý nghĩa cho Danh từ.',
         status: 'locked'
     },
     {
         id: 'adverbs',
-        title: 'CHỦ ĐIỂM 05: TRẠNG TỪ',
+        title: 'CHỦ ĐIỂM 06: TRẠNG TỪ',
         desc: 'Cách dùng Trạng từ để bổ nghĩa cho Động từ, Tính từ hoặc cả câu.',
-        status: 'locked'
-    },
-    {
-        id: 'prepositions',
-        title: 'CHỦ ĐIỂM 06: GIỚI TỪ',
-        desc: 'Sử dụng Giới từ chỉ thời gian, nơi chốn để tạo các Cụm trạng ngữ chính xác.',
         status: 'locked'
     },
     {
@@ -9474,7 +9474,7 @@ window.renderAdjectivesDetail = function(activeTab = 'theory') {
 
     contentWrapper.innerHTML = `
         <div class="content-fade-in" style="max-width: 900px; margin: 0 auto; padding-bottom: 40px;">
-            <h1 class="page-title" style="text-align: left; margin-bottom: 24px;">CHỦ ĐIỂM 04: TÍNH TỪ (ADJECTIVES)</h1>
+            <h1 class="page-title" style="text-align: left; margin-bottom: 24px;">CHỦ ĐIỂM 05: TÍNH TỪ (ADJECTIVES)</h1>
             ${tabsHtml}
             ${contentHtml}
         </div>
@@ -10385,7 +10385,7 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
 
     contentWrapper.innerHTML = `
         <div class="content-fade-in" style="max-width: 900px; margin: 0 auto; padding-bottom: 40px;">
-            <h1 class="page-title" style="text-align: left; margin-bottom: 24px;">CHỦ ĐIỂM 06: GIỚI TỪ (PREPOSITIONS)</h1>
+            <h1 class="page-title" style="text-align: left; margin-bottom: 24px;">CHỦ ĐIỂM 04: GIỚI TỪ (PREPOSITIONS)</h1>
             ${tabsHtml}
             ${contentHtml}
         </div>
@@ -11480,7 +11480,7 @@ window.renderAdverbsDetail = function(activeTab = 'theory') {
 
     contentWrapper.innerHTML = `
         <div class="content-fade-in" style="max-width: 900px; margin: 0 auto; padding-bottom: 40px;">
-            <h1 class="page-title" style="text-align: left; margin-bottom: 24px;">CHỦ ĐIỂM 05: TRẠNG TỪ (ADVERBS)</h1>
+            <h1 class="page-title" style="text-align: left; margin-bottom: 24px;">CHỦ ĐIỂM 06: TRẠNG TỪ (ADVERBS)</h1>
             ${tabsHtml}
             ${contentHtml}
         </div>
