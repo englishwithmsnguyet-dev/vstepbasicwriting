@@ -9851,16 +9851,16 @@ const prepositionsTheoryData = [
     }
 ];
 const prepositionsPracticeBook1 = [
-    { q: "trong suốt kỳ nghỉ hè", a: ["during the summer holiday", "during the summer vacation", "during summer holiday", "during summer vacation"], hint: "• <b>Từ vựng:</b> summer holiday / summer vacation <i>(kỳ nghỉ hè)</i><br>• <b>Gợi ý:</b> dùng giới từ <b>during</b> (+ khoảng/sự kiện)" },
-    { q: "vào cuối tuần", a: ["on the weekend", "at the weekend", "on weekends", "at weekends"], hint: "• <b>Từ vựng:</b> the weekend / weekends <i>(cuối tuần)</i><br>• <b>Gợi ý:</b> dùng <b>on</b> (Anh–Mỹ) hoặc <b>at</b> (Anh–Anh)" },
-    { q: "vào sáng thứ Hai tuần tới", a: ["on Monday morning next week", "next Monday morning", "on the morning of next Monday"], hint: "• <b>Từ vựng:</b> Monday morning <i>(sáng thứ Hai)</i>, next week <i>(tuần tới)</i><br>• <b>Gợi ý:</b> buổi của ngày cụ thể dùng <b>on</b> (hoặc <b>next Monday morning</b> không cần giới từ)" },
+    { q: "trong suốt kỳ nghỉ hè", a: ["during the summer vacation", "throughout the summer vacation", "during the summer holiday", "throughout the summer holiday"], hint: "• <b>Từ vựng:</b> the summer vacation / the summer holiday <i>(kỳ nghỉ hè)</i><br>• <b>Gợi ý:</b> dùng giới từ <b>during</b> hoặc <b>throughout</b> (+ khoảng/sự kiện)" },
+    { q: "vào cuối tuần", a: ["at the weekend", "on the weekend", "at weekends", "on weekends"], hint: "• <b>Từ vựng:</b> the weekend / weekends <i>(cuối tuần)</i><br>• <b>Gợi ý:</b> dùng <b>at</b> (Anh–Anh) hoặc <b>on</b> (Anh–Mỹ)", exp: "<b>At the weekend</b> (Anh–Anh) · <b>On the weekend</b> (Anh–Mỹ)." },
+    { q: "vào sáng thứ Hai tuần tới", a: ["next Monday morning", "on Monday morning next week", "on the morning of next Monday"], hint: "• <b>Từ vựng:</b> Monday morning <i>(sáng thứ Hai)</i>, next week <i>(tuần tới)</i><br>• <b>Gợi ý:</b> buổi của ngày cụ thể dùng <b>on</b>; riêng <b>next Monday morning</b> không dùng giới từ", exp: "<b>Lưu ý:</b> Không dùng <i>on</i> trước <i>next Monday morning</i>." },
     { q: "vào buổi chiều", a: ["in the afternoon", "in the afternoons"], hint: "• <b>Từ vựng:</b> the afternoon <i>(buổi chiều)</i><br>• <b>Gợi ý:</b> các buổi trong ngày dùng <b>in</b>" },
-    { q: "vào dịp Tết Nguyên Đán", a: ["on Lunar New Year", "on Tet holiday", "at Tet", "on Tet"], hint: "• <b>Từ vựng:</b> Lunar New Year / Tet holiday <i>(Tết Nguyên Đán)</i><br>• <b>Gợi ý:</b> dịp lễ dùng <b>on</b> (hoặc <b>at Tet</b>)" },
-    { q: "vào ngày 15 tháng 8 Âm Lịch", a: ["on the 15th of August on the Lunar calendar", "on August 15th on the Lunar calendar", "on the 15th of August (lunar)", "on August 15th (lunar)"], hint: "• <b>Từ vựng:</b> the 15th of August / August 15th, on the Lunar calendar <i>(Âm Lịch)</i><br>• <b>Gợi ý:</b> ngày cụ thể dùng <b>on</b>" },
-    { q: "trước kỳ thi VSTEP", a: ["before the VSTEP exam", "prior to the VSTEP exam"], hint: "• <b>Từ vựng:</b> the VSTEP exam <i>(kỳ thi VSTEP)</i><br>• <b>Gợi ý:</b> \"trước\" dùng <b>before</b> (hoặc <b>prior to</b>)" },
-    { q: "trong vòng hai năm", a: ["for two years", "within two years", "in two years"], hint: "• <b>Từ vựng:</b> two years <i>(hai năm)</i><br>• <b>Gợi ý:</b> khoảng thời gian dùng <b>for</b> hoặc <b>within</b>" },
+    { q: "vào dịp Tết Nguyên Đán", a: ["at Tet", "during Tet", "during the Tet holiday", "during the Lunar New Year holiday"], hint: "• <b>Từ vựng:</b> Tet / the Tet holiday / the Lunar New Year holiday <i>(Tết Nguyên Đán)</i><br>• <b>Gợi ý:</b> dùng <b>at</b> (nhấn mạnh dịp Tết) hoặc <b>during</b> (khoảng thời gian diễn ra Tết)", exp: "<b>Lưu ý:</b> <i>At Tet</i> nhấn mạnh dịp Tết; <i>during</i> nhấn mạnh khoảng thời gian diễn ra Tết." },
+    { q: "vào ngày 15 tháng 8 Âm lịch", a: ["on the 15th of August according to the lunar calendar", "on August 15th according to the lunar calendar", "on the 15th day of the eighth lunar month"], hint: "• <b>Từ vựng:</b> the 15th of August / August 15th, according to the lunar calendar <i>(theo Âm lịch)</i> hoặc the 15th day of the eighth lunar month<br>• <b>Gợi ý:</b> ngày cụ thể dùng <b>on</b>" },
+    { q: "trước kỳ thi VSTEP", a: ["before the VSTEP exam", "prior to the VSTEP exam"], hint: "• <b>Từ vựng:</b> the VSTEP exam <i>(kỳ thi VSTEP)</i><br>• <b>Gợi ý:</b> \"trước\" dùng <b>before</b>" },
+    { q: "trong vòng hai năm", a: ["within two years"], hint: "• <b>Từ vựng:</b> two years <i>(hai năm)</i><br>• <b>Gợi ý:</b> \"trong vòng\" (thời hạn không quá...) dùng <b>within</b>", exp: "<b>Lưu ý:</b> <i>Within two years</i> = trong thời hạn không quá hai năm; khác với <i>for two years</i> = trong suốt hai năm (khoảng thời gian kéo dài)." },
     { q: "kể từ năm ngoái", a: ["since last year"], hint: "• <b>Từ vựng:</b> last year <i>(năm ngoái)</i><br>• <b>Gợi ý:</b> mốc thời gian bắt đầu dùng <b>since</b>" },
-    { q: "sau giờ làm việc", a: ["after working hours", "after work"], hint: "• <b>Từ vựng:</b> work / working hours <i>(giờ làm việc)</i><br>• <b>Gợi ý:</b> \"sau\" dùng <b>after</b>" }
+    { q: "sau giờ làm việc", a: ["after work", "after working hours", "after office hours"], hint: "• <b>Từ vựng:</b> work / working hours / office hours <i>(giờ làm việc)</i><br>• <b>Gợi ý:</b> \"sau\" dùng <b>after</b>", exp: "<b>Lưu ý:</b> <i>After work</i> là cách nói thông dụng nhất trong giao tiếp hằng ngày." }
 ];
 
 const prepositionsPracticeBook2 = [
@@ -10378,9 +10378,10 @@ window.checkPrepositions1 = async function(idx) {
             prompt: q.q || '',
             validAnswers: q.a,
             requireSentenceForm: false,
-            topicHint: 'Prepositional phrases of time'
+            topicHint: q.exp ? ('Prepositional phrases of time. ' + q.exp.replace(/<[^>]+>/g, '')) : 'Prepositional phrases of time'
         },
-        validAnswers: q.a
+        validAnswers: q.a,
+        expHtml: q.exp || ''
     });
 }
 
@@ -10440,9 +10441,10 @@ window.submitPrepositions1 = async function() {
             prompt: q.q || '',
             validAnswers: q.a,
             requireSentenceForm: false,
-            topicHint: 'Prepositional phrases of time'
+            topicHint: q.exp ? ('Prepositional phrases of time. ' + q.exp.replace(/<[^>]+>/g, '')) : 'Prepositional phrases of time'
         })),
         getExpEl: idx => document.getElementById('prepexp1_' + idx),
+        getOpts: idx => ({ expHtml: prepositionsPracticeBook1[idx].exp || '' }),
         incompleteMsg: "Vui lòng trả lời hết các câu hỏi!",
         title: "KẾT QUẢ BÀI ÁP DỤNG 1 (GIỚI TỪ)"
     });
