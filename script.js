@@ -9511,63 +9511,20 @@ const prepositionsTheoryData = [
                 <div style="margin-top: 8px; font-size: 0.88rem; color: #64748b; font-style: italic;">🔍 Nhấp vào ảnh để xem kích thước đầy đủ hoặc tải về ôn tập</div>
             </div>
 
-            <!-- Hàng I, II, III dạng 3 cột -->
-            <div class="adj-grid-3">
-                <!-- I. Vai trò -->
-                <div class="cu-card" style="border-color: #7dd3fc; background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);">
-                    <div class="cu-card-head" style="background: linear-gradient(135deg, #0284c7, #0ea5e9);">
-                        <div style="font-weight: 900; font-size: 1.05rem;">🎯 I. Vai trò</div>
-                    </div>
-                    <div class="cu-card-body" style="gap: 9px; font-size: 0.96rem; color: #1e293b;">
-                        <div>✅ Chỉ <b>vị trí, thời gian, hướng đi</b>.</div>
-                        <div>✅ <b>Liên kết</b> các từ trong câu.</div>
-                        <div>✅ Giúp câu <b>rõ nghĩa, tự nhiên và chính xác</b> hơn.</div>
-                    </div>
+            <!-- I. Giới từ + Danh từ / V-ing -->
+            <div class="cu-card" style="border-color: #a5b4fc; background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%);">
+                <div class="cu-card-head" style="background: linear-gradient(135deg, #4338ca, #6366f1);">
+                    <div style="font-weight: 900; font-size: 1.05rem;">📎 I. Quy tắc cốt lõi: Giới từ + N / V-ing</div>
                 </div>
-
-                <!-- II. Giới từ thông dụng -->
-                <div class="cu-card" style="border-color: #93c5fd; background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);">
-                    <div class="cu-card-head" style="background: linear-gradient(135deg, #1d4ed8, #3b82f6);">
-                        <div style="font-weight: 900; font-size: 1.05rem;">📋 II. Giới từ thông dụng</div>
-                    </div>
-                    <div class="cu-card-body">
-                        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">at</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">in</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">on</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">of</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">for</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">to</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">from</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">with</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">by</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">about</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">without</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">during</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">before</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">after</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">between</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">among</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">through</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">into</span>
-                            <span class="cu-q-pill" style="background: #dbeafe; color: #1e40af;">onto</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- III. Giới từ + Danh từ / V-ing -->
-                <div class="cu-card" style="border-color: #a5b4fc; background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%);">
-                    <div class="cu-card-head" style="background: linear-gradient(135deg, #4338ca, #6366f1);">
-                        <div style="font-weight: 900; font-size: 1.05rem;">📎 III. Giới từ + N / V-ing</div>
-                    </div>
-                    <div class="cu-card-body" style="gap: 8px; font-size: 0.95rem; color: #1e293b;">
-                        <div style="background: white; border: 1px solid #c7d2fe; border-radius: 9px; padding: 7px 10px;">
+                <div class="cu-card-body">
+                    <div class="adj-grid-3" style="gap: 10px; font-size: 0.95rem; color: #1e293b;">
+                        <div style="background: white; border: 1px solid #c7d2fe; border-radius: 9px; padding: 9px 12px;">
                             • <b style="color: #dc2626;">after</b> the meeting <span style="color: #64748b;"><i>(sau cuộc họp)</i></span>
                         </div>
-                        <div style="background: white; border: 1px solid #c7d2fe; border-radius: 9px; padding: 7px 10px;">
+                        <div style="background: white; border: 1px solid #c7d2fe; border-radius: 9px; padding: 9px 12px;">
                             • interested <b style="color: #dc2626;">in</b> <u>learning</u> <span style="color: #64748b;"><i>(hứng thú với việc học)</i></span>
                         </div>
-                        <div style="background: white; border: 1px solid #c7d2fe; border-radius: 9px; padding: 7px 10px;">
+                        <div style="background: white; border: 1px solid #c7d2fe; border-radius: 9px; padding: 9px 12px;">
                             • good <b style="color: #dc2626;">at</b> <u>speaking</u> <span style="color: #64748b;"><i>(giỏi về nói)</i></span>
                         </div>
                     </div>
@@ -9576,7 +9533,7 @@ const prepositionsTheoryData = [
         </div>`
     },
     {
-        title: '📖 IV. CÁC NHÓM GIỚI TỪ THƯỜNG GẶP VÀ CÁCH DÙNG',
+        title: '📖 II. CÁC NHÓM GIỚI TỪ THƯỜNG GẶP VÀ CÁCH DÙNG',
         content: `
         <div class="adj-wrap">
             <div class="adj-grid-2">
@@ -9679,7 +9636,7 @@ const prepositionsTheoryData = [
         </div>`
     },
     {
-        title: '⚙️ V. GIỚI TỪ ĐI KÈM ĐỘNG TỪ (VERB + PREPOSITION)',
+        title: '⚙️ III. GIỚI TỪ ĐI KÈM ĐỘNG TỪ (VERB + PREPOSITION)',
         content: `
         <div class="adj-wrap">
             <!-- Ghi chú định nghĩa -->
