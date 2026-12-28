@@ -655,8 +655,9 @@ let currentReviewTestId = 'test1';
 let reviewUserAnswers = {}; // { 'test1': { 0: '...', 1: '...' } }
 let reviewTimers = {}; // Lưu timer countdown cho từng test
 let reviewTimeLeft = {}; // Số giây còn lại (20 * 60 = 1200 giây)
-let reviewStarted = {}; // { 'test1': true/false } -> Chỉ hiện đề và chạy giờ khi bấm BẮT ĐẦU LÀM BÀI
+let reviewStarted = {}; // { 'test1': true/false }
 let reviewSubmitted = {}; // { 'test1': true/false }
+let reviewLastResult = {}; // { 'test1': { perfectCount, totalScore, detailReports, timeSpentSec } }
 
 // Khởi tạo ban đầu
 finalReviewTests.forEach(test => {
@@ -666,11 +667,74 @@ finalReviewTests.forEach(test => {
     if (reviewSubmitted[test.id] === undefined) reviewSubmitted[test.id] = false;
 });
 
-// Bắt đầu làm bài (khi bấm nút "BẮT ĐẦU LÀM BÀI")
+function countAnsweredReview(testId) {
+    const test = finalReviewTests.find(t => t.id === testId);
+    if (!test) return 0;
+    const ansObj = reviewUserAnswers[testId] || {};
+    let count = 0;
+    for (let i = 0; i < test.questions.length; i++) {
+        if ((ansObj[i] || '').trim()) count++;
+    }
+    return count;
+}
+
+window.handleReviewInput = function(testId, qIdx, value) {
+    if (!reviewUserAnswers[testId]) reviewUserAnswers[testId] = {};
+    reviewUserAnswers[testId][qIdx] = value;
+
+    const expDiv = document.getElementById(`review-exp-${testId}-${qIdx}`);
+    if (expDiv) expDiv.style.display = 'none';
+
+    const card = document.getElementById(`review-card-${testId}-${qIdx}`);
+    if (card) card.classList.toggle('filled', !!value.trim());
+
+    const test = finalReviewTests.find(t => t.id === testId);
+    if (test) {
+        const answered = countAnsweredReview(testId);
+        const total = test.questions.length;
+        const pct = Math.round((answered / total) * 100);
+        const txt = document.getElementById(`review-progress-txt-${testId}`);
+        const bar = document.getElementById(`review-progress-bar-${testId}`);
+        if (txt) txt.textContent = `Đã làm ${answered}/${total} câu`;
+        if (bar) bar.style.width = `${pct}%`;
+    }
+};
+
+// Bắt đầu làm bài (khi bấm nút "Bắt đầu làm bài")
 window.startReviewTestSession = function(testId) {
     reviewStarted[testId] = true;
     renderFinalReviewView();
     window.startReviewTimer(testId);
+};
+
+// Làm lại đề thi
+window.resetReviewTest = function(testId) {
+    const test = finalReviewTests.find(t => t.id === testId);
+    if (!test) return;
+    if (reviewTimers[testId]) {
+        clearInterval(reviewTimers[testId]);
+        reviewTimers[testId] = null;
+    }
+    reviewUserAnswers[testId] = {};
+    reviewTimeLeft[testId] = 20 * 60;
+    reviewSubmitted[testId] = false;
+    reviewStarted[testId] = true;
+    delete reviewLastResult[testId];
+
+    const modal = document.getElementById('comprehensive-scorecard-modal');
+    if (modal) modal.style.display = 'none';
+
+    renderFinalReviewView();
+    window.startReviewTimer(testId);
+};
+
+// Mở lại bảng điểm đã nộp
+window.reopenReviewScorecard = function(testId) {
+    const test = finalReviewTests.find(t => t.id === testId);
+    const saved = reviewLastResult[testId];
+    if (test && saved) {
+        showComprehensiveScorecard(test, saved.perfectCount, saved.totalScore, saved.detailReports, saved.timeSpentSec);
+    }
 };
 
 // Đếm ngược 20 phút
@@ -695,22 +759,14 @@ window.startReviewTimer = function(testId) {
 function updateReviewTimerDisplay(testId) {
     const timerEl = document.getElementById(`review-timer-${testId}`);
     if (!timerEl) return;
-    const minutes = Math.floor(reviewTimeLeft[testId] / 60);
-    const seconds = reviewTimeLeft[testId] % 60;
-    const strMin = minutes < 10 ? '0' + minutes : minutes;
-    const strSec = seconds < 10 ? '0' + seconds : seconds;
-    
-    if (reviewTimeLeft[testId] <= 180) {
-        timerEl.style.color = '#ef4444';
-        timerEl.style.borderColor = '#fca5a5';
-        timerEl.style.background = '#fef2f2';
-    } else {
-        timerEl.style.color = '#4338ca';
-        timerEl.style.borderColor = '#c7d2fe';
-        timerEl.style.background = '#eef2ff';
-    }
+    const secLeft = reviewTimeLeft[testId] !== undefined ? reviewTimeLeft[testId] : 1200;
+    const minutes = Math.floor(secLeft / 60);
+    const seconds = secLeft % 60;
+    const strMin = minutes < 10 ? '0' + minutes : String(minutes);
+    const strSec = seconds < 10 ? '0' + seconds : String(seconds);
 
-    timerEl.innerHTML = `⏱️ <b>Thời gian còn lại:</b> <span style="font-size: 1.3rem; font-weight: 900; font-family: monospace; margin-left: 6px;">${strMin}:${strSec}</span>`;
+    timerEl.classList.toggle('urgent', secLeft <= 180 && !reviewSubmitted[testId]);
+    timerEl.innerHTML = `<i class="fa-regular fa-clock"></i><span>${reviewSubmitted[testId] ? 'Đã dừng:' : 'Còn lại:'}</span><span class="fr-timer-digits">${strMin}:${strSec}</span>`;
 }
 
 // Bật/tắt gợi ý từ vựng dưới mỗi câu
@@ -719,12 +775,12 @@ window.toggleReviewHints = function(testId, qIdx) {
     const hintBtn = document.getElementById(`review-hint-btn-${testId}-${qIdx}`);
     if (!hintBox) return;
 
-    if (hintBox.style.display === 'none' || !hintBox.style.display) {
-        hintBox.style.display = 'block';
-        if (hintBtn) hintBtn.innerHTML = '💡 Ẩn từ vựng gợi ý';
-    } else {
-        hintBox.style.display = 'none';
-        if (hintBtn) hintBtn.innerHTML = '💡 Xem từ vựng gợi ý';
+    const willOpen = (hintBox.style.display === 'none' || !hintBox.style.display);
+    hintBox.style.display = willOpen ? 'block' : 'none';
+    if (hintBtn) {
+        hintBtn.innerHTML = willOpen
+            ? '<i class="fa-regular fa-lightbulb"></i> Ẩn từ vựng gợi ý'
+            : '<i class="fa-regular fa-lightbulb"></i> Xem từ vựng gợi ý';
     }
 };
 
@@ -888,16 +944,17 @@ window.submitFinalReview = async function(testId, isAutoSubmit = false) {
         reviewTimers[testId] = null;
     }
     reviewSubmitted[testId] = true;
+    const timeSpentSec = Math.max(0, 1200 - (reviewTimeLeft[testId] !== undefined ? reviewTimeLeft[testId] : 0));
 
     const submitBtn = document.getElementById(`review-submit-btn-${testId}`);
-    if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.style.opacity = '0.7';
-        submitBtn.style.cursor = 'not-allowed';
+    const topSubmitBtn = document.getElementById(`review-top-submit-${testId}`);
+    [submitBtn, topSubmitBtn].forEach(btn => {
+        if (!btn) return;
+        btn.disabled = true;
         if (window.VstepSmartGrader && window.VstepSmartGrader.isAiEnabled()) {
-            submitBtn.innerHTML = '⏳ ĐANG CHẤM BÀI BẰNG AI...';
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang chấm bài...';
         }
-    }
+    });
 
     const items = test.questions.map((q, idx) => ({
         userRaw: (reviewUserAnswers[testId][idx] || '').trim(),
@@ -935,129 +992,170 @@ window.submitFinalReview = async function(testId, isAutoSubmit = false) {
             eval: evalResult,
             standard: q.a[0]
         });
-
-        renderReviewEvalCard(document.getElementById(`review-exp-${testId}-${idx}`), evalResult, q);
     });
 
-    // Cập nhật trạng thái nút
-    if (submitBtn) {
-        submitBtn.innerHTML = `✅ ĐÃ NỘP BÀI & KIỂM TRA XONG (${perfectCount}/${test.questions.length} CÂU HOÀN HẢO)`;
-    }
+    reviewLastResult[testId] = { perfectCount, totalScore, detailReports, timeSpentSec };
 
-    // Mở Phiếu Báo Cáo Kết Quả Chuyên Nghiệp để học viên chụp màn hình gửi giáo viên
-    showComprehensiveScorecard(test, perfectCount, totalScore, detailReports);
+    // Re-render to reflect submitted state, locked inputs, left borders, and inline feedback
+    renderFinalReviewView();
+
+    // Báo kết quả về E-Learning Profile
+    try {
+        if (window.VstepAccessTracker) {
+            const pct = Math.round((perfectCount / test.questions.length) * 100);
+            const spentMin = Math.floor(timeSpentSec / 60);
+            const spentSec = timeSpentSec % 60;
+            const spentFmt = `${spentMin} phút ${spentSec < 10 ? '0' + spentSec : spentSec} giây`;
+            const cleanTitle = `Tổng ôn tập — ${test.title}`;
+            const studentName = localStorage.getItem('studentName') || 'Học viên';
+            const ssoObj = (() => { try { return JSON.parse(localStorage.getItem('vstep_elearning_sso_v1') || '{}'); } catch (_) { return {}; } })();
+            const realStName = (ssoObj && ssoObj.studentName) || studentName || 'hv';
+            const bwSlug = (realStName + '_' + cleanTitle).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').slice(0, 56);
+            window.VstepAccessTracker.setContent(cleanTitle);
+            window.VstepAccessTracker.setResult(`${cleanTitle}: ${perfectCount}/${test.questions.length} (${pct}%)`);
+            window.VstepAccessTracker.submitWork({
+                submissionId: 'bw_' + bwSlug,
+                skillType: 'WRITING - BASIC',
+                topic: cleanTitle,
+                result: `${perfectCount}/${test.questions.length} (${pct}%)`,
+                workText: `Hoàn thành: ${cleanTitle}\nKết quả: ${perfectCount}/${test.questions.length} câu hoàn hảo (${pct}%)\nThời gian làm bài: ${spentFmt}`
+            });
+        }
+    } catch (_) {}
+
+    // Mở Phiếu Báo Cáo Kết Quả Chuyên Nghiệp
+    showComprehensiveScorecard(test, perfectCount, totalScore, detailReports, timeSpentSec);
 
     if (typeof window.saveProgress === 'function') {
         window.saveProgress(true);
     }
 };
 
-// Bảng kết quả chuyên nghiệp để học viên CHỤP MÀN HÌNH GỬI GIÁO VIÊN
-function showComprehensiveScorecard(test, perfectCount, totalScore, detailReports) {
+// Phiếu báo cáo kết quả chuyên nghiệp (đồng bộ phong cách với hệ thống)
+function showComprehensiveScorecard(test, perfectCount, totalScore, detailReports, overrideSpentSec) {
     const studentName = localStorage.getItem('studentName') || 'Học viên';
     const studentClass = localStorage.getItem('studentClass') || 'Chưa cập nhật';
     const now = new Date();
-    const dateStr = now.toLocaleDateString('vi-VN') + ' ' + now.toLocaleTimeString('vi-VN');
+    const pad2 = n => String(n).padStart(2, '0');
+    const submittedAt = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())} — ${pad2(now.getDate())}/${pad2(now.getMonth() + 1)}/${now.getFullYear()}`;
+    const totalQ = test.questions.length || 10;
+    const pct = Math.round((perfectCount / totalQ) * 100);
 
     let modal = document.getElementById('comprehensive-scorecard-modal');
     if (!modal) {
         modal = document.createElement('div');
         modal.id = 'comprehensive-scorecard-modal';
-        modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.75); display: flex; align-items: center; justify-content: center; z-index: 99999; backdrop-filter: blur(8px); padding: 20px; box-sizing: border-box;';
+        modal.className = 'fr-modal-overlay';
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.style.display = 'none';
+        });
         document.body.appendChild(modal);
     }
 
-    let gradeTitle = "";
-    let gradeBadgeColor = "";
-    let gradeFeedback = "";
+    let gradeTitle = '';
+    let accent = '';
+    let softBg = '';
+    let gradeFeedback = '';
 
     if (perfectCount >= 9) {
-        gradeTitle = "XUẤT SẮC (CHUẨN B2 / C1)";
-        gradeBadgeColor = "#10b981";
-        gradeFeedback = "Kỹ năng dựng câu và từ loại đạt mức hoàn hảo. Sẵn sàng bứt phá điểm số trong kỳ thi VSTEP Writing!";
+        gradeTitle = 'Xuất sắc (Chuẩn B2 / C1)';
+        accent = '#059669';
+        softBg = '#ecfdf5';
+        gradeFeedback = 'Kỹ năng dựng câu, từ loại và dấu câu đạt mức rất chắc. Sẵn sàng bứt phá điểm VSTEP Writing.';
     } else if (perfectCount >= 7) {
-        gradeTitle = "ĐẠT YÊU CẦU (CHUẨN B1+ ĐẾN B2)";
-        gradeBadgeColor = "#3b82f6";
-        gradeFeedback = "Khả năng dịch câu rất tốt, nắm vững cấu trúc. Hãy chú ý hơn ở các dấu câu và trật tự từ để đạt điểm tuyệt đối!";
+        gradeTitle = 'Đạt yêu cầu (Chuẩn B1+ – B2)';
+        accent = '#2563eb';
+        softBg = '#eff6ff';
+        gradeFeedback = 'Khả năng dịch câu tốt, nắm vững cấu trúc. Chú ý thêm lỗi dấu câu và diễn đạt để đạt điểm tối đa.';
     } else if (perfectCount >= 5) {
-        gradeTitle = "MỨC ĐỘ ĐẠT (CHUẨN B1)";
-        gradeBadgeColor = "#f59e0b";
-        gradeFeedback = "Đã nắm được ý nghĩa cơ bản nhưng còn mắc một số lỗi về chia thì, từ vựng hoặc dấu câu. Hãy rà soát lại lời giải chi tiết.";
+        gradeTitle = 'Mức độ Đạt (Chuẩn B1)';
+        accent = '#d97706';
+        softBg = '#fffbeb';
+        gradeFeedback = 'Đã nắm ý cơ bản nhưng còn lỗi chia thì, từ vựng hoặc hình thức câu. Xem lại nhận xét từng câu bên dưới.';
     } else {
-        gradeTitle = "CẦN CỐ GẮNG ÔN TẬP THÊM";
-        gradeBadgeColor = "#ef4444";
-        gradeFeedback = "Cần học lại lý thuyết của 7 chủ điểm và luyện tập dịch câu cẩn thận hơn để nâng cao độ chính xác.";
+        gradeTitle = 'Cần ôn tập thêm';
+        accent = '#dc2626';
+        softBg = '#fef2f2';
+        gradeFeedback = 'Nên ôn lại lý thuyết các chủ điểm ngữ pháp cốt lõi rồi làm lại đề này để nâng độ chính xác.';
     }
 
-    const itemsSummaryHtml = detailReports.map(item => `
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 16px; margin-bottom: 8px; text-align: left; font-size: 0.95rem;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                <span style="font-weight: 800; color: #1e293b;">Câu ${item.qNum}</span>
-                <span>${item.eval.status === 'perfect' ? '<b style="color: #10b981;">✅ Đúng hoàn hảo (+1.0)</b>' : item.eval.score > 0 ? `<b style="color: #f59e0b;">⚠️ Lỗi hình thức (+${item.eval.score})</b>` : '<b style="color: #ef4444;">❌ Chưa chính xác (0)</b>'}</span>
-            </div>
-            <div style="color: #475569; margin-bottom: 4px;"><b>Bài làm:</b> ${item.userText}</div>
-            ${item.eval.status !== 'perfect' ? `<div style="color: #166534; font-size: 0.9rem;"><b>Đáp án chuẩn:</b> ${item.standard}</div>` : ''}
-        </div>
-    `).join('');
-
-    const timeSpentSec = Math.max(0, 1200 - (reviewTimeLeft[test.id] !== undefined ? reviewTimeLeft[test.id] : 0));
+    const timeSpentSec = overrideSpentSec !== undefined
+        ? overrideSpentSec
+        : Math.max(0, 1200 - (reviewTimeLeft[test.id] !== undefined ? reviewTimeLeft[test.id] : 0));
     const spentMin = Math.floor(timeSpentSec / 60);
     const spentSec = timeSpentSec % 60;
-    const spentTimeFormatted = `${spentMin} phút ${spentSec < 10 ? '0' + spentSec : spentSec} giây`;
+    const spentTimeFormatted = spentMin > 0
+        ? `${spentMin} phút ${pad2(spentSec)} giây`
+        : `${spentSec} giây`;
+    const isRushed = timeSpentSec < 30;
+
+    const itemsSummaryHtml = detailReports.map(item => {
+        const pillClass = item.eval.status === 'perfect' ? 'ok' : (item.eval.score > 0 ? 'near' : 'bad');
+        const pillText = item.eval.status === 'perfect' ? 'Đúng hoàn hảo' : (item.eval.score > 0 ? 'Lỗi hình thức' : 'Chưa đạt');
+        return `
+            <div class="fr-detail-item">
+                <div class="fr-detail-top">
+                    <span style="font-weight: 800; color: #0f172a;">Câu ${pad2(item.qNum)}</span>
+                    <span class="fr-detail-pill ${pillClass}">${pillText}</span>
+                </div>
+                <div style="color: #334155;"><b>Bài làm:</b> ${item.userText}</div>
+                ${item.eval.status !== 'perfect' ? `<div style="color: #15803d; margin-top: 3px;"><b>Tham khảo:</b> ${item.standard}</div>` : ''}
+            </div>
+        `;
+    }).join('');
 
     modal.innerHTML = `
-        <div id="capture-scorecard-card" style="background: white; border-radius: 20px; width: 100%; max-width: 650px; max-height: 90vh; overflow-y: auto; padding: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); border-top: 8px solid ${gradeBadgeColor};">
-            
-            <!-- HEADER BÁO CÁO -->
-            <div style="text-align: center; border-bottom: 2px dashed #e2e8f0; padding-bottom: 20px; margin-bottom: 20px;">
-                <div style="display: inline-block; background: #eef2ff; color: #4338ca; padding: 4px 16px; border-radius: 20px; font-weight: 800; font-size: 0.85rem; margin-bottom: 8px;">
-                    ENGLISH WITH MISS NGUYET • B1/B2 ONLINE
+        <div id="capture-scorecard-card" class="fr-modal-card">
+            <div class="fr-modal-head">
+                <div class="fr-modal-eyebrow">ENGLISH WITH MISS NGUYET • TỔNG ÔN TẬP</div>
+                <h2 class="fr-modal-title">PHIẾU BÁO CÁO KẾT QUẢ</h2>
+                <div class="fr-modal-sub">${test.title} — ${test.subTitle}</div>
+            </div>
+
+            <div class="fr-modal-body">
+                <div class="fr-meta-grid">
+                    <div class="fr-meta-item">
+                        <span class="fr-meta-lbl">Họ và tên</span>
+                        <span class="fr-meta-val">${studentName}</span>
+                    </div>
+                    <div class="fr-meta-item">
+                        <span class="fr-meta-lbl">Lớp</span>
+                        <span class="fr-meta-val" style="color: #4338ca;">${studentClass}</span>
+                    </div>
+                    <div class="fr-meta-item">
+                        <span class="fr-meta-lbl">Thời gian nộp</span>
+                        <span class="fr-meta-val" style="font-weight: 700; color: #334155;">${submittedAt}</span>
+                    </div>
+                    <div class="fr-meta-item">
+                        <span class="fr-meta-lbl">Thời gian làm bài</span>
+                        <span class="fr-meta-val" style="color: ${isRushed ? '#dc2626' : '#4338ca'};">${spentTimeFormatted}</span>
+                    </div>
                 </div>
-                <h2 style="color: #0f172a; margin: 0 0 6px 0; font-size: 1.6rem; font-weight: 900;">PHIẾU BÁO CÁO KẾT QUẢ TỔNG ÔN TẬP</h2>
-                <div style="color: #64748b; font-size: 1rem; font-weight: 600;">${test.title}</div>
-            </div>
 
-            <!-- THÔNG TIN HỌC VIÊN -->
-            <div style="background: #f8fafc; border-radius: 12px; padding: 14px 20px; margin-bottom: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 1rem;">
-                <div>👤 <b>Học viên:</b> <span style="color: var(--primary-color); font-weight: 800;">${studentName}</span></div>
-                <div>🏫 <b>Lớp:</b> <span style="color: var(--primary-color); font-weight: 800;">${studentClass}</span></div>
-                <div>📅 <b>Thời điểm nộp:</b> <span style="color: #475569;">${dateStr}</span></div>
-                <div>⏱️ <b>Thời gian làm bài:</b> <span style="color: #1e1b4b; background: #e0e7ff; padding: 3px 10px; border-radius: 8px; font-weight: 900; font-family: monospace;">${spentTimeFormatted}</span></div>
-            </div>
-
-            <!-- ĐIỂM SỐ CHÍNH -->
-            <div style="text-align: center; margin-bottom: 24px;">
-                <div style="font-size: 3.5rem; font-weight: 900; color: ${gradeBadgeColor}; line-height: 1;">
-                    ${perfectCount}<span style="font-size: 1.8rem; color: #94a3b8; font-weight: 600;"> / 10</span>
+                <div class="fr-score-panel" style="background: ${softBg}; border: 1.5px solid ${accent};">
+                    <div class="fr-score-row">
+                        <span class="fr-score-big" style="color: ${accent};">${perfectCount}/${totalQ}</span>
+                        <span class="fr-score-pct" style="background: ${accent};">${pct}%</span>
+                    </div>
+                    <div style="background: rgba(15,23,42,0.08); height: 8px; border-radius: 999px; overflow: hidden; margin: 12px 0 6px 0;">
+                        <div style="width: ${pct}%; height: 100%; background: ${accent}; border-radius: 999px;"></div>
+                    </div>
+                    <div class="fr-score-grade" style="color: ${accent};">${gradeTitle}</div>
+                    <p class="fr-score-fb">${gradeFeedback}</p>
                 </div>
-                <div style="font-size: 1.15rem; font-weight: 800; color: ${gradeBadgeColor}; margin-top: 8px; text-transform: uppercase;">
-                    🏆 ĐÁNH GIÁ: ${gradeTitle}
+
+                <h4 class="fr-detail-heading"><i class="fa-solid fa-list-check" style="color: #4f46e5; margin-right: 6px;"></i>Chi tiết từng câu</h4>
+                <div>${itemsSummaryHtml}</div>
+
+                <div class="fr-modal-actions">
+                    <button type="button" class="fr-btn-ghost" onclick="window.resetReviewTest('${test.id}')">
+                        <i class="fa-solid fa-rotate-right"></i> Làm lại đề này
+                    </button>
+                    <button type="button" class="fr-btn-primary" style="padding: 10px 28px;" onclick="document.getElementById('comprehensive-scorecard-modal').style.display='none';">
+                        Đóng lại
+                    </button>
                 </div>
-                <p style="color: #475569; font-size: 1rem; margin: 8px auto 0 auto; max-width: 500px; font-style: italic;">
-                    "${gradeFeedback}"
-                </p>
             </div>
-
-            <!-- TÓM TẮT CHI TIẾT 10 CÂU -->
-            <div style="margin-bottom: 24px;">
-                <h4 style="color: #1e293b; font-size: 1.05rem; margin: 0 0 12px 0; font-weight: 800; text-align: left;">
-                    📋 Chi tiết rà soát từng câu:
-                </h4>
-                ${itemsSummaryHtml}
-            </div>
-
-            <!-- CHỮ KÝ HỌC VIÊN & LƯU Ý CHỤP ẢNH -->
-            <div style="background: #fffbeb; border: 1px solid #fef08a; border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 24px; color: #854d0e; font-size: 0.95rem;">
-                📸 <b>HƯỚNG DẪN:</b> Học viên hãy <b>chụp ảnh màn hình bảng kết quả này</b> và gửi trực tiếp cho <b>Cô Nguyệt</b> để được lưu điểm danh bạ và nhận xét nhé!
-            </div>
-
-            <!-- NÚT ĐÓNG -->
-            <div style="text-align: center;">
-                <button onclick="document.getElementById('comprehensive-scorecard-modal').style.display='none';" style="padding: 12px 36px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: 800; font-size: 1.05rem; cursor: pointer; box-shadow: 0 4px 12px rgba(87,70,227,0.3);">
-                    Đóng Bảng Điểm
-                </button>
-            </div>
-
         </div>
     `;
 
@@ -1070,131 +1168,210 @@ window.renderFinalReviewView = function() {
     if (!contentWrapper) return;
 
     const curTest = finalReviewTests.find(t => t.id === currentReviewTestId) || finalReviewTests[0];
-    const isStarted = reviewStarted[curTest.id];
-    const isSubmitted = reviewSubmitted[curTest.id];
+    const isStarted = !!reviewStarted[curTest.id];
+    const isSubmitted = !!reviewSubmitted[curTest.id];
+    const lastRes = reviewLastResult[curTest.id] || null;
+    const completedTests = finalReviewTests.filter(t => reviewSubmitted[t.id]).length;
+    const pad2 = n => String(n).padStart(2, '0');
 
-    // Menu 4 bài tập
-    const testTabsHtml = finalReviewTests.map((t, idx) => {
+    // 4-card test selector grid
+    const testCardsHtml = finalReviewTests.map((t, idx) => {
         const isActive = t.id === curTest.id;
-        const isDone = reviewSubmitted[t.id];
+        const isDone = !!reviewSubmitted[t.id];
+        const inProg = !isDone && !!reviewStarted[t.id];
+        const savedScore = reviewLastResult[t.id];
+        const statusCls = isDone ? 'done' : (inProg ? 'progress' : 'idle');
+        const statusText = isDone
+            ? `<i class="fa-solid fa-check"></i> ${savedScore ? `${savedScore.perfectCount}/${t.questions.length}` : 'Đã nộp'}`
+            : (inProg ? 'Đang làm' : 'Chưa làm');
         return `
-            <button onclick="window.switchReviewTest('${t.id}')" style="padding: 10px 22px; border-radius: 24px; font-weight: 800; font-size: 1rem; border: 2px solid ${isActive ? 'var(--primary-color)' : '#e2e8f0'}; background: ${isActive ? 'var(--primary-color)' : 'white'}; color: ${isActive ? 'white' : '#475569'}; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: ${isActive ? '0 4px 12px rgba(87,70,227,0.25)' : 'none'}; transition: all 0.2s;">
-                <span>${isDone ? '✅' : '📝'}</span> ${t.title}
+            <button type="button" onclick="window.switchReviewTest('${t.id}')" class="fr-test-card ${isActive ? 'active' : ''}">
+                <div class="fr-test-card-top">
+                    <span class="fr-test-num">ĐỀ ${pad2(idx + 1)}</span>
+                    <span class="fr-test-status ${statusCls}">${statusText}</span>
+                </div>
+                <div class="fr-test-title">${t.title}</div>
+                <div class="fr-test-desc">${t.subTitle}</div>
             </button>
         `;
     }).join('');
 
-    // Nếu chưa bấm BẮT ĐẦU LÀM BÀI -> Hiện màn hình chờ chuẩn sư phạm
     let mainBodyHtml = '';
     if (!isStarted) {
         mainBodyHtml = `
-            <div style="background: white; border-radius: 18px; padding: 48px 32px; box-shadow: var(--shadow-md); text-align: center; border: 2px dashed #cbd5e1; margin-bottom: 30px;">
-                <div style="font-size: 4rem; margin-bottom: 16px;">⏱️</div>
-                <h2 style="color: var(--primary-color); font-size: 1.8rem; font-weight: 900; margin-bottom: 12px;">${curTest.title}</h2>
-                <div style="display: inline-block; background: #eef2ff; color: #4338ca; padding: 6px 18px; border-radius: 20px; font-weight: 800; font-size: 1rem; margin-bottom: 20px;">
-                    🎯 ${curTest.subTitle}
+            <div class="fr-start-card">
+                <div class="fr-start-head">
+                    <div>
+                        <span class="fr-start-badge"><i class="fa-solid fa-layer-group"></i> Đề tổng hợp chuẩn VSTEP B1–B2</span>
+                        <h2 class="fr-start-title">${curTest.title}</h2>
+                        <p class="fr-start-sub">${curTest.subTitle}</p>
+                    </div>
                 </div>
-                <p style="color: #475569; font-size: 1.15rem; max-width: 620px; margin: 0 auto 28px auto; line-height: 1.7;">
-                    Bài thi gồm <b>10 câu dịch độc lập, vừa sức và thông dụng</b>, áp dụng các kiến thức cốt lõi của <b>7 chủ điểm ngữ pháp</b> (Danh từ, Đại từ, Động từ, Tính từ, Trạng từ, Giới từ, Từ nối).<br>
-                    Thời gian làm bài: <b>20 phút</b>. Đồng hồ đếm ngược sẽ bắt đầu chạy ngay khi bạn bấm nút bên dưới.
-                </p>
-                <button onclick="window.startReviewTestSession('${curTest.id}')" style="padding: 16px 48px; background: linear-gradient(135deg, #5746e3 0%, #7c3aed 100%); color: white; border: none; border-radius: 35px; font-weight: 900; font-size: 1.25rem; cursor: pointer; box-shadow: 0 10px 25px rgba(87,70,227,0.35); transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                    🚀 BẮT ĐẦU LÀM BÀI (20 PHÚT)
-                </button>
+                <div class="fr-start-body">
+                    <div class="fr-specs-grid">
+                        <div class="fr-spec-tile">
+                            <div class="fr-spec-ico"><i class="fa-solid fa-pen-to-square"></i></div>
+                            <div>
+                                <div class="fr-spec-val">${curTest.questions.length} câu dịch</div>
+                                <div class="fr-spec-lbl">Phủ trọn 7 chủ điểm</div>
+                            </div>
+                        </div>
+                        <div class="fr-spec-tile">
+                            <div class="fr-spec-ico"><i class="fa-regular fa-clock"></i></div>
+                            <div>
+                                <div class="fr-spec-val">20 phút</div>
+                                <div class="fr-spec-lbl">Đếm ngược tự động</div>
+                            </div>
+                        </div>
+                        <div class="fr-spec-tile">
+                            <div class="fr-spec-ico"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                            <div>
+                                <div class="fr-spec-val">Chấm chuẩn AI</div>
+                                <div class="fr-spec-lbl">Nhận mọi cách dịch đúng</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fr-rules-box">
+                        <div class="fr-rules-title"><i class="fa-solid fa-circle-info" style="color: #4f46e5; margin-right: 6px;"></i>Lưu ý trước khi làm bài</div>
+                        <ul class="fr-rules-list">
+                            <li>Bắt buộc <b>viết hoa chữ cái đầu câu</b> và có <b>dấu chấm (.) hoặc chấm hỏi (?)</b> cuối câu.</li>
+                            <li><b>Không dùng dạng viết tắt</b> (ví dụ: viết <i>do not, cannot, is not</i> thay vì <i>don't, can't, isn't</i>) để đúng chuẩn văn viết luận.</li>
+                            <li>Hệ thống ghi nhận <b>thời gian làm bài thực tế</b> và không cho sao chép/dán trong khung làm bài.</li>
+                        </ul>
+                    </div>
+
+                    <div class="fr-start-actions">
+                        <button type="button" class="fr-btn-primary" onclick="window.startReviewTestSession('${curTest.id}')">
+                            <i class="fa-solid fa-play"></i> Bắt đầu làm bài (20 phút)
+                        </button>
+                    </div>
+                </div>
             </div>
         `;
     } else {
-        // Đã bấm BẮT ĐẦU -> Hiển thị danh sách 10 câu và đồng hồ
+        const answeredCount = countAnsweredReview(curTest.id);
+        const totalQ = curTest.questions.length;
+        const progressPct = Math.round((answeredCount / totalQ) * 100);
+
         const questionsHtml = curTest.questions.map((q, idx) => {
             const userVal = (reviewUserAnswers[curTest.id] && reviewUserAnswers[curTest.id][idx]) || '';
-            const hintsHtml = q.hints ? q.hints.map(h => `<span style="background: white; border: 1px solid #e2e8f0; padding: 4px 10px; border-radius: 6px; display: inline-block; margin: 3px 6px 3px 0;">• <b>${h.en}</b>: <i style="color: #475569;">${h.vn}</i></span>`).join('') : '';
+            const safeVal = String(userVal).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const hintsHtml = q.hints
+                ? q.hints.map(h => `<span class="fr-hint-chip"><b>${h.en}</b>: <i>${h.vn}</i></span>`).join('')
+                : '';
+
+            let cardState = userVal.trim() ? 'filled' : '';
+            if (isSubmitted && lastRes && lastRes.detailReports[idx]) {
+                const ev = lastRes.detailReports[idx].eval;
+                cardState = ev.status === 'perfect' ? 'state-perfect' : (ev.score > 0 ? 'state-near' : 'state-wrong');
+            }
 
             return `
-                <div class="quiz-item" style="background: var(--bg-card); border-radius: 16px; padding: 24px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); margin-bottom: 22px;">
-                    <div style="display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px;">
-                        <div style="background: var(--primary-light); color: var(--primary-color); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; flex-shrink: 0;">${idx + 1}</div>
-                        <div style="flex: 1;">
-                            <p style="font-size: 1.15rem; font-weight: 700; color: #1e293b; margin: 4px 0 0 0; line-height: 1.6;">${q.q}</p>
-                        </div>
+                <div id="review-card-${curTest.id}-${idx}" class="quiz-item fr-q-card ${cardState}">
+                    <div class="fr-q-head">
+                        <span class="fr-q-num">Câu ${pad2(idx + 1)}</span>
+                        <p class="fr-q-prompt">${q.q}</p>
                     </div>
-                    
-                    <div style="padding-left: 48px;">
-                        <textarea id="review_ans_${curTest.id}_${idx}" rows="2" placeholder="Nhập câu dịch tiếng Anh (nhớ viết hoa đầu câu và có dấu chấm cuối câu)..." style="padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box; resize: vertical; font-family: inherit;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="reviewUserAnswers['${curTest.id}'][${idx}] = this.value; document.getElementById('review-exp-${curTest.id}-${idx}').style.display='none';">${userVal}</textarea>
-                        
-                        <!-- NÚT GỢI Ý TỪ VỰNG DƯỚI MỖI CÂU -->
-                        <div style="display: flex; gap: 12px; align-items: center; margin-top: 10px; flex-wrap: wrap;">
-                            <button id="review-hint-btn-${curTest.id}-${idx}" onclick="window.toggleReviewHints('${curTest.id}', ${idx})" style="padding: 6px 14px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; border-radius: 20px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='#e2e8f0'" onmouseout="this.style.background='#f1f5f9'">
-                                💡 Xem từ vựng gợi ý
+
+                    <textarea id="review_ans_${curTest.id}_${idx}" class="fr-textarea" rows="2" ${isSubmitted ? 'disabled' : ''} placeholder="Nhập câu dịch tiếng Anh (viết hoa đầu câu, không viết tắt, có dấu chấm cuối câu)..." oninput="window.handleReviewInput('${curTest.id}', ${idx}, this.value)">${safeVal}</textarea>
+
+                    ${hintsHtml ? `
+                        <div class="fr-q-tools">
+                            <button type="button" id="review-hint-btn-${curTest.id}-${idx}" class="fr-hint-toggle" onclick="window.toggleReviewHints('${curTest.id}', ${idx})">
+                                <i class="fa-regular fa-lightbulb"></i> Xem từ vựng gợi ý
                             </button>
                         </div>
-
-                        <!-- KHUNG TỪ VỰNG GỢI Ý (BẬT/TẮT KHI BẤM NÚT) -->
-                        <div id="review-hint-${curTest.id}-${idx}" style="display: none; margin-top: 10px; padding: 12px 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.95rem;">
-                            <div style="font-weight: 800; color: #64748b; margin-bottom: 4px; font-size: 0.85rem; text-transform: uppercase;">Từ vựng trọng tâm:</div>
-                            ${hintsHtml}
+                        <div id="review-hint-${curTest.id}-${idx}" class="fr-hint-box">
+                            <div class="fr-hint-chips">${hintsHtml}</div>
                         </div>
+                    ` : ''}
 
-                        <div id="review-exp-${curTest.id}-${idx}" style="display: none; margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-size: 1rem; line-height: 1.5;"></div>
-                    </div>
+                    <div id="review-exp-${curTest.id}-${idx}" class="fr-eval-box"></div>
                 </div>
             `;
         }).join('');
 
         mainBodyHtml = `
-            <!-- CARD THÔNG TIN ĐỀ THI & ĐỒNG HỒ ĐẾM NGƯỢC -->
-            <div style="background: white; border-radius: 16px; padding: 22px 28px; box-shadow: var(--shadow-md); margin-bottom: 24px; border-top: 6px solid var(--primary-color);">
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-                    <div>
-                        <span style="background: var(--primary-light); color: var(--primary-color); font-weight: 800; padding: 4px 14px; border-radius: 20px; font-size: 0.85rem;">10 CÂU DỊCH THIẾT THỰC (B1 VSTEP)</span>
-                        <h2 style="color: var(--primary-color); font-size: 1.45rem; font-weight: 900; margin: 8px 0 4px 0;">${curTest.title}</h2>
-                        <p style="color: var(--text-muted); margin: 0; font-size: 1.05rem;">${curTest.subTitle}</p>
+            <div class="fr-sticky-bar">
+                <div class="fr-sticky-meta">
+                    <div class="fr-sticky-title">${curTest.title} <span style="font-weight: 500; color: var(--text-muted); font-size: 0.9rem;">• ${curTest.subTitle}</span></div>
+                    <div class="fr-progress-row">
+                        <span id="review-progress-txt-${curTest.id}">Đã làm ${answeredCount}/${totalQ} câu</span>
+                        <div class="fr-progress-track">
+                            <div id="review-progress-bar-${curTest.id}" class="fr-progress-fill" style="width: ${progressPct}%;"></div>
+                        </div>
                     </div>
+                </div>
 
-                    <!-- KHUNG ĐỒNG HỒ ĐẾM NGƯỢC 20 PHÚT -->
-                    <div id="review-timer-${curTest.id}" style="padding: 10px 20px; border-radius: 30px; font-size: 1.05rem; border: 2px solid #c7d2fe; background: #eef2ff; color: #4338ca; display: flex; align-items: center; box-shadow: 0 2px 6px rgba(99,102,241,0.15);">
-                        <!-- Timer display dynamically updated -->
-                    </div>
+                <div class="fr-sticky-right">
+                    <div id="review-timer-${curTest.id}" class="fr-timer-pill"></div>
+                    ${isSubmitted ? `
+                        <button type="button" class="fr-btn-primary" style="padding: 9px 16px; font-size: 0.9rem;" onclick="window.reopenReviewScorecard('${curTest.id}')">
+                            <i class="fa-solid fa-file-lines"></i> Xem phiếu điểm
+                        </button>
+                        <button type="button" class="fr-btn-ghost" onclick="window.resetReviewTest('${curTest.id}')">
+                            <i class="fa-solid fa-rotate-right"></i> Làm lại
+                        </button>
+                    ` : `
+                        <button type="button" id="review-top-submit-${curTest.id}" class="fr-btn-primary fr-btn-success" style="padding: 9px 18px; font-size: 0.92rem;" onclick="window.submitFinalReview('${curTest.id}')">
+                            <i class="fa-solid fa-paper-plane"></i> Nộp bài
+                        </button>
+                    `}
                 </div>
             </div>
 
-            <!-- KHU VỰC 10 CÂU HỎI -->
-            <div style="margin-bottom: 32px;">
-                ${questionsHtml}
-            </div>
+            <div>${questionsHtml}</div>
 
-            <!-- NÚT NỘP BÀI & KIỂM TRA ĐÁP ÁN -->
-            <div style="text-align: center; margin-top: 36px; padding: 28px; background: white; border-radius: 18px; box-shadow: var(--shadow-sm); border: 1px solid #e2e8f0;">
-                <button id="review-submit-btn-${curTest.id}" onclick="window.submitFinalReview('${curTest.id}')" style="padding: 16px 48px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border: none; border-radius: 35px; font-weight: 900; font-size: 1.25rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 6px 16px rgba(16,185,129,0.35);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 10px 20px rgba(16,185,129,0.4)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 6px 16px rgba(16,185,129,0.35)'">
-                    📝 NỘP BÀI & KIỂM TRA ĐÁP ÁN
-                </button>
-                <div style="font-size: 0.95rem; color: #64748b; margin-top: 12px;">Hệ thống sẽ rà soát kỹ lưỡng lỗi chính tả, chữ hoa đầu câu, dấu chấm câu và hiển thị Bảng điểm chi tiết để gửi cho giáo viên.</div>
+            <div class="fr-submit-footer">
+                ${isSubmitted ? `
+                    <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                        <button type="button" class="fr-btn-primary" onclick="window.reopenReviewScorecard('${curTest.id}')">
+                            <i class="fa-solid fa-file-lines"></i> Xem phiếu báo cáo (${lastRes ? `${lastRes.perfectCount}/${totalQ}` : 'Đã nộp'})
+                        </button>
+                        <button type="button" class="fr-btn-ghost" onclick="window.resetReviewTest('${curTest.id}')">
+                            <i class="fa-solid fa-rotate-right"></i> Làm lại đề này
+                        </button>
+                    </div>
+                ` : `
+                    <button type="button" id="review-submit-btn-${curTest.id}" class="fr-btn-primary fr-btn-success" onclick="window.submitFinalReview('${curTest.id}')">
+                        <i class="fa-solid fa-paper-plane"></i> NỘP BÀI & KIỂM TRA ĐÁP ÁN
+                    </button>
+                    <div class="fr-submit-note">Hệ thống rà soát ngữ pháp, từ vựng, chữ hoa đầu câu, dấu chấm cuối câu và xuất phiếu báo cáo chi tiết.</div>
+                `}
             </div>
         `;
     }
 
     contentWrapper.innerHTML = `
-        <div class="content-fade-in" style="max-width: 960px; margin: 0 auto; padding-bottom: 60px;">
-            
-            <!-- HEADER TỔNG ÔN TẬP -->
-            <div style="margin-bottom: 24px;">
-                <h1 class="page-title" style="text-align: left; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                    <span>🎓</span> TỔNG ÔN TẬP
-                </h1>
-                <p style="color: var(--text-muted); font-size: 1.1rem; margin: 0;">4 bài tập dịch câu thiết thực, vừa sức, áp dụng toàn diện 7 chủ điểm ngữ pháp vào kỳ thi VSTEP Writing.</p>
+        <div class="content-fade-in fr-shell">
+            <div class="fr-hero">
+                <div>
+                    <div class="fr-hero-eyebrow"><i class="fa-solid fa-graduation-cap"></i> VSTEP Writing B1–B2 • Tổng ôn tập</div>
+                    <h1 class="fr-hero-title">Luyện Tập Dịch Câu Tổng Hợp</h1>
+                    <p class="fr-hero-sub">4 đề thực hành bám sát 7 chủ điểm ngữ pháp cốt lõi, tính giờ 20 phút và chấm tự động kết hợp AI.</p>
+                </div>
+                <div class="fr-hero-stat">
+                    <div class="fr-hero-stat-num">${completedTests} / ${finalReviewTests.length}</div>
+                    <div class="fr-hero-stat-lbl">Đề đã hoàn thành</div>
+                </div>
             </div>
 
-            <!-- TABS CHỌN 4 ĐỀ THI -->
-            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0;">
-                ${testTabsHtml}
-            </div>
+            <div class="fr-test-grid">${testCardsHtml}</div>
 
-            <!-- MAIN CONTENT -->
             ${mainBodyHtml}
-
         </div>
     `;
 
     if (isStarted) {
         updateReviewTimerDisplay(curTest.id);
+        if (isSubmitted && lastRes && Array.isArray(lastRes.detailReports)) {
+            curTest.questions.forEach((q, idx) => {
+                const rep = lastRes.detailReports[idx];
+                if (rep) {
+                    renderReviewEvalCard(document.getElementById(`review-exp-${curTest.id}-${idx}`), rep.eval, q);
+                }
+            });
+        }
     }
 };
