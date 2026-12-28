@@ -3067,9 +3067,13 @@ window.submitStructurePractice = function() {
 
     const studentName = localStorage.getItem('studentName') || 'Khách';
     const studentClass = localStorage.getItem('studentClass') || 'N/A';
+    const durInfo = window._vstepExerciseTimer ? window._vstepExerciseTimer.consume() : { elapsedSec: 0, formatted: '0 giây' };
+    const nowTime = new Date();
+    const pad2 = n => String(n).padStart(2, '0');
+    const submittedAt = `${pad2(nowTime.getHours())}:${pad2(nowTime.getMinutes())}:${pad2(nowTime.getSeconds())} — ${pad2(nowTime.getDate())}/${pad2(nowTime.getMonth() + 1)}/${nowTime.getFullYear()}`;
     
     const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLScY0_ztBzodV_N-vTLXVtUO62FSVjBkMRZ54Si69FZN8NS70g/formResponse';
-    const entryData = `${studentName} - Lớp: ${studentClass} - Kết quả Cấu Trúc: ${totalCorrect}/10`;
+    const entryData = `${studentName} - Lớp: ${studentClass} - Kết quả Cấu Trúc: ${totalCorrect}/10 - Thời gian: ${durInfo.formatted}`;
     const formData = new URLSearchParams();
     formData.append('entry.388968236', entryData);
     fetch(formUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: formData.toString() }).catch(e => console.error('Form submission error:', e));
@@ -3084,11 +3088,11 @@ window.submitStructurePractice = function() {
                     <span style="font-size: 1.2rem; color: var(--text-main);">KẾT QUẢ TỔNG KẾT</span><br>
                     <strong style="font-size: 2.5rem; color: ${totalCorrect >= 8 ? 'var(--success)' : 'var(--danger)'};">${totalCorrect}/10</strong>
                 </div>
-                <div style="margin-bottom: 32px; padding: 16px; background: rgba(87,70,227,0.1); border-radius: 12px; display: inline-block; border: 1px dashed var(--primary-color);">
-                    <span style="font-size: 1.1rem; color: var(--text-muted);">Học viên:</span> 
-                    <strong style="font-size: 1.3rem; color: var(--primary-color);">${studentName}</strong><br>
-                    <span style="font-size: 1.1rem; color: var(--text-muted);">Lớp:</span> 
-                    <strong style="font-size: 1.3rem; color: var(--primary-color);">${studentClass}</strong>
+                <div style="margin-bottom: 32px; padding: 16px 20px; background: rgba(87,70,227,0.08); border-radius: 12px; display: inline-block; border: 1px dashed var(--primary-color); text-align: left; line-height: 1.8;">
+                    <div><span style="color: var(--text-muted);">👤 Học viên:</span> <strong style="color: var(--primary-color);">${studentName}</strong></div>
+                    <div><span style="color: var(--text-muted);">🏫 Lớp:</span> <strong style="color: var(--primary-color);">${studentClass}</strong></div>
+                    <div><span style="color: var(--text-muted);">🕒 Thời gian nộp:</span> <strong>${submittedAt}</strong></div>
+                    <div><span style="color: var(--text-muted);">⏱️ Thời gian làm bài:</span> <strong style="color: ${durInfo.elapsedSec < 15 ? '#dc2626' : '#4338ca'};">${durInfo.formatted}</strong></div>
                 </div>
                 <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
                     <button class="btn-primary" onclick="renderStructuresDetail('practice')" style="background: var(--text-main); font-size: 1.15rem; padding: 12px 24px; border-radius: 30px; border: none; cursor: pointer;">LÀM LẠI LẦN NỮA 🔄</button>
@@ -3294,10 +3298,14 @@ window.submitAllAnswers = function() {
     // Show result card
     const studentName = localStorage.getItem('studentName') || 'Khách';
     const studentClass = localStorage.getItem('studentClass') || 'N/A';
+    const durInfo = window._vstepExerciseTimer ? window._vstepExerciseTimer.consume() : { elapsedSec: 0, formatted: '0 giây' };
+    const nowTime = new Date();
+    const pad2 = n => String(n).padStart(2, '0');
+    const submittedAt = `${pad2(nowTime.getHours())}:${pad2(nowTime.getMinutes())}:${pad2(nowTime.getSeconds())} — ${pad2(nowTime.getDate())}/${pad2(nowTime.getMonth() + 1)}/${nowTime.getFullYear()}`;
     
     // Auto-submit to Google Form
     const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLScY0_ztBzodV_N-vTLXVtUO62FSVjBkMRZ54Si69FZN8NS70g/formResponse';
-    const entryData = `${studentName} - Lớp: ${studentClass} - Kết quả: ${totalCorrect}/10`;
+    const entryData = `${studentName} - Lớp: ${studentClass} - Kết quả: ${totalCorrect}/10 - Thời gian: ${durInfo.formatted}`;
     
     const formData = new URLSearchParams();
     formData.append('entry.388968236', entryData);
@@ -3321,11 +3329,11 @@ window.submitAllAnswers = function() {
                     <span style="font-size: 1.2rem; color: var(--text-main);">KẾT QUẢ TỔNG KẾT</span><br>
                     <strong style="font-size: 2.5rem; color: ${totalCorrect >= 8 ? 'var(--success)' : 'var(--danger)'};">${totalCorrect}/10</strong>
                 </div>
-                <div style="margin-bottom: 32px; padding: 16px; background: rgba(87,70,227,0.1); border-radius: 12px; display: inline-block; border: 1px dashed var(--primary-color);">
-                    <span style="font-size: 1.1rem; color: var(--text-muted);">Học viên:</span> 
-                    <strong style="font-size: 1.3rem; color: var(--primary-color);">${studentName}</strong><br>
-                    <span style="font-size: 1.1rem; color: var(--text-muted);">Lớp:</span> 
-                    <strong style="font-size: 1.3rem; color: var(--primary-color);">${studentClass}</strong>
+                <div style="margin-bottom: 32px; padding: 16px 20px; background: rgba(87,70,227,0.08); border-radius: 12px; display: inline-block; border: 1px dashed var(--primary-color); text-align: left; line-height: 1.8;">
+                    <div><span style="color: var(--text-muted);">👤 Học viên:</span> <strong style="color: var(--primary-color);">${studentName}</strong></div>
+                    <div><span style="color: var(--text-muted);">🏫 Lớp:</span> <strong style="color: var(--primary-color);">${studentClass}</strong></div>
+                    <div><span style="color: var(--text-muted);">🕒 Thời gian nộp:</span> <strong>${submittedAt}</strong></div>
+                    <div><span style="color: var(--text-muted);">⏱️ Thời gian làm bài:</span> <strong style="color: ${durInfo.elapsedSec < 15 ? '#dc2626' : '#4338ca'};">${durInfo.formatted}</strong></div>
                 </div>
                 <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
                     <button class="btn-primary" onclick="renderComponentsDetail('practice')" style="background: var(--text-main); font-size: 1.15rem; padding: 12px 24px; border-radius: 30px; border: none; cursor: pointer;">LÀM LẠI LẦN NỮA 🔄</button>
@@ -5706,12 +5714,110 @@ window.checkNounsDragDrop = function() {
 }
 
 
+// Theo dõi thời gian làm bài thực tế theo từng bài tập (từ thao tác đầu tiên đến lúc bấm Nộp bài)
+window._vstepExerciseTimer = (function() {
+    const SUBMIT_BTN_SEL = 'button[onclick*="submit"], button[onclick*="checkVerbsTenseExercise"], button[onclick*="checkPrepositionsTopicExercise"], button[onclick*="checkPronounsLetter"], button[onclick*="checkPronounsParagraph"], button[onclick*="checkVerbsParagraph"]';
+    const FIELD_SEL = 'input, textarea, select, .quiz-item, .option-btn, .drag-word, .practice-card, [onclick*="select"], [onclick*="Answer"], [onclick*="checkAdverbs"], [onclick*="checkPronouns"], [onclick*="checkVerbs"]';
+    const starts = new WeakMap();
+    let lastRenderAt = Date.now();
+    let lastCompletedAt = 0;
+    let activeSubmitBlock = null;
+    let activeSubmitAt = 0;
+
+    function findBlock(el) {
+        const root = document.getElementById('content-wrapper');
+        if (!root || !el || !root.contains(el)) return root;
+        let cur = el.nodeType === 1 ? el : el.parentElement;
+        while (cur && cur !== root) {
+            if (cur.querySelectorAll(SUBMIT_BTN_SEL).length === 1 && cur.querySelector(FIELD_SEL)) {
+                return cur;
+            }
+            cur = cur.parentElement;
+        }
+        return root;
+    }
+
+    function markStart(el) {
+        const block = findBlock(el);
+        if (block && !starts.has(block)) {
+            starts.set(block, Date.now());
+        }
+    }
+
+    function format(sec) {
+        const s = Math.max(0, Math.round(sec || 0));
+        const pad2 = n => String(n).padStart(2, '0');
+        if (s < 60) return `${s} giây`;
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const rem = s % 60;
+        if (h > 0) return `${h} giờ ${pad2(m)} phút ${pad2(rem)} giây`;
+        return `${m} phút ${pad2(rem)} giây`;
+    }
+
+    function init() {
+        const root = document.getElementById('content-wrapper');
+        if (root && typeof MutationObserver !== 'undefined') {
+            new MutationObserver(() => {
+                lastRenderAt = Date.now();
+                activeSubmitBlock = null;
+                activeSubmitAt = 0;
+            }).observe(root, { childList: true });
+        }
+
+        document.addEventListener('input', e => markStart(e.target), true);
+        document.addEventListener('change', e => markStart(e.target), true);
+        document.addEventListener('drop', e => markStart(e.target), true);
+        document.addEventListener('click', e => {
+            const target = e.target && e.target.closest ? e.target.closest('button, .option-btn, .drag-word') : null;
+            if (!target) return;
+            const rootEl = document.getElementById('content-wrapper');
+            if (!rootEl || !rootEl.contains(target)) return;
+            if (target.matches(SUBMIT_BTN_SEL)) {
+                activeSubmitBlock = findBlock(target);
+                activeSubmitAt = Date.now();
+                return;
+            }
+            if (target.classList.contains('tab-pill')) return;
+            const txt = (target.textContent || '').trim().toLowerCase();
+            if (/xem gợi ý|ẩn gợi ý|infographic|quay lại|kiểm tra|làm lại/.test(txt)) return;
+            markStart(target);
+        }, true);
+    }
+
+    if (typeof document !== 'undefined') {
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
+    }
+
+    return {
+        format,
+        consume: function() {
+            const now = Date.now();
+            const block = activeSubmitBlock || document.getElementById('content-wrapper');
+            // Dùng thời điểm bấm Nộp bài (tránh cộng thêm vài giây chờ AI chấm) nếu vừa bấm trong 45s
+            const endTs = (activeSubmitAt && (now - activeSubmitAt) < 45000) ? activeSubmitAt : now;
+            const startTs = (block && starts.has(block))
+                ? starts.get(block)
+                : Math.max(lastRenderAt, lastCompletedAt);
+            const elapsedSec = Math.max(0, Math.round((endTs - startTs) / 1000));
+            if (block) starts.delete(block);
+            lastCompletedAt = now;
+            activeSubmitBlock = null;
+            activeSubmitAt = 0;
+            return { elapsedSec, formatted: format(elapsedSec) };
+        }
+    };
+})();
+
 window.showExerciseResult = function(score, total, title) {
     const studentName = localStorage.getItem('studentName') || 'Học viên';
     const studentClass = localStorage.getItem('studentClass') || 'Chưa nhập lớp';
     const now = new Date();
     const pad2 = n => String(n).padStart(2, '0');
     const submittedAt = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())} — ${pad2(now.getDate())}/${pad2(now.getMonth() + 1)}/${now.getFullYear()}`;
+    const durInfo = window._vstepExerciseTimer ? window._vstepExerciseTimer.consume() : { elapsedSec: 0, formatted: '0 giây' };
+    const isRushed = total >= 5 && durInfo.elapsedSec < 15;
 
     let resultModal = document.getElementById('exercise-result-modal');
     if (!resultModal) {
@@ -5769,9 +5875,13 @@ window.showExerciseResult = function(score, total, title) {
                         <span style="color: #64748b; font-weight: 600;">🏫 Lớp:</span>
                         <span style="color: #4338ca; font-weight: 800; text-align: right;">${studentClass}</span>
                     </div>
-                    <div style="display: flex; justify-content: space-between; gap: 12px;">
+                    <div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 6px;">
                         <span style="color: #64748b; font-weight: 600;">🕒 Thời gian nộp:</span>
                         <span style="color: #334155; font-weight: 700; text-align: right;">${submittedAt}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+                        <span style="color: #64748b; font-weight: 600;">⏱️ Thời gian làm bài:</span>
+                        <span style="color: ${isRushed ? '#dc2626' : '#4338ca'}; background: ${isRushed ? '#fef2f2' : '#eef2ff'}; padding: 2px 10px; border-radius: 8px; font-weight: 800; text-align: right;">${durInfo.formatted}</span>
                     </div>
                 </div>
 
@@ -5808,7 +5918,7 @@ window.showExerciseResult = function(score, total, title) {
                 skillType: 'WRITING - BASIC',
                 topic: cleanTitle,
                 result: `${score}/${total} (${pct}%)`,
-                workText: `Hoàn thành bài tập: ${cleanTitle}\nKết quả: ${score}/${total} câu đúng (${pct}%)\nĐánh giá: ${message}`
+                workText: `Hoàn thành bài tập: ${cleanTitle}\nKết quả: ${score}/${total} câu đúng (${pct}%)\nThời gian làm bài: ${durInfo.formatted}\nĐánh giá: ${message}`
             });
         }
     } catch (_) {}
