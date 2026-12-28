@@ -4941,9 +4941,6 @@ window.renderNounsDetail = function(activeTab = 'theory') {
                         </div>
 
                         <div id="nounsexp_${idx}" style="display: none; margin-top: 16px; padding: 12px 16px; border-radius: 8px; font-size: 1.05rem;"></div>
-                        <div style="margin-top: 16px;">
-                            <button onclick="checkNounsSingleAnswer(${idx})" style="padding: 8px 20px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -5176,7 +5173,6 @@ window.renderNounsDetail = function(activeTab = 'theory') {
                                 </div>
                                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                                     <input type="text" id="noun_trans_book3_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.nounsAnswersBook3[${idx}] = this.value; document.getElementById('transexp_book3_${idx}').style.display='none'; window.saveProgress(true);" value="${window.nounsAnswersBook3[idx] || ''}">
-                                    <button onclick="checkNounsTranslation('book3', ${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                                 </div>
                                 <div style="padding-left: 44px;">
                                     <div id="transexp_book3_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
@@ -5431,7 +5427,6 @@ window.renderNounsDetail = function(activeTab = 'theory') {
                                 </div>
                                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                                     <input type="text" id="noun_trans_extra2_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.nounsAnswersExtra2[${idx}] = this.value; document.getElementById('transexp_extra2_${idx}').style.display='none'; window.saveProgress(true);" value="${window.nounsAnswersExtra2[idx] || ''}">
-                                    <button onclick="checkNounsTranslation('extra2', ${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                                 </div>
                                 <div style="padding-left: 44px;">
                                     <div id="transexp_extra2_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
@@ -5472,9 +5467,6 @@ window.renderNounsDetail = function(activeTab = 'theory') {
                                     onfocus="this.style.borderColor='var(--primary-color)'; this.style.boxShadow='0 0 0 3px var(--primary-light)'"
                                     onblur="this.style.borderColor='#cbd5e1'; this.style.boxShadow='none'">
                                 <div id="transexp_extra3_${idx}" style="display: none; margin-top: 12px; padding: 12px; border-radius: 8px; font-size: 1.05rem;"></div>
-                                <div style="text-align: right; margin-top: 12px;">
-                                    <button onclick="window.checkNounsTranslation('extra3', ${idx})" style="padding: 8px 24px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
-                                </div>
                             </div>
                         `).join('')}
                     </div>
@@ -6660,7 +6652,6 @@ window.renderPronounsDetail = function(activeTab = 'theory') {
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                     <input type="text" id="pro_extra2_input_${idx}" placeholder="Nhập từ chỉ định..." value="${window.pronounsAnswersExtra2[idx] || ''}" style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; width: 100%; box-sizing: border-box;" oninput="window.pronounsAnswersExtra2[${idx}] = this.value; document.getElementById('proexp_extra2_${idx}').style.display='none'; window.saveProgress(true);">
-                    <button onclick="window.checkPronounsExtra2(${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; align-self: flex-start;">Kiểm tra</button>
                 </div>
                 <div id="proexp_extra2_${idx}" style="display: none; margin-top: 12px; margin-left: 44px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
             </div>
@@ -7286,7 +7277,6 @@ window.renderVerbsDetail = function(activeTab = 'theory') {
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                     <input type="text" id="verb_trans_book4_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.verbsAnswersBook4[${idx}] = this.value; document.getElementById('verbexp_book4_${idx}').style.display='none'; window.saveProgress(true);" value="${window.verbsAnswersBook4[idx] || ''}">
-                    <button onclick="checkVerbsBook(4, ${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                 </div>
                 <div style="padding-left: 44px;">
                     <div id="verbexp_book4_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
@@ -7307,7 +7297,6 @@ window.renderVerbsDetail = function(activeTab = 'theory') {
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                     <input type="text" id="verb_trans1_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.verbsAnswersBook1[${idx}] = this.value; document.getElementById('verbexp_book1_${idx}').style.display='none'; window.saveProgress(true);" value="${window.verbsAnswersBook1[idx] || ''}">
-                    <button onclick="checkVerbsBook(1, ${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                 </div>
                 <div style="padding-left: 44px;">
                     <div id="verbexp_book1_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
@@ -7328,7 +7317,6 @@ window.renderVerbsDetail = function(activeTab = 'theory') {
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                     <input type="text" id="verb_trans2_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.verbsAnswersBook2[${idx}] = this.value; document.getElementById('verbexp_book2_${idx}').style.display='none'; window.saveProgress(true);" value="${window.verbsAnswersBook2[idx] || ''}">
-                    <button onclick="checkVerbsBook(2, ${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                 </div>
                 <div style="padding-left: 44px;">
                     <div id="verbexp_book2_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
@@ -7349,7 +7337,6 @@ window.renderVerbsDetail = function(activeTab = 'theory') {
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                     <input type="text" id="verb_trans3_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.verbsAnswersBook3[${idx}] = this.value; document.getElementById('verbexp_book3_${idx}').style.display='none'; window.saveProgress(true);" value="${window.verbsAnswersBook3[idx] || ''}">
-                    <button onclick="checkVerbsBook(3, ${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                 </div>
                 <div style="padding-left: 44px;">
                     <div id="verbexp_book3_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
@@ -7394,7 +7381,6 @@ window.renderVerbsDetail = function(activeTab = 'theory') {
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                     <input type="text" id="verb_trans_extra3_${idx}" placeholder="Nhập bản dịch tiếng Anh (nhớ có dấu chấm ở cuối câu)..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.verbsAnswersExtra3[${idx}] = this.value; document.getElementById('verbexp_extra3_${idx}').style.display='none'; window.saveProgress(true);" value="${window.verbsAnswersExtra3[idx] || ''}">
-                    <button onclick="checkVerbsExtra3(${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                 </div>
                 <div style="padding-left: 44px;">
                     <div id="verbexp_extra3_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
@@ -9343,7 +9329,6 @@ window.renderAdjectivesDetail = function(activeTab = 'theory') {
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                     <input type="text" id="adj_book1_${idx}" placeholder="Nhập cụm danh từ tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.adjectivesAnswersBook1[${idx}] = this.value; document.getElementById('adjexp_book1_${idx}').style.display='none'; window.saveProgress(true);" value="${window.adjectivesAnswersBook1[idx] || ''}">
-                    <button onclick="window.checkAdjectivesBook1(${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                 </div>
                 <div id="adjexp_book1_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
             </div>
@@ -9357,7 +9342,6 @@ window.renderAdjectivesDetail = function(activeTab = 'theory') {
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                     <input type="text" id="adj_book2_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.adjectivesAnswersBook2[${idx}] = this.value; document.getElementById('adjexp_book2_${idx}').style.display='none'; window.saveProgress(true);" value="${window.adjectivesAnswersBook2[idx] || ''}">
-                    <button onclick="window.checkAdjectivesBook2(${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                 </div>
                 <div id="adjexp_book2_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
             </div>
@@ -9511,7 +9495,6 @@ window.renderAdjectivesDetail = function(activeTab = 'theory') {
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                     <input type="text" id="adj_extra2_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.adjectivesAnswersExtra2[${idx}] = this.value; document.getElementById('adjexp_extra2_${idx}').style.display='none'; window.saveProgress(true);" value="${window.adjectivesAnswersExtra2[idx] || ''}">
-                    <button onclick="window.checkAdjectivesExtra2(${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                 </div>
                 <div id="adjexp_extra2_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
             </div>
@@ -10149,7 +10132,6 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                     <input type="text" id="prep_book1_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.prepositionsAnswers1[${idx}] = this.value; document.getElementById('prepexp1_${idx}').style.display='none'; window.saveProgress(true);" value="${window.prepositionsAnswers1[idx] || ''}">
-                    <button onclick="window.checkPrepositions1(${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                 </div>
                 <div style="padding-left: 44px;">
                     <div id="prepexp1_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
@@ -10169,7 +10151,6 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                     <input type="text" id="prep_book2_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.prepositionsAnswers2[${idx}] = this.value; document.getElementById('prepexp2_${idx}').style.display='none'; window.saveProgress(true);" value="${window.prepositionsAnswers2[idx] || ''}">
-                    <button onclick="window.checkPrepositions2(${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                 </div>
                 <div style="padding-left: 44px;">
                     <div id="prepexp2_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
@@ -10226,7 +10207,6 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px;">
                     <input type="text" id="prep_extra2_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.prepositionsAnswersExtra2[${idx}] = this.value; document.getElementById('prepexp_extra2_${idx}').style.display='none'; window.saveProgress(true);" value="${window.prepositionsAnswersExtra2[idx] || ''}">
-                    <button onclick="window.checkPrepositionsExtra2(${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                 </div>
                 <div id="prepexp_extra2_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
             </div>
@@ -10244,7 +10224,6 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px;">
                     <input type="text" id="prep_extra3_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.prepositionsAnswersExtra3[${idx}] = this.value; document.getElementById('prepexp_extra3_${idx}').style.display='none'; window.saveProgress(true);" value="${window.prepositionsAnswersExtra3[idx] || ''}">
-                    <button onclick="window.checkPrepositionsExtra3(${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                 </div>
                 <div id="prepexp_extra3_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
             </div>
@@ -11021,7 +11000,6 @@ window.renderAdverbsDetail = function(activeTab = 'theory') {
                            onfocus="this.style.borderColor='var(--primary-color)'"
                            onblur="this.style.borderColor='var(--border-color)'" oninput="window.adverbsAnswersBook1[${idx}] = this.value; window.saveProgress(true);"
                            onkeypress="if(event.key === 'Enter') window.checkAdverbsBook1(${idx})">
-                    <button onclick="window.checkAdverbsBook1(${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                     <div id="advexp_book1_${idx}" style="display: none; padding: 12px; border-radius: 8px; font-size: 1.05rem; margin-top: 8px;"></div>
                 </div>
             </div>
@@ -11069,7 +11047,6 @@ window.renderAdverbsDetail = function(activeTab = 'theory') {
                            onfocus="this.style.borderColor='var(--primary-color)'"
                            onblur="this.style.borderColor='var(--border-color)'" oninput="window.adverbsAnswersBook3[${idx}] = this.value; window.saveProgress(true);"
                            onkeypress="if(event.key === 'Enter') window.checkAdverbsBook3(${idx})">
-                    <button onclick="window.checkAdverbsBook3(${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                     <div id="advexp_book3_${idx}" style="display: none; padding: 12px; border-radius: 8px; font-size: 1.05rem; margin-top: 8px;"></div>
                 </div>
             </div>
@@ -11089,7 +11066,6 @@ window.renderAdverbsDetail = function(activeTab = 'theory') {
                            onfocus="this.style.borderColor='var(--primary-color)'"
                            onblur="this.style.borderColor='var(--border-color)'" oninput="window.adverbsAnswersBook4[${idx}] = this.value; window.saveProgress(true);"
                            onkeypress="if(event.key === 'Enter') window.checkAdverbsBook4(${idx})">
-                    <button onclick="window.checkAdverbsBook4(${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                     <div id="advexp_book4_${idx}" style="display: none; padding: 12px; border-radius: 8px; font-size: 1.05rem; margin-top: 8px;"></div>
                 </div>
             </div>
@@ -11346,7 +11322,6 @@ window.renderAdverbsDetail = function(activeTab = 'theory') {
                            onfocus="this.style.borderColor='var(--primary-color)'"
                            onblur="this.style.borderColor='var(--border-color)'" oninput="window.adverbsAnswersExtra2[${idx}] = this.value; window.saveProgress(true);"
                            onkeypress="if(event.key === 'Enter') window.checkAdverbsExtra2(${idx})">
-                    <button onclick="window.checkAdverbsExtra2(${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                     <div id="advexp_extra2_${idx}" style="display: none; padding: 12px; border-radius: 8px; font-size: 1.05rem; margin-top: 8px;"></div>
                 </div>
             </div>
@@ -12220,7 +12195,6 @@ window.renderConjunctionsDetail = function(activeTab = 'theory') {
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                     <input type="text" id="conj_trans_book1_${idx}" placeholder="Nhập bản dịch tiếng Anh (nhớ có dấu chấm ở cuối câu)..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.conjunctionsAnswersBook1[${idx}] = this.value; document.getElementById('conjexp_book1_${idx}').style.display='none'; window.saveProgress(true);" value="${window.conjunctionsAnswersBook1[idx] || ''}">
-                    <button onclick="checkConjunctionsBook(1, ${idx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                 </div>
                 <div style="padding-left: 44px;">
                     <div id="conjexp_book1_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
@@ -12254,7 +12228,6 @@ window.renderConjunctionsDetail = function(activeTab = 'theory') {
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                     <input type="text" id="conj_trans_book2_${idx}" placeholder="Nhập vế câu còn lại bằng tiếng Anh (hoặc cả câu)..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='#db2777'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.conjunctionsAnswersBook2[${idx}] = this.value; document.getElementById('conjexp_book2_${idx}').style.display='none'; window.saveProgress(true);" value="${window.conjunctionsAnswersBook2[idx] || ''}">
-                    <button onclick="checkConjunctionsBook(2, ${idx})" style="padding: 8px 16px; background: white; color: #db2777; border: 2px solid #db2777; border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='#db2777'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='#db2777'">Kiểm tra</button>
                 </div>
                 <div style="padding-left: 44px;">
                     <div id="conjexp_book2_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
@@ -12275,7 +12248,6 @@ window.renderConjunctionsDetail = function(activeTab = 'theory') {
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                     <textarea id="conj_trans_book3_${idx}" rows="2" placeholder="Nối 2 câu bằng từ/cụm từ liên kết phù hợp (ví dụ: In addition, / However, / Therefore,)..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box; font-family: inherit;" onfocus="this.style.borderColor='#4f46e5'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.conjunctionsAnswersBook3[${idx}] = this.value; document.getElementById('conjexp_book3_${idx}').style.display='none'; window.saveProgress(true);">${window.conjunctionsAnswersBook3[idx] || ''}</textarea>
-                    <button onclick="checkConjunctionsBook(3, ${idx})" style="padding: 8px 16px; background: white; color: #4f46e5; border: 2px solid #4f46e5; border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='#4f46e5'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='#4f46e5'">Kiểm tra</button>
                 </div>
                 <div style="padding-left: 44px;">
                     <div id="conjexp_book3_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
@@ -12358,7 +12330,6 @@ window.renderConjunctionsDetail = function(activeTab = 'theory') {
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                     <input type="text" id="conj_trans_extra2_${idx}" placeholder="Nhập câu tiếng Anh hoàn chỉnh (nhớ có dấu chấm ở cuối câu)..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='#166534'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.conjunctionsAnswersExtra2[${idx}] = this.value; document.getElementById('conjexp_extra2_${idx}').style.display='none'; window.saveProgress(true);" value="${window.conjunctionsAnswersExtra2[idx] || ''}">
-                    <button onclick="checkConjunctionsExtra2(${idx})" style="padding: 8px 16px; background: white; color: #166534; border: 2px solid #166534; border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='#166534'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='#166534'">Kiểm tra</button>
                 </div>
                 <div style="padding-left: 44px;">
                     <div id="conjexp_extra2_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>

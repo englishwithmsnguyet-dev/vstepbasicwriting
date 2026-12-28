@@ -2819,7 +2819,6 @@ window.renderSelfPracticeView = function() {
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                         <input type="text" id="self_trans_input_${qIdx}" placeholder="Nhập bản dịch tiếng Anh (nhớ có dấu chấm cuối câu)..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.saveSelfTransInput('${currentSelfTopicId}', ${currentSelfExerciseIdx}, ${qIdx}, this.value)" value="${userVal}">
-                        <button onclick="window.checkSelfTransSingle(${qIdx})" style="padding: 8px 16px; background: white; color: var(--primary-color); border: 2px solid var(--primary-color); border-radius: 20px; font-weight: bold; cursor: pointer; transition: all 0.2s; align-self: flex-start;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='var(--primary-color)'">Kiểm tra</button>
                     </div>
                     <div style="padding-left: 44px;">
                         <div id="self_exp_${qIdx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
