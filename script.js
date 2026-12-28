@@ -9851,29 +9851,29 @@ const prepositionsTheoryData = [
     }
 ];
 const prepositionsPracticeBook1 = [
-    { q: "trong suốt kỳ nghỉ hè", a: ["during the summer holiday", "during the summer vacation", "during summer holiday", "during summer vacation"] },
-    { q: "vào cuối tuần", a: ["on the weekend", "at the weekend", "on weekends", "at weekends"] },
-    { q: "vào sáng thứ Hai tuần tới", a: ["on Monday morning next week", "next Monday morning", "on the morning of next Monday"] },
-    { q: "vào buổi chiều", a: ["in the afternoon", "in the afternoons"] },
-    { q: "vào dịp Tết Nguyên Đán", a: ["on Lunar New Year", "on Tet holiday", "at Tet", "on Tet"] },
-    { q: "vào ngày 15 tháng 8 Âm Lịch", a: ["on the 15th of August on the Lunar calendar", "on August 15th on the Lunar calendar", "on the 15th of August (lunar)", "on August 15th (lunar)"] },
-    { q: "trước kỳ thi VSTEP", a: ["before the VSTEP exam", "prior to the VSTEP exam"] },
-    { q: "trong vòng hai năm", a: ["for two years", "within two years", "in two years"] },
-    { q: "kể từ năm ngoái", a: ["since last year"] },
-    { q: "sau giờ làm việc", a: ["after working hours", "after work"] }
+    { q: "trong suốt kỳ nghỉ hè", a: ["during the summer holiday", "during the summer vacation", "during summer holiday", "during summer vacation"], hint: "• <b>Từ vựng:</b> summer holiday / summer vacation <i>(kỳ nghỉ hè)</i><br>• <b>Gợi ý:</b> dùng giới từ <b>during</b> (+ khoảng/sự kiện)" },
+    { q: "vào cuối tuần", a: ["on the weekend", "at the weekend", "on weekends", "at weekends"], hint: "• <b>Từ vựng:</b> the weekend / weekends <i>(cuối tuần)</i><br>• <b>Gợi ý:</b> dùng <b>on</b> (Anh–Mỹ) hoặc <b>at</b> (Anh–Anh)" },
+    { q: "vào sáng thứ Hai tuần tới", a: ["on Monday morning next week", "next Monday morning", "on the morning of next Monday"], hint: "• <b>Từ vựng:</b> Monday morning <i>(sáng thứ Hai)</i>, next week <i>(tuần tới)</i><br>• <b>Gợi ý:</b> buổi của ngày cụ thể dùng <b>on</b> (hoặc <b>next Monday morning</b> không cần giới từ)" },
+    { q: "vào buổi chiều", a: ["in the afternoon", "in the afternoons"], hint: "• <b>Từ vựng:</b> the afternoon <i>(buổi chiều)</i><br>• <b>Gợi ý:</b> các buổi trong ngày dùng <b>in</b>" },
+    { q: "vào dịp Tết Nguyên Đán", a: ["on Lunar New Year", "on Tet holiday", "at Tet", "on Tet"], hint: "• <b>Từ vựng:</b> Lunar New Year / Tet holiday <i>(Tết Nguyên Đán)</i><br>• <b>Gợi ý:</b> dịp lễ dùng <b>on</b> (hoặc <b>at Tet</b>)" },
+    { q: "vào ngày 15 tháng 8 Âm Lịch", a: ["on the 15th of August on the Lunar calendar", "on August 15th on the Lunar calendar", "on the 15th of August (lunar)", "on August 15th (lunar)"], hint: "• <b>Từ vựng:</b> the 15th of August / August 15th, on the Lunar calendar <i>(Âm Lịch)</i><br>• <b>Gợi ý:</b> ngày cụ thể dùng <b>on</b>" },
+    { q: "trước kỳ thi VSTEP", a: ["before the VSTEP exam", "prior to the VSTEP exam"], hint: "• <b>Từ vựng:</b> the VSTEP exam <i>(kỳ thi VSTEP)</i><br>• <b>Gợi ý:</b> \"trước\" dùng <b>before</b> (hoặc <b>prior to</b>)" },
+    { q: "trong vòng hai năm", a: ["for two years", "within two years", "in two years"], hint: "• <b>Từ vựng:</b> two years <i>(hai năm)</i><br>• <b>Gợi ý:</b> khoảng thời gian dùng <b>for</b> hoặc <b>within</b>" },
+    { q: "kể từ năm ngoái", a: ["since last year"], hint: "• <b>Từ vựng:</b> last year <i>(năm ngoái)</i><br>• <b>Gợi ý:</b> mốc thời gian bắt đầu dùng <b>since</b>" },
+    { q: "sau giờ làm việc", a: ["after working hours", "after work"], hint: "• <b>Từ vựng:</b> work / working hours <i>(giờ làm việc)</i><br>• <b>Gợi ý:</b> \"sau\" dùng <b>after</b>" }
 ];
 
 const prepositionsPracticeBook2 = [
-    { q: "tại một nhà sách gần trường đại học", a: ["at a bookstore near the university", "at a bookshop near the university", "at a bookstore near the college"] },
-    { q: "trên Facebook", a: ["on Facebook"] },
-    { q: "trên một con đường đông đúc", a: ["on a busy street", "on a crowded street"] },
-    { q: "trong nhà tôi", a: ["in my house", "in my home", "at my house"] },
-    { q: "ở đất nước của tôi", a: ["in my country"] },
-    { q: "tại một siêu thị lớn trong trung tâm thành phố", a: ["at a big supermarket in the city center", "at a large supermarket in the city center", "at a big supermarket in the centre of the city"] },
-    { q: "tại thành phố Cần Thơ", a: ["in Can Tho city", "in Can Tho"] },
-    { q: "gần thư viện trường", a: ["near the school library", "near the university library", "close to the school library"] },
-    { q: "trên màn hình điện thoại", a: ["on the phone screen", "on the smartphone screen", "on my phone screen"] },
-    { q: "trong khuôn viên trường", a: ["on campus", "on the school campus", "on the university campus"] }
+    { q: "tại một nhà sách gần trường đại học", a: ["at a bookstore near the university", "at a bookshop near the university", "at a bookstore near the college"], hint: "• <b>Từ vựng:</b> a bookstore / bookshop <i>(nhà sách)</i>, the university / college <i>(trường đại học)</i><br>• <b>Gợi ý:</b> địa điểm cụ thể dùng <b>at</b>; \"gần\" dùng <b>near</b>" },
+    { q: "trên Facebook", a: ["on Facebook"], hint: "• <b>Từ vựng:</b> Facebook<br>• <b>Gợi ý:</b> nền tảng mạng xã hội dùng <b>on</b>" },
+    { q: "trên một con đường đông đúc", a: ["on a busy street", "on a crowded street"], hint: "• <b>Từ vựng:</b> a busy / crowded street <i>(con đường đông đúc)</i><br>• <b>Gợi ý:</b> con đường dùng <b>on</b>" },
+    { q: "trong nhà tôi", a: ["in my house", "in my home", "at my house"], hint: "• <b>Từ vựng:</b> my house / my home <i>(nhà tôi)</i><br>• <b>Gợi ý:</b> bên trong không gian dùng <b>in</b> (hoặc tại nhà: <b>at</b>)" },
+    { q: "ở đất nước của tôi", a: ["in my country"], hint: "• <b>Từ vựng:</b> my country <i>(đất nước của tôi)</i><br>• <b>Gợi ý:</b> quốc gia / không gian lớn dùng <b>in</b>" },
+    { q: "tại một siêu thị lớn trong trung tâm thành phố", a: ["at a big supermarket in the city center", "at a large supermarket in the city center", "at a big supermarket in the centre of the city"], hint: "• <b>Từ vựng:</b> a big / large supermarket <i>(siêu thị lớn)</i>, the city center <i>(trung tâm thành phố)</i><br>• <b>Gợi ý:</b> địa điểm cụ thể dùng <b>at</b>; trong khu vực dùng <b>in</b>" },
+    { q: "tại thành phố Cần Thơ", a: ["in Can Tho city", "in Can Tho"], hint: "• <b>Từ vựng:</b> Can Tho city / Can Tho<br>• <b>Gợi ý:</b> thành phố dùng <b>in</b>" },
+    { q: "gần thư viện trường", a: ["near the school library", "near the university library", "close to the school library"], hint: "• <b>Từ vựng:</b> the school library / university library <i>(thư viện trường)</i><br>• <b>Gợi ý:</b> \"gần\" dùng <b>near</b> hoặc <b>close to</b>" },
+    { q: "trên màn hình điện thoại", a: ["on the phone screen", "on the smartphone screen", "on my phone screen"], hint: "• <b>Từ vựng:</b> the phone screen / smartphone screen <i>(màn hình điện thoại)</i><br>• <b>Gợi ý:</b> trên bề mặt màn hình dùng <b>on</b>" },
+    { q: "trong khuôn viên trường", a: ["on campus", "on the school campus", "on the university campus"], hint: "• <b>Từ vựng:</b> campus / the school campus <i>(khuôn viên trường)</i><br>• <b>Gợi ý:</b> cụm cố định dùng <b>on</b>" }
 ];
 
 const prepositionsPracticeExtra1 = [
@@ -9890,19 +9890,19 @@ const prepositionsPracticeExtra1 = [
 ];
 
 const prepositionsPracticeExtra2 = [
-    { q: "Tôi thường thức dậy lúc 6 giờ sáng vào các ngày trong tuần.", a: ["I usually wake up at 6 a.m. on weekdays.", "I usually get up at 6 a.m. on weekdays.", "I often wake up at 6 a.m. on weekdays."] },
-    { q: "Chị gái tôi có hứng thú với việc học nhiếp ảnh.", a: ["My sister is very interested in learning photography.", "My sister is interested in learning photography."] },
-    { q: "Chúng tôi đã làm việc tại công ty này từ năm 2018.", a: ["We have worked at this company since 2018.", "We have been working at this company since 2018.", "We have worked in this company since 2018."] },
-    { q: "Thành phố này nổi tiếng với những bãi biển đẹp.", a: ["This city is famous for its beautiful beaches.", "This city is famous for beautiful beaches."] },
-    { q: "Tôi không thể tập trung vào bài tập về nhà vì tiếng ồn.", a: ["I cannot focus on my homework because of the noise.", "I cannot concentrate on my homework because of the noise."] }
+    { q: "Tôi thường thức dậy lúc 6 giờ sáng vào các ngày trong tuần.", a: ["I usually wake up at 6 a.m. on weekdays.", "I usually get up at 6 a.m. on weekdays.", "I often wake up at 6 a.m. on weekdays."], hint: "• <b>wake up / get up</b>: <i>thức dậy</i><br>• <b>at 6 a.m.</b>: <i>lúc 6 giờ sáng</i><br>• <b>on weekdays</b>: <i>vào các ngày trong tuần</i>" },
+    { q: "Chị gái tôi có hứng thú với việc học nhiếp ảnh.", a: ["My sister is very interested in learning photography.", "My sister is interested in learning photography."], hint: "• <b>be interested in + V-ing</b>: <i>có hứng thú với</i><br>• <b>learning photography</b>: <i>việc học nhiếp ảnh</i>" },
+    { q: "Chúng tôi đã làm việc tại công ty này từ năm 2018.", a: ["We have worked at this company since 2018.", "We have been working at this company since 2018.", "We have worked in this company since 2018."], hint: "• <b>work at / in this company</b>: <i>làm việc tại công ty này</i><br>• <b>since 2018</b>: <i>từ năm 2018 (dùng Hiện tại hoàn thành: have worked / have been working)</i>" },
+    { q: "Thành phố này nổi tiếng với những bãi biển đẹp.", a: ["This city is famous for its beautiful beaches.", "This city is famous for beautiful beaches."], hint: "• <b>be famous for</b>: <i>nổi tiếng với / vì</i><br>• <b>beautiful beaches</b>: <i>những bãi biển đẹp</i>" },
+    { q: "Tôi không thể tập trung vào bài tập về nhà vì tiếng ồn.", a: ["I cannot focus on my homework because of the noise.", "I cannot concentrate on my homework because of the noise."], hint: "• <b>focus on / concentrate on</b>: <i>tập trung vào</i><br>• <b>because of the noise</b>: <i>vì tiếng ồn</i>" }
 ];
 
 const prepositionsPracticeExtra3 = [
-    { q: "Bố mẹ tôi đang chờ tôi ở nhà ga xe lửa.", a: ["My parents are waiting for me at the train station.", "My parents are waiting for me at the railway station."] },
-    { q: "Bạn nên chịu trách nhiệm cho hành động của mình.", a: ["You should be responsible for your actions.", "You should take responsibility for your actions."] },
-    { q: "Cô ấy sinh ra ở Hà Nội vào tháng 10 năm 1999.", a: ["She was born in Hanoi in October 1999.", "She was born in Hanoi in October, 1999."] },
-    { q: "Mọi người phụ thuộc rất nhiều vào công nghệ ngày nay.", a: ["People depend heavily on technology today.", "People depend a lot on technology nowadays.", "Everyone depends a lot on technology today."] },
-    { q: "Đừng quên nộp báo cáo trước thứ Sáu tuần này.", a: ["Do not forget to submit the report before this Friday."] }
+    { q: "Bố mẹ tôi đang chờ tôi ở nhà ga xe lửa.", a: ["My parents are waiting for me at the train station.", "My parents are waiting for me at the railway station."], hint: "• <b>wait for sb</b>: <i>chờ ai (are waiting for me)</i><br>• <b>at the train station / railway station</b>: <i>ở nhà ga xe lửa</i>" },
+    { q: "Bạn nên chịu trách nhiệm cho hành động của mình.", a: ["You should be responsible for your actions.", "You should take responsibility for your actions."], hint: "• <b>should be responsible for / take responsibility for</b>: <i>nên chịu trách nhiệm cho</i><br>• <b>your actions</b>: <i>hành động của mình</i>" },
+    { q: "Cô ấy sinh ra ở Hà Nội vào tháng 10 năm 1999.", a: ["She was born in Hanoi in October 1999.", "She was born in Hanoi in October, 1999."], hint: "• <b>was born in + địa điểm</b>: <i>sinh ra ở (in Hanoi)</i><br>• <b>in + tháng + năm</b>: <i>vào tháng ... năm ... (in October 1999)</i>" },
+    { q: "Mọi người phụ thuộc rất nhiều vào công nghệ ngày nay.", a: ["People depend heavily on technology today.", "People depend a lot on technology nowadays.", "Everyone depends a lot on technology today."], hint: "• <b>depend heavily / a lot on</b>: <i>phụ thuộc rất nhiều vào</i><br>• <b>technology today / nowadays</b>: <i>công nghệ ngày nay</i>" },
+    { q: "Đừng quên nộp báo cáo trước thứ Sáu tuần này.", a: ["Do not forget to submit the report before this Friday."], hint: "• <b>Do not forget to submit the report</b>: <i>Đừng quên nộp báo cáo</i><br>• <b>before this Friday</b>: <i>trước thứ Sáu tuần này</i>" }
 ];
 
 // ==================== PREPOSITIONS COMPREHENSIVE EXERCISES (EX 01 - 04) ====================
@@ -10141,7 +10141,11 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
             <div class="quiz-item" style="background: var(--bg-card); border-radius: 12px; padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color);">
                 <div style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px;">
                     <div style="background: var(--primary-light); color: var(--primary-color); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; flex-shrink: 0;">${idx + 1}</div>
-                    <p style="font-size: 1.15rem; font-weight: 700; color: #1e293b; margin-top: 4px; margin-bottom: 0;">${q.q}</p>
+                    <div style="flex-grow: 1;">
+                        <p style="font-size: 1.15rem; font-weight: 700; color: #1e293b; margin-top: 4px; margin-bottom: 8px;">${q.q}</p>
+                        ${q.hint ? `<button type="button" onclick="const h = document.getElementById('prep_hint_book1_${idx}'); h.style.display = h.style.display === 'none' ? 'block' : 'none';" style="background: none; border: none; color: #0284c7; font-size: 0.95rem; cursor: pointer; padding: 0; margin-bottom: 6px; display: flex; align-items: center; gap: 4px; font-weight: 600;"><span style="font-size: 1.1rem">💡</span> Xem gợi ý</button>
+                        <div id="prep_hint_book1_${idx}" style="display: none; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid var(--primary-color); padding: 10px 14px; border-radius: 8px; margin-top: 6px; font-size: 0.96rem; color: #1e3a8a; line-height: 1.6;">${q.hint}</div>` : ''}
+                    </div>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                     <input type="text" id="prep_book1_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.prepositionsAnswers1[${idx}] = this.value; document.getElementById('prepexp1_${idx}').style.display='none'; window.saveProgress(true);" value="${window.prepositionsAnswers1[idx] || ''}">
@@ -10157,7 +10161,11 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
             <div class="quiz-item" style="background: var(--bg-card); border-radius: 12px; padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color);">
                 <div style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px;">
                     <div style="background: var(--primary-light); color: var(--primary-color); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; flex-shrink: 0;">${idx + 1}</div>
-                    <p style="font-size: 1.15rem; font-weight: 700; color: #1e293b; margin-top: 4px; margin-bottom: 0;">${q.q}</p>
+                    <div style="flex-grow: 1;">
+                        <p style="font-size: 1.15rem; font-weight: 700; color: #1e293b; margin-top: 4px; margin-bottom: 8px;">${q.q}</p>
+                        ${q.hint ? `<button type="button" onclick="const h = document.getElementById('prep_hint_book2_${idx}'); h.style.display = h.style.display === 'none' ? 'block' : 'none';" style="background: none; border: none; color: #0284c7; font-size: 0.95rem; cursor: pointer; padding: 0; margin-bottom: 6px; display: flex; align-items: center; gap: 4px; font-weight: 600;"><span style="font-size: 1.1rem">💡</span> Xem gợi ý</button>
+                        <div id="prep_hint_book2_${idx}" style="display: none; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid var(--primary-color); padding: 10px 14px; border-radius: 8px; margin-top: 6px; font-size: 0.96rem; color: #1e3a8a; line-height: 1.6;">${q.hint}</div>` : ''}
+                    </div>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
                     <input type="text" id="prep_book2_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.prepositionsAnswers2[${idx}] = this.value; document.getElementById('prepexp2_${idx}').style.display='none'; window.saveProgress(true);" value="${window.prepositionsAnswers2[idx] || ''}">
@@ -10174,34 +10182,6 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
                 <div style="margin-bottom: 40px;">
                     <h2 style="color: var(--primary-color); font-size: 1.4rem; margin-bottom: 16px;">BÀI TẬP ÁP DỤNG 1 (GIỚI TỪ CHỈ THỜI GIAN)</h2>
                     <p style="font-size: 1.05rem; color: #475569; margin-bottom: 24px;"><i>Chuyển các "cụm chỉ thời gian" sau thành tiếng Anh.</i></p>
-                    <!-- HỘP GỢI Ý TỪ VỰNG & CẤU TRÚC (BÀI ÁP DỤNG 1) -->
-                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 28px;">
-                        <h3 style="margin-top: 0; margin-bottom: 18px; color: var(--primary-color); font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
-                            <span style="font-size: 1.3rem;">💡</span> GỢI Ý TỪ VỰNG & GIỚI TỪ THỜI GIAN:
-                        </h3>
-                        <div style="display: flex; flex-direction: column; gap: 14px; font-size: 1rem;">
-                            <div style="background: white; padding: 14px 18px; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-                                <div style="display: inline-block; background: var(--primary-light); color: var(--primary-color); font-weight: 800; padding: 3px 10px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 8px;">CÂU 1 - 5</div>
-                                <div style="display: flex; flex-direction: column; gap: 6px; padding-left: 4px;">
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">during the summer holiday / vacation</b>: <i style="color: #1e293b; font-weight: 600;">trong suốt kỳ nghỉ hè</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">on the weekend / on weekends</b>: <i style="color: #1e293b; font-weight: 600;">vào cuối tuần</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">on Monday morning next week / next Monday morning</b>: <i style="color: #1e293b; font-weight: 600;">vào sáng thứ Hai tuần tới</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">in the afternoon</b>: <i style="color: #1e293b; font-weight: 600;">vào buổi chiều</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">on Tet holiday / on Lunar New Year</b>: <i style="color: #1e293b; font-weight: 600;">vào dịp Tết Nguyên Đán</i></div>
-                                </div>
-                            </div>
-                            <div style="background: white; padding: 14px 18px; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-                                <div style="display: inline-block; background: var(--primary-light); color: var(--primary-color); font-weight: 800; padding: 3px 10px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 8px;">CÂU 6 - 10</div>
-                                <div style="display: flex; flex-direction: column; gap: 6px; padding-left: 4px;">
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">on the 15th of August on the Lunar calendar / (lunar)</b>: <i style="color: #1e293b; font-weight: 600;">vào ngày 15 tháng 8 Âm Lịch</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">before / prior to the VSTEP exam</b>: <i style="color: #1e293b; font-weight: 600;">trước kỳ thi VSTEP</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">for two years / within two years</b>: <i style="color: #1e293b; font-weight: 600;">trong vòng hai năm</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">since last year</b>: <i style="color: #1e293b; font-weight: 600;">kể từ năm ngoái</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">after work / after working hours</b>: <i style="color: #1e293b; font-weight: 600;">sau giờ làm việc</i></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                     <div style="display: grid; gap: 16px;">${pBook1Html}</div>
                     <div style="margin-top: 24px; text-align: center;">
                         <button onclick="window.submitPrepositions1()" style="padding: 12px 32px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.1)'">NỘP BÀI & KIỂM TRA KẾT QUẢ</button>
@@ -10211,34 +10191,6 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
                 <div style="margin-bottom: 40px;">
                     <h2 style="color: var(--primary-color); font-size: 1.4rem; margin-bottom: 16px;">BÀI TẬP ÁP DỤNG 2 (GIỚI TỪ CHỈ NƠI CHỐN)</h2>
                     <p style="font-size: 1.05rem; color: #475569; margin-bottom: 24px;"><i>Chuyển các "cụm chỉ nơi chốn" sau thành tiếng Anh.</i></p>
-                    <!-- HỘP GỢI Ý TỪ VỰNG & CẤU TRÚC (BÀI ÁP DỤNG 2) -->
-                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 28px;">
-                        <h3 style="margin-top: 0; margin-bottom: 18px; color: var(--primary-color); font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
-                            <span style="font-size: 1.3rem;">💡</span> GỢI Ý TỪ VỰNG & GIỚI TỪ NƠI CHỐN:
-                        </h3>
-                        <div style="display: flex; flex-direction: column; gap: 14px; font-size: 1rem;">
-                            <div style="background: white; padding: 14px 18px; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-                                <div style="display: inline-block; background: var(--primary-light); color: var(--primary-color); font-weight: 800; padding: 3px 10px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 8px;">CÂU 1 - 5</div>
-                                <div style="display: flex; flex-direction: column; gap: 6px; padding-left: 4px;">
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">at a bookstore / bookshop near the university</b>: <i style="color: #1e293b; font-weight: 600;">tại một nhà sách gần trường đại học</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">on Facebook</b>: <i style="color: #1e293b; font-weight: 600;">trên Facebook</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">on a busy / crowded street</b>: <i style="color: #1e293b; font-weight: 600;">trên một con đường đông đúc</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">in my house / in my home / at my house</b>: <i style="color: #1e293b; font-weight: 600;">trong nhà tôi</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">in my country</b>: <i style="color: #1e293b; font-weight: 600;">ở đất nước của tôi</i></div>
-                                </div>
-                            </div>
-                            <div style="background: white; padding: 14px 18px; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-                                <div style="display: inline-block; background: var(--primary-light); color: var(--primary-color); font-weight: 800; padding: 3px 10px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 8px;">CÂU 6 - 10</div>
-                                <div style="display: flex; flex-direction: column; gap: 6px; padding-left: 4px;">
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">at a big / large supermarket in the city center</b>: <i style="color: #1e293b; font-weight: 600;">tại một siêu thị lớn trong trung tâm thành phố</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">in Can Tho city / in Can Tho</b>: <i style="color: #1e293b; font-weight: 600;">tại thành phố Cần Thơ</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">near / close to the school library</b>: <i style="color: #1e293b; font-weight: 600;">gần thư viện trường</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">on the phone / smartphone screen</b>: <i style="color: #1e293b; font-weight: 600;">trên màn hình điện thoại</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">on campus / on the school campus</b>: <i style="color: #1e293b; font-weight: 600;">trong khuôn viên trường</i></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                     <div style="display: grid; gap: 16px;">${pBook2Html}</div>
                     <div style="margin-top: 24px; text-align: center;">
                         <button onclick="window.submitPrepositions2()" style="padding: 12px 32px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.1)'">NỘP BÀI & KIỂM TRA KẾT QUẢ</button>
@@ -10264,9 +10216,13 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
 
         const extra2Html = prepositionsPracticeExtra2.map((q, idx) => `
             <div class="quiz-item" style="background: var(--bg-card); border-radius: 12px; padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); margin-bottom: 16px;">
-                <div style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px;">
+                <div style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px;">
                     <div style="background: var(--primary-light); color: var(--primary-color); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; flex-shrink: 0;">${idx + 1}</div>
-                    <p style="font-size: 1.15rem; font-weight: 700; color: #1e293b; margin-top: 4px; margin-bottom: 0;">${q.q}</p>
+                    <div style="flex-grow: 1;">
+                        <p style="font-size: 1.15rem; font-weight: 700; color: #1e293b; margin-top: 4px; margin-bottom: 8px;">${q.q}</p>
+                        ${q.hint ? `<button type="button" onclick="const h = document.getElementById('prep_hint_extra2_${idx}'); h.style.display = h.style.display === 'none' ? 'block' : 'none';" style="background: none; border: none; color: #0284c7; font-size: 0.95rem; cursor: pointer; padding: 0; margin-bottom: 6px; display: flex; align-items: center; gap: 4px; font-weight: 600;"><span style="font-size: 1.1rem">💡</span> Xem gợi ý</button>
+                        <div id="prep_hint_extra2_${idx}" style="display: none; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid var(--primary-color); padding: 10px 14px; border-radius: 8px; margin-top: 6px; font-size: 0.96rem; color: #1e3a8a; line-height: 1.6;">${q.hint}</div>` : ''}
+                    </div>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px;">
                     <input type="text" id="prep_extra2_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.prepositionsAnswersExtra2[${idx}] = this.value; document.getElementById('prepexp_extra2_${idx}').style.display='none'; window.saveProgress(true);" value="${window.prepositionsAnswersExtra2[idx] || ''}">
@@ -10278,9 +10234,13 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
 
         const extra3Html = prepositionsPracticeExtra3.map((q, idx) => `
             <div class="quiz-item" style="background: var(--bg-card); border-radius: 12px; padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); margin-bottom: 16px;">
-                <div style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px;">
+                <div style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px;">
                     <div style="background: var(--primary-light); color: var(--primary-color); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; flex-shrink: 0;">${idx + 1}</div>
-                    <p style="font-size: 1.15rem; font-weight: 700; color: #1e293b; margin-top: 4px; margin-bottom: 0;">${q.q}</p>
+                    <div style="flex-grow: 1;">
+                        <p style="font-size: 1.15rem; font-weight: 700; color: #1e293b; margin-top: 4px; margin-bottom: 8px;">${q.q}</p>
+                        ${q.hint ? `<button type="button" onclick="const h = document.getElementById('prep_hint_extra3_${idx}'); h.style.display = h.style.display === 'none' ? 'block' : 'none';" style="background: none; border: none; color: #0284c7; font-size: 0.95rem; cursor: pointer; padding: 0; margin-bottom: 6px; display: flex; align-items: center; gap: 4px; font-weight: 600;"><span style="font-size: 1.1rem">💡</span> Xem gợi ý</button>
+                        <div id="prep_hint_extra3_${idx}" style="display: none; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid var(--primary-color); padding: 10px 14px; border-radius: 8px; margin-top: 6px; font-size: 0.96rem; color: #1e3a8a; line-height: 1.6;">${q.hint}</div>` : ''}
+                    </div>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px;">
                     <input type="text" id="prep_extra3_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.prepositionsAnswersExtra3[${idx}] = this.value; document.getElementById('prepexp_extra3_${idx}').style.display='none'; window.saveProgress(true);" value="${window.prepositionsAnswersExtra3[idx] || ''}">
@@ -10379,54 +10339,6 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
                 <div style="margin-bottom: 40px;">
                     <h2 style="color: var(--primary-color); font-size: 1.4rem; margin-bottom: 16px;">BÀI TẬP THÊM 2 (LUYỆN TẬP CHUNG 1)</h2>
                     <p style="font-size: 1.05rem; color: #475569; margin-bottom: 24px;"><i>Dịch các câu sau sang tiếng Anh, chú ý sử dụng đúng giới từ và thì của động từ.</i></p>
-                    <!-- HỘP GỢI Ý TỪ VỰNG & CẤU TRÚC (BÀI THÊM 2) -->
-                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 28px;">
-                        <h3 style="margin-top: 0; margin-bottom: 18px; color: var(--primary-color); font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
-                            <span style="font-size: 1.3rem;">💡</span> GỢI Ý TỪ VỰNG & CẤU TRÚC THEO TỪNG CÂU:
-                        </h3>
-                        <div style="display: flex; flex-direction: column; gap: 14px; font-size: 1rem;">
-                            <div style="background: white; padding: 14px 18px; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-                                <div style="display: inline-block; background: var(--primary-light); color: var(--primary-color); font-weight: 800; padding: 3px 10px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 8px;">CÂU 1</div>
-                                <div style="display: flex; flex-direction: column; gap: 6px; padding-left: 4px;">
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">wake up / get up</b>: <i style="color: #1e293b; font-weight: 600;">thức dậy</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">at 6 a.m.</b>: <i style="color: #1e293b; font-weight: 600;">lúc 6 giờ sáng</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">on weekdays</b>: <i style="color: #1e293b; font-weight: 600;">vào các ngày trong tuần</i></div>
-                                </div>
-                            </div>
-
-                            <div style="background: white; padding: 14px 18px; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-                                <div style="display: inline-block; background: var(--primary-light); color: var(--primary-color); font-weight: 800; padding: 3px 10px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 8px;">CÂU 2</div>
-                                <div style="display: flex; flex-direction: column; gap: 6px; padding-left: 4px;">
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">be interested in + V-ing</b>: <i style="color: #1e293b; font-weight: 600;">có hứng thú với / thích thú</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">learning photography</b>: <i style="color: #1e293b; font-weight: 600;">việc học nhiếp ảnh</i></div>
-                                </div>
-                            </div>
-
-                            <div style="background: white; padding: 14px 18px; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-                                <div style="display: inline-block; background: var(--primary-light); color: var(--primary-color); font-weight: 800; padding: 3px 10px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 8px;">CÂU 3</div>
-                                <div style="display: flex; flex-direction: column; gap: 6px; padding-left: 4px;">
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">work at / in this company</b>: <i style="color: #1e293b; font-weight: 600;">làm việc tại công ty này</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">since 2018</b>: <i style="color: #1e293b; font-weight: 600;">từ năm 2018 (dùng thì Hiện tại hoàn thành: have worked / have been working)</i></div>
-                                </div>
-                            </div>
-
-                            <div style="background: white; padding: 14px 18px; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-                                <div style="display: inline-block; background: var(--primary-light); color: var(--primary-color); font-weight: 800; padding: 3px 10px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 8px;">CÂU 4</div>
-                                <div style="display: flex; flex-direction: column; gap: 6px; padding-left: 4px;">
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">be famous for</b>: <i style="color: #1e293b; font-weight: 600;">nổi tiếng với / vì cái gì</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">beautiful beaches</b>: <i style="color: #1e293b; font-weight: 600;">những bãi biển đẹp</i></div>
-                                </div>
-                            </div>
-
-                            <div style="background: white; padding: 14px 18px; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-                                <div style="display: inline-block; background: var(--primary-light); color: var(--primary-color); font-weight: 800; padding: 3px 10px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 8px;">CÂU 5</div>
-                                <div style="display: flex; flex-direction: column; gap: 6px; padding-left: 4px;">
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">focus on / concentrate on</b>: <i style="color: #1e293b; font-weight: 600;">tập trung vào</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">because of the noise</b>: <i style="color: #1e293b; font-weight: 600;">vì tiếng ồn</i></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                     <div>${extra2Html}</div>
                     <div style="margin-top: 24px; text-align: center;">
                         <button onclick="window.submitPrepositionsExtra2()" style="padding: 12px 32px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.1)'">NỘP BÀI & KIỂM TRA KẾT QUẢ</button>
@@ -10436,53 +10348,6 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
                 <div style="margin-bottom: 40px;">
                     <h2 style="color: var(--primary-color); font-size: 1.4rem; margin-bottom: 16px;">BÀI TẬP THÊM 3 (LUYỆN TẬP CHUNG 2)</h2>
                     <p style="font-size: 1.05rem; color: #475569; margin-bottom: 24px;"><i>Dịch các câu sau sang tiếng Anh, chú ý các cụm động từ/tính từ đi kèm giới từ.</i></p>
-                    <!-- HỘP GỢI Ý TỪ VỰNG & CẤU TRÚC (BÀI THÊM 3) -->
-                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 28px;">
-                        <h3 style="margin-top: 0; margin-bottom: 18px; color: var(--primary-color); font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
-                            <span style="font-size: 1.3rem;">💡</span> GỢI Ý TỪ VỰNG & CẤU TRÚC THEO TỪNG CÂU:
-                        </h3>
-                        <div style="display: flex; flex-direction: column; gap: 14px; font-size: 1rem;">
-                            <div style="background: white; padding: 14px 18px; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-                                <div style="display: inline-block; background: var(--primary-light); color: var(--primary-color); font-weight: 800; padding: 3px 10px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 8px;">CÂU 1</div>
-                                <div style="display: flex; flex-direction: column; gap: 6px; padding-left: 4px;">
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">wait for sb at...</b>: <i style="color: #1e293b; font-weight: 600;">đang chờ ai ở đâu (are waiting for me)</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">at the train station / railway station</b>: <i style="color: #1e293b; font-weight: 600;">ở nhà ga xe lửa</i></div>
-                                </div>
-                            </div>
-
-                            <div style="background: white; padding: 14px 18px; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-                                <div style="display: inline-block; background: var(--primary-light); color: var(--primary-color); font-weight: 800; padding: 3px 10px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 8px;">CÂU 2</div>
-                                <div style="display: flex; flex-direction: column; gap: 6px; padding-left: 4px;">
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">should be responsible for / take responsibility for</b>: <i style="color: #1e293b; font-weight: 600;">nên chịu trách nhiệm cho</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">your actions</b>: <i style="color: #1e293b; font-weight: 600;">hành động của mình</i></div>
-                                </div>
-                            </div>
-
-                            <div style="background: white; padding: 14px 18px; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-                                <div style="display: inline-block; background: var(--primary-light); color: var(--primary-color); font-weight: 800; padding: 3px 10px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 8px;">CÂU 3</div>
-                                <div style="display: flex; flex-direction: column; gap: 6px; padding-left: 4px;">
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">was born in + địa điểm</b>: <i style="color: #1e293b; font-weight: 600;">sinh ra ở (in Hanoi)</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">in + tháng + năm</b>: <i style="color: #1e293b; font-weight: 600;">vào tháng ... năm ... (in October 1999)</i></div>
-                                </div>
-                            </div>
-
-                            <div style="background: white; padding: 14px 18px; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-                                <div style="display: inline-block; background: var(--primary-light); color: var(--primary-color); font-weight: 800; padding: 3px 10px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 8px;">CÂU 4</div>
-                                <div style="display: flex; flex-direction: column; gap: 6px; padding-left: 4px;">
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">depend heavily / a lot on</b>: <i style="color: #1e293b; font-weight: 600;">phụ thuộc rất nhiều vào</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">technology today / nowadays</b>: <i style="color: #1e293b; font-weight: 600;">công nghệ ngày nay</i></div>
-                                </div>
-                            </div>
-
-                            <div style="background: white; padding: 14px 18px; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-                                <div style="display: inline-block; background: var(--primary-light); color: var(--primary-color); font-weight: 800; padding: 3px 10px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 8px;">CÂU 5</div>
-                                <div style="display: flex; flex-direction: column; gap: 6px; padding-left: 4px;">
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">Do not forget to submit the report</b>: <i style="color: #1e293b; font-weight: 600;">Đừng quên nộp báo cáo</i></div>
-                                    <div style="color: #334155;">• <b style="color: var(--primary-color); font-weight: 800;">before this Friday</b>: <i style="color: #1e293b; font-weight: 600;">trước thứ Sáu tuần này</i></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                     <div>${extra3Html}</div>
                     <div style="margin-top: 24px; text-align: center;">
                         <button onclick="window.submitPrepositionsExtra3()" style="padding: 12px 32px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.1)'">NỘP BÀI & KIỂM TRA KẾT QUẢ</button>
