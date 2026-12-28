@@ -619,6 +619,7 @@
         }
 
         // Show checking state only on questions that actually need AI
+        let anyNeedsAi = false;
         items.forEach((it, i) => {
             const trimmed = String(it.userRaw || '').trim();
             if (!trimmed) return;
@@ -628,12 +629,31 @@
                 && isAiEnabled()
                 && isWorthCallingAi(it.userRaw);
             if (needsAi) {
+                anyNeedsAi = true;
                 const expEl = cfg.getExpEl ? cfg.getExpEl(i) : null;
                 setCheckingState(expEl);
             }
         });
 
-        const results = await gradeBatch(items);
+        const btn = (typeof document !== 'undefined' && document.activeElement && document.activeElement.tagName === 'BUTTON')
+            ? document.activeElement : null;
+        const origBtnHtml = btn ? btn.innerHTML : '';
+        if (btn && anyNeedsAi) {
+            btn.disabled = true;
+            btn.style.opacity = '0.75';
+            btn.innerHTML = '⏳ ĐANG CHẤM BÀI...';
+        }
+
+        let results;
+        try {
+            results = await gradeBatch(items);
+        } finally {
+            if (btn && anyNeedsAi) {
+                btn.disabled = false;
+                btn.style.opacity = '';
+                btn.innerHTML = origBtnHtml;
+            }
+        }
         let correctCount = 0;
         results.forEach((res, i) => {
             if (res && res.isFullyValid) correctCount++;

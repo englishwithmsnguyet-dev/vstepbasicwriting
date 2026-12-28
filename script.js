@@ -2986,7 +2986,7 @@ window.renderStructuresDetail = function(tab = 'theory') {
                 <div class="practice-header" style="font-weight: bold; color: var(--primary-color); margin-bottom: 12px; font-size: 1.2rem;">📝 CÂU ${idx + 1}</div>
                 <div style="font-size: 1.5rem; font-weight: bold; margin-bottom: 20px; color: var(--text-main);">"${q.text}"</div>
                 <div style="display: flex; gap: 16px; align-items: center;">
-                    <select id="sq-select-${idx}" style="padding: 12px 16px; border-radius: 8px; border: 2px solid var(--border-color); font-size: 1.1rem; flex: 1; background: var(--bg-card); color: var(--text-main); cursor: pointer; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='var(--border-color)'" oninput="window.adverbsAnswersBook1[${idx}] = this.value; window.saveProgress(true);">
+                    <select id="sq-select-${idx}" style="padding: 12px 16px; border-radius: 8px; border: 2px solid var(--border-color); font-size: 1.1rem; flex: 1; background: var(--bg-card); color: var(--text-main); cursor: pointer; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='var(--border-color)'">
                         <option value="">-- Chọn cấu trúc chính xác --</option>
                         ${optionsHtml}
                     </select>
@@ -4976,7 +4976,8 @@ window.renderNounsDetail = function(activeTab = 'theory') {
                     </div>
                     
                     <div style="margin-top: 24px; text-align: center;">
-                        <button onclick="checkNounsDragDrop()" style="padding: 12px 32px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.1)'">NỘP BÀI & KIỂM TRA KẾT QUẢ</button>
+                        <div id="drag-result" style="font-weight: 700; font-size: 1.05rem; margin-bottom: 12px;"></div>
+                        <button onclick="window.submitNouns1()" style="padding: 12px 32px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.1)'">NỘP BÀI & KIỂM TRA KẾT QUẢ</button>
                     </div>
                 </div>
 
@@ -5697,11 +5698,9 @@ window.checkNounsDragDrop = function() {
     });
 
     const res = document.getElementById('drag-result');
-    res.innerHTML = `Bạn đã kéo đúng ${p1Correct}/10 từ.`;
-    if(p1Correct === 10) {
-        res.style.color = '#10b981';
-    } else {
-        res.style.color = '#f59e0b';
+    if (res) {
+        res.innerHTML = `Bạn đã kéo đúng ${p1Correct}/10 từ.`;
+        res.style.color = p1Correct === 10 ? '#10b981' : '#f59e0b';
     }
 }
 
@@ -6089,7 +6088,7 @@ window.submitNounsExtra1 = function() {
         });
     }
     window.checkNounsDragDropExtra();
-    window.showExerciseResult(p1Correct, 10, "KẾT QUẢ BÀI TẬP THÊM 1 (DANH TỪ)");
+    window.showExerciseResult(p1Correct, nounsPracticeExtra1Data.length, "KẾT QUẢ BÀI TẬP THÊM 1 (DANH TỪ)");
 };
 
 window.submitNounsExtra2 = async function() {
@@ -6677,7 +6676,7 @@ window.renderPronounsDetail = function(activeTab = 'theory') {
         pronounsParagraphData.segments.forEach((seg, idx) => {
             paraHtml += seg.text;
             if (idx < pronounsParagraphData.answers.length) {
-                paraHtml += `<input type="text" id="pro_para_${idx}" class="para-input" placeholder="(${idx + 1})" value="${window.pronounsAnswersPara[idx] || ''}" oninput="window.pronounsAnswersPara[idx] = this.value; document.getElementById('pro_para_explanation').style.display='none'; window.saveProgress(true);" style="width: 80px; padding: 4px 8px; border: 2px solid #cbd5e1; border-radius: 6px; font-size: 1.05rem; text-align: center; font-weight: 700; color: var(--primary-color); outline: none; margin: 0 4px; transition: all 0.2s; background: white;">`;
+                paraHtml += `<input type="text" id="pro_para_${idx}" class="para-input" placeholder="(${idx + 1})" value="${window.pronounsAnswersPara[idx] || ''}" oninput="window.pronounsAnswersPara[${idx}] = this.value; document.getElementById('pro_para_explanation').style.display='none'; window.saveProgress(true);" style="width: 80px; padding: 4px 8px; border: 2px solid #cbd5e1; border-radius: 6px; font-size: 1.05rem; text-align: center; font-weight: 700; color: var(--primary-color); outline: none; margin: 0 4px; transition: all 0.2s; background: white;">`;
             }
         });
 
@@ -6739,7 +6738,7 @@ window.renderPronounsDetail = function(activeTab = 'theory') {
         pronounsLetterData.segments.forEach((seg, idx) => {
             letterHtml += seg.text;
             if (idx < pronounsLetterData.answers.length) {
-                letterHtml += `<input type="text" id="pro_letter_${idx}" class="para-input" placeholder="(${idx + 1})" value="${window.pronounsAnswersExtra3[idx] || ''}" oninput="window.pronounsAnswersExtra3[idx] = this.value; document.getElementById('pro_letter_explanation').style.display='none'; window.saveProgress(true);" style="width: 80px; padding: 4px 8px; border: 2px solid #cbd5e1; border-radius: 6px; font-size: 1.05rem; text-align: center; font-weight: 700; color: var(--primary-color); outline: none; margin: 0 4px; transition: all 0.2s; background: white;">`;
+                letterHtml += `<input type="text" id="pro_letter_${idx}" class="para-input" placeholder="(${idx + 1})" value="${window.pronounsAnswersExtra3[idx] || ''}" oninput="window.pronounsAnswersExtra3[${idx}] = this.value; document.getElementById('pro_letter_explanation').style.display='none'; window.saveProgress(true);" style="width: 80px; padding: 4px 8px; border: 2px solid #cbd5e1; border-radius: 6px; font-size: 1.05rem; text-align: center; font-weight: 700; color: var(--primary-color); outline: none; margin: 0 4px; transition: all 0.2s; background: white;">`;
             }
         });
 
@@ -11076,8 +11075,7 @@ window.renderAdverbsDetail = function(activeTab = 'theory') {
                            placeholder="Nhập bản dịch tiếng Anh..." 
                            style="width: 100%; padding: 12px 16px; font-size: 1.1rem; border: 2px solid var(--border-color); border-radius: 8px; outline: none; transition: border-color 0.2s;"
                            onfocus="this.style.borderColor='var(--primary-color)'"
-                           onblur="this.style.borderColor='var(--border-color)'" oninput="window.adverbsAnswersBook1[${idx}] = this.value; window.saveProgress(true);"
-                           onkeypress="if(event.key === 'Enter') window.checkAdverbsBook1(${idx})">
+                           onblur="this.style.borderColor='var(--border-color)'" oninput="window.adverbsAnswersBook1[${idx}] = this.value; window.saveProgress(true);">
                     <div id="advexp_book1_${idx}" style="display: none; padding: 12px; border-radius: 8px; font-size: 1.05rem; margin-top: 8px;"></div>
                 </div>
             </div>
@@ -11123,8 +11121,7 @@ window.renderAdverbsDetail = function(activeTab = 'theory') {
                            placeholder="Nhập bản dịch tiếng Anh..." 
                            style="width: 100%; padding: 12px 16px; font-size: 1.1rem; border: 2px solid var(--border-color); border-radius: 8px; outline: none; transition: border-color 0.2s;"
                            onfocus="this.style.borderColor='var(--primary-color)'"
-                           onblur="this.style.borderColor='var(--border-color)'" oninput="window.adverbsAnswersBook3[${idx}] = this.value; window.saveProgress(true);"
-                           onkeypress="if(event.key === 'Enter') window.checkAdverbsBook3(${idx})">
+                           onblur="this.style.borderColor='var(--border-color)'" oninput="window.adverbsAnswersBook3[${idx}] = this.value; window.saveProgress(true);">
                     <div id="advexp_book3_${idx}" style="display: none; padding: 12px; border-radius: 8px; font-size: 1.05rem; margin-top: 8px;"></div>
                 </div>
             </div>
@@ -11142,8 +11139,7 @@ window.renderAdverbsDetail = function(activeTab = 'theory') {
                            placeholder="Nhập bản dịch tiếng Anh..." 
                            style="width: 100%; padding: 12px 16px; font-size: 1.1rem; border: 2px solid var(--border-color); border-radius: 8px; outline: none; transition: border-color 0.2s;"
                            onfocus="this.style.borderColor='var(--primary-color)'"
-                           onblur="this.style.borderColor='var(--border-color)'" oninput="window.adverbsAnswersBook4[${idx}] = this.value; window.saveProgress(true);"
-                           onkeypress="if(event.key === 'Enter') window.checkAdverbsBook4(${idx})">
+                           onblur="this.style.borderColor='var(--border-color)'" oninput="window.adverbsAnswersBook4[${idx}] = this.value; window.saveProgress(true);">
                     <div id="advexp_book4_${idx}" style="display: none; padding: 12px; border-radius: 8px; font-size: 1.05rem; margin-top: 8px;"></div>
                 </div>
             </div>
@@ -11398,8 +11394,7 @@ window.renderAdverbsDetail = function(activeTab = 'theory') {
                            placeholder="Nhập bản dịch tiếng Anh..." 
                            style="width: 100%; padding: 12px 16px; font-size: 1.1rem; border: 2px solid var(--border-color); border-radius: 8px; outline: none; transition: border-color 0.2s;"
                            onfocus="this.style.borderColor='var(--primary-color)'"
-                           onblur="this.style.borderColor='var(--border-color)'" oninput="window.adverbsAnswersExtra2[${idx}] = this.value; window.saveProgress(true);"
-                           onkeypress="if(event.key === 'Enter') window.checkAdverbsExtra2(${idx})">
+                           onblur="this.style.borderColor='var(--border-color)'" oninput="window.adverbsAnswersExtra2[${idx}] = this.value; window.saveProgress(true);">
                     <div id="advexp_extra2_${idx}" style="display: none; padding: 12px; border-radius: 8px; font-size: 1.05rem; margin-top: 8px;"></div>
                 </div>
             </div>
