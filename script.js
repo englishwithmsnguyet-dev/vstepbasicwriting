@@ -7268,7 +7268,7 @@ window.checkVerbsTenseExercise = function(exIdx) {
     }
     if (typeof window.saveProgress === 'function') window.saveProgress(true);
     if (typeof window.showExerciseResult === 'function') {
-        window.showExerciseResult(correctCount, ex.questions.length, `KẾT QUẢ ${ex.code}: ${ex.shortTitle}`);
+        window.showExerciseResult(correctCount, ex.questions.length, `KẾT QUẢ BÀI ${exIdx + 1} (GIỚI TỪ): ${ex.shortTitle}`);
     }
 };
 
@@ -10130,7 +10130,7 @@ window.checkPrepositionsTopicExercise = function(exIdx) {
     }
     if (typeof window.saveProgress === 'function') window.saveProgress(true);
     if (typeof window.showExerciseResult === 'function') {
-        window.showExerciseResult(correctCount, ex.questions.length, `KẾT QUẢ ${ex.code}: ${ex.shortTitle}`);
+        window.showExerciseResult(correctCount, ex.questions.length, `KẾT QUẢ BÀI ${exIdx + 1} (GIỚI TỪ): ${ex.shortTitle}`);
     }
 };
 
@@ -10257,68 +10257,63 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
             </div>
         `;
     } else if (activeTab === 'practice_extra') {
-        const extra1Html = prepositionsPracticeExtra1.map((q, idx) => `
-            <div class="quiz-item" style="background: var(--bg-card); border-radius: 12px; padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); margin-bottom: 16px;">
-                <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-                    <div style="background: var(--primary-light); color: var(--primary-color); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; flex-shrink: 0;">${idx + 1}</div>
-                    <span style="font-size: 1.15rem; font-weight: 500; color: var(--text-main);">${q.before}</span>
-                    <select id="prep_extra1_${idx}" style="padding: 6px 12px; font-size: 1.1rem; border: 2px solid #cbd5e1; border-radius: 8px; outline: none; cursor: pointer;" onchange="window.prepositionsAnswersExtra1[${idx}] = this.value; this.style.borderColor='#cbd5e1'; window.saveProgress(true);">
-                        <option value="">-- Chọn --</option>
-                        ${q.options.map(opt => `<option value="${opt}" ${window.prepositionsAnswersExtra1[idx] === opt ? 'selected' : ''}>${opt}</option>`).join('')}
-                    </select>
-                    <span style="font-size: 1.15rem; font-weight: 500; color: var(--text-main);">${q.after}</span>
-                </div>
-                <div id="prepexp_extra1_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
-            </div>
-        `).join('');
+        const prepExtraCatalog = [
+            { key: 'ex1', group: 'drill', num: 1, shortTitle: 'Thời gian & Địa điểm', count: prepositionsTopicExercisesData[0].questions.length, accent: prepositionsTopicExercisesData[0].accent, lightBg: prepositionsTopicExercisesData[0].lightBg, borderCol: prepositionsTopicExercisesData[0].borderCol },
+            { key: 'ex2', group: 'drill', num: 2, shortTitle: 'Hướng & Lý do', count: prepositionsTopicExercisesData[1].questions.length, accent: prepositionsTopicExercisesData[1].accent, lightBg: prepositionsTopicExercisesData[1].lightBg, borderCol: prepositionsTopicExercisesData[1].borderCol },
+            { key: 'ex3', group: 'drill', num: 3, shortTitle: 'Động từ + Giới từ', count: prepositionsTopicExercisesData[2].questions.length, accent: prepositionsTopicExercisesData[2].accent, lightBg: prepositionsTopicExercisesData[2].lightBg, borderCol: prepositionsTopicExercisesData[2].borderCol },
+            { key: 'ex4', group: 'drill', num: 4, shortTitle: 'Giới từ + V-ing', count: prepositionsTopicExercisesData[3].questions.length, accent: prepositionsTopicExercisesData[3].accent, lightBg: prepositionsTopicExercisesData[3].lightBg, borderCol: prepositionsTopicExercisesData[3].borderCol },
+            { key: 'extra1', group: 'drill', num: 5, shortTitle: 'Chọn giới từ đúng', count: prepositionsPracticeExtra1.length, accent: '#0284c7', lightBg: '#f0f9ff', borderCol: '#bae6fd' },
+            { key: 'extra2', group: 'trans', num: 6, shortTitle: 'Dịch câu tổng hợp 1', count: prepositionsPracticeExtra2.length, accent: '#6d28d9', lightBg: '#f5f3ff', borderCol: '#ddd6fe' },
+            { key: 'extra3', group: 'trans', num: 7, shortTitle: 'Dịch câu tổng hợp 2', count: prepositionsPracticeExtra3.length, accent: '#4338ca', lightBg: '#eef2ff', borderCol: '#c7d2fe' }
+        ];
 
-        const extra2Html = prepositionsPracticeExtra2.map((q, idx) => `
-            <div class="quiz-item" style="background: var(--bg-card); border-radius: 12px; padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); margin-bottom: 16px;">
-                <div style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px;">
-                    <div style="background: var(--primary-light); color: var(--primary-color); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; flex-shrink: 0;">${idx + 1}</div>
-                    <div style="flex-grow: 1;">
-                        <p style="font-size: 1.15rem; font-weight: 700; color: #1e293b; margin-top: 4px; margin-bottom: 8px;">${q.q}</p>
-                        ${q.hint ? `<button type="button" onclick="const h = document.getElementById('prep_hint_extra2_${idx}'); h.style.display = h.style.display === 'none' ? 'block' : 'none';" style="background: none; border: none; color: #0284c7; font-size: 0.95rem; cursor: pointer; padding: 0; margin-bottom: 6px; display: flex; align-items: center; gap: 4px; font-weight: 600;"><span style="font-size: 1.1rem">💡</span> Xem gợi ý</button>
-                        <div id="prep_hint_extra2_${idx}" style="display: none; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid var(--primary-color); padding: 10px 14px; border-radius: 8px; margin-top: 6px; font-size: 0.96rem; color: #1e3a8a; line-height: 1.6;">${q.hint}</div>` : ''}
-                    </div>
-                </div>
-                <div style="display: flex; flex-direction: column; gap: 8px;">
-                    <input type="text" id="prep_extra2_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.prepositionsAnswersExtra2[${idx}] = this.value; document.getElementById('prepexp_extra2_${idx}').style.display='none'; window.saveProgress(true);" value="${window.prepositionsAnswersExtra2[idx] || ''}">
-                </div>
-                <div id="prepexp_extra2_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
-            </div>
-        `).join('');
+        if (!window.currentPrepExtraKey || !prepExtraCatalog.some(x => x.key === window.currentPrepExtraKey)) {
+            window.currentPrepExtraKey = 'ex1';
+        }
+        window.selectPrepExtraExercise = function(key) {
+            window.currentPrepExtraKey = key;
+            window.renderPrepositionsDetail('practice_extra');
+        };
 
-        const extra3Html = prepositionsPracticeExtra3.map((q, idx) => `
-            <div class="quiz-item" style="background: var(--bg-card); border-radius: 12px; padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); margin-bottom: 16px;">
-                <div style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px;">
-                    <div style="background: var(--primary-light); color: var(--primary-color); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; flex-shrink: 0;">${idx + 1}</div>
-                    <div style="flex-grow: 1;">
-                        <p style="font-size: 1.15rem; font-weight: 700; color: #1e293b; margin-top: 4px; margin-bottom: 8px;">${q.q}</p>
-                        ${q.hint ? `<button type="button" onclick="const h = document.getElementById('prep_hint_extra3_${idx}'); h.style.display = h.style.display === 'none' ? 'block' : 'none';" style="background: none; border: none; color: #0284c7; font-size: 0.95rem; cursor: pointer; padding: 0; margin-bottom: 6px; display: flex; align-items: center; gap: 4px; font-weight: 600;"><span style="font-size: 1.1rem">💡</span> Xem gợi ý</button>
-                        <div id="prep_hint_extra3_${idx}" style="display: none; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid var(--primary-color); padding: 10px 14px; border-radius: 8px; margin-top: 6px; font-size: 0.96rem; color: #1e3a8a; line-height: 1.6;">${q.hint}</div>` : ''}
-                    </div>
-                </div>
-                <div style="display: flex; flex-direction: column; gap: 8px;">
-                    <input type="text" id="prep_extra3_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.prepositionsAnswersExtra3[${idx}] = this.value; document.getElementById('prepexp_extra3_${idx}').style.display='none'; window.saveProgress(true);" value="${window.prepositionsAnswersExtra3[idx] || ''}">
-                </div>
-                <div id="prepexp_extra3_${idx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
-            </div>
-        `).join('');
+        const activeKey = window.currentPrepExtraKey;
+        const activeIdx = prepExtraCatalog.findIndex(x => x.key === activeKey);
+        const prevItem = activeIdx > 0 ? prepExtraCatalog[activeIdx - 1] : null;
+        const nextItem = activeIdx < prepExtraCatalog.length - 1 ? prepExtraCatalog[activeIdx + 1] : null;
 
-        const prepJumpPillsHtml = prepositionsTopicExercisesData.map((ex) => `
-            <button type="button" onclick="document.getElementById('pt_card_${ex.id}')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" style="padding: 8px 14px; border-radius: 999px; border: 2px solid ${ex.borderCol}; background: ${ex.lightBg}; color: ${ex.accent}; font-weight: 800; font-size: 0.88rem; cursor: pointer;">
-                ${ex.code}: ${ex.shortTitle}
-            </button>
-        `).join('');
+        const countFilledFor = (key) => {
+            if (key.startsWith('ex')) return (window.prepositionsTopicAnswers[key] || []).filter(v => String(v || '').trim()).length;
+            if (key === 'extra1') return (window.prepositionsAnswersExtra1 || []).filter(v => String(v || '').trim()).length;
+            if (key === 'extra2') return (window.prepositionsAnswersExtra2 || []).filter(v => String(v || '').trim()).length;
+            if (key === 'extra3') return (window.prepositionsAnswersExtra3 || []).filter(v => String(v || '').trim()).length;
+            return 0;
+        };
 
-        const prepTopicCardsHtml = prepositionsTopicExercisesData.map((ex, exIdx) => {
+        const renderSelectorBtn = (item) => {
+            const isAct = item.key === activeKey;
+            const filled = countFilledFor(item.key);
+            const doneMark = filled === item.count ? ' ✓' : '';
+            return `
+                <button type="button" onclick="window.selectPrepExtraExercise('${item.key}')" style="padding: 9px 14px; border-radius: 12px; border: 2px solid ${isAct ? item.accent : '#e2e8f0'}; background: ${isAct ? item.accent : 'white'}; color: ${isAct ? 'white' : '#334155'}; font-weight: 800; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.18s; box-shadow: ${isAct ? '0 4px 12px rgba(15,23,42,0.14)' : 'none'};">
+                    <span>Bài ${item.num}: ${item.shortTitle}</span>
+                    <span style="font-size: 0.78rem; padding: 1px 7px; border-radius: 999px; background: ${isAct ? 'rgba(255,255,255,0.22)' : '#f1f5f9'}; color: ${isAct ? 'white' : '#64748b'};">${item.count} câu${doneMark}</span>
+                </button>
+            `;
+        };
+
+        const drillBtnsHtml = prepExtraCatalog.filter(x => x.group === 'drill').map(renderSelectorBtn).join('');
+        const transBtnsHtml = prepExtraCatalog.filter(x => x.group === 'trans').map(renderSelectorBtn).join('');
+
+        let activeExerciseHtml = '';
+        const topicExIdx = prepositionsTopicExercisesData.findIndex(e => e.id === activeKey);
+
+        if (topicExIdx !== -1) {
+            const ex = prepositionsTopicExercisesData[topicExIdx];
             const bankPills = ex.wordBank.map(w => `<span style="background: white; color: ${ex.accent}; border: 1px solid ${ex.borderCol}; padding: 3px 10px; border-radius: 999px; font-weight: 800; font-size: 0.86rem;">${w}</span>`).join('');
             const rowsHtml = ex.questions.map((q, idx) => {
                 const savedVal = (window.prepositionsTopicAnswers[ex.id][idx] || '').replace(/"/g, '&quot;');
                 const nextId = idx + 1 < ex.questions.length ? `pt_${ex.id}_${idx + 1}` : '';
                 return `
-                <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 13px 16px;">
+                <div class="quiz-item" style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 13px 16px;">
                     <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 1.07rem; line-height: 2; color: #1e293b;">
                         <span style="background: ${ex.lightBg}; color: ${ex.accent}; border: 1px solid ${ex.borderCol}; min-width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.88rem; flex-shrink: 0;">${idx + 1}</span>
                         <div style="flex: 1; min-width: 220px;">
@@ -10328,7 +10323,7 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
                                 onfocus="this.style.borderColor='${ex.accent}'"
                                 onblur="if(this.style.background === 'white' || !this.style.background) this.style.borderColor='#cbd5e1'"
                                 oninput="window.prepositionsTopicAnswers['${ex.id}'][${idx}] = this.value; this.style.background='white'; this.style.color='#1e293b'; this.style.borderColor='${ex.accent}'; const e=document.getElementById('pt_exp_${ex.id}_${idx}'); if(e) e.style.display='none'; if(typeof window.saveProgress==='function') window.saveProgress(true);"
-                                onkeydown="if(event.key==='Enter'){ event.preventDefault(); ${nextId ? `document.getElementById('${nextId}')?.focus();` : `window.checkPrepositionsTopicExercise(${exIdx});`} }">
+                                onkeydown="if(event.key==='Enter'){ event.preventDefault(); ${nextId ? `document.getElementById('${nextId}')?.focus();` : `window.checkPrepositionsTopicExercise(${topicExIdx});`} }">
                             ${q.hint ? `<b style="color: ${ex.accent}; font-size: 0.96rem;">${q.hint}</b> ` : ''}<span>${q.after}</span>
                         </div>
                     </div>
@@ -10337,15 +10332,15 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
                 `;
             }).join('');
 
-            return `
-            <div id="pt_card_${ex.id}" style="background: white; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-md); margin-bottom: 28px; border-top: 6px solid ${ex.accent}; scroll-margin-top: 20px;">
-                <div style="margin-bottom: 12px;">
-                    <span style="display: inline-block; background: ${ex.lightBg}; color: ${ex.accent}; border: 1px solid ${ex.borderCol}; font-weight: 900; font-size: 0.8rem; padding: 3px 11px; border-radius: 999px; margin-bottom: 6px;">⚡ ${ex.questions.length} CÂU GÕ TỪ</span>
-                    <h2 style="color: ${ex.accent}; margin: 0 0 4px 0; font-size: 1.32rem; font-weight: 900;">${ex.title}</h2>
+            activeExerciseHtml = `
+            <div id="pt_card_${ex.id}" style="background: white; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-md); border: 1px solid var(--border-color); border-top: 6px solid ${ex.accent};">
+                <div style="margin-bottom: 14px;">
+                    <span style="display: inline-block; background: ${ex.lightBg}; color: ${ex.accent}; border: 1px solid ${ex.borderCol}; font-weight: 800; font-size: 0.8rem; padding: 3px 11px; border-radius: 999px; margin-bottom: 6px;">PHẦN A • BÀI ${topicExIdx + 1}/7 • ${ex.questions.length} CÂU GÕ TỪ</span>
+                    <h2 style="color: ${ex.accent}; margin: 0 0 4px 0; font-size: 1.32rem; font-weight: 900;">BÀI ${topicExIdx + 1}: ${ex.shortTitle}</h2>
                     <p style="font-size: 0.98rem; margin: 0; color: var(--text-muted);">${ex.subtitle}</p>
                 </div>
                 <div style="background: ${ex.lightBg}; border: 1.5px dashed ${ex.accent}; border-radius: 11px; padding: 9px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 16px;">
-                    <span style="font-weight: 900; color: ${ex.accent}; font-size: 0.86rem; margin-right: 4px;">📌 Gợi ý:</span>
+                    <span style="font-weight: 900; color: ${ex.accent}; font-size: 0.86rem; margin-right: 4px;">📌 Khung từ:</span>
                     ${bankPills}
                 </div>
                 <div style="display: grid; gap: 10px;">
@@ -10353,63 +10348,110 @@ window.renderPrepositionsDetail = function(activeTab = 'theory') {
                 </div>
                 <div id="pt_score_${ex.id}" style="display: none; margin-top: 18px; padding: 13px 18px; border-radius: 12px; border: 2px solid #34d399; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 1.02rem;"></div>
                 <div style="display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 22px;">
-                    <button type="button" onclick="window.checkPrepositionsTopicExercise(${exIdx})" style="padding: 12px 30px; background: ${ex.accent}; color: white; border: none; border-radius: 30px; font-weight: 800; cursor: pointer; font-size: 1.05rem; box-shadow: 0 4px 12px rgba(0,0,0,0.14); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
-                        ✅ KIỂM TRA ${ex.code}
+                    <button type="button" onclick="window.checkPrepositionsTopicExercise(${topicExIdx})" style="padding: 12px 30px; background: ${ex.accent}; color: white; border: none; border-radius: 30px; font-weight: 800; cursor: pointer; font-size: 1.05rem; box-shadow: 0 4px 12px rgba(0,0,0,0.14); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                        ✅ NỘP BÀI &amp; KIỂM TRA KẾT QUẢ
                     </button>
-                    <button type="button" onclick="window.resetPrepositionsTopicExercise(${exIdx})" style="padding: 11px 22px; background: white; color: #64748b; border: 2px solid #cbd5e1; border-radius: 30px; font-weight: 700; cursor: pointer; font-size: 0.98rem;" onmouseover="this.style.borderColor='#94a3b8'; this.style.color='#334155'" onmouseout="this.style.borderColor='#cbd5e1'; this.style.color='#64748b'">
+                    <button type="button" onclick="window.resetPrepositionsTopicExercise(${topicExIdx})" style="padding: 11px 22px; background: white; color: #64748b; border: 2px solid #cbd5e1; border-radius: 30px; font-weight: 700; cursor: pointer; font-size: 0.98rem;" onmouseover="this.style.borderColor='#94a3b8'; this.style.color='#334155'" onmouseout="this.style.borderColor='#cbd5e1'; this.style.color='#64748b'">
                         🔄 Làm lại
                     </button>
                 </div>
+            </div>`;
+        } else if (activeKey === 'extra1') {
+            const extra1Html = prepositionsPracticeExtra1.map((q, idx) => `
+                <div class="quiz-item" style="background: #f8fafc; border-radius: 12px; padding: 14px 16px; border: 1.5px solid #e2e8f0;">
+                    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                        <div style="background: #f0f9ff; color: #0284c7; border: 1px solid #bae6fd; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; flex-shrink: 0;">${idx + 1}</div>
+                        <span style="font-size: 1.08rem; font-weight: 500; color: var(--text-main);">${q.before}</span>
+                        <select id="prep_extra1_${idx}" style="padding: 6px 12px; font-size: 1.05rem; font-weight: 700; border: 2px solid #cbd5e1; border-radius: 8px; outline: none; cursor: pointer; background: white;" onchange="window.prepositionsAnswersExtra1[${idx}] = this.value; this.style.borderColor='#cbd5e1'; window.saveProgress(true);">
+                            <option value="">-- Chọn --</option>
+                            ${q.options.map(opt => `<option value="${opt}" ${window.prepositionsAnswersExtra1[idx] === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                        </select>
+                        <span style="font-size: 1.08rem; font-weight: 500; color: var(--text-main);">${q.after}</span>
+                    </div>
+                    <div id="prepexp_extra1_${idx}" style="display: none; margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 0.96rem;"></div>
+                </div>
+            `).join('');
+
+            activeExerciseHtml = `
+            <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-md); border: 1px solid var(--border-color); border-top: 6px solid #0284c7;">
+                <div style="margin-bottom: 16px;">
+                    <span style="display: inline-block; background: #f0f9ff; color: #0284c7; border: 1px solid #bae6fd; font-weight: 800; font-size: 0.8rem; padding: 3px 11px; border-radius: 999px; margin-bottom: 6px;">PHẦN A • BÀI 5/7 • 10 CÂU CHỌN TỪ</span>
+                    <h2 style="color: #0284c7; margin: 0 0 4px 0; font-size: 1.32rem; font-weight: 900;">BÀI 5: CHỌN GIỚI TỪ ĐÚNG</h2>
+                    <p style="font-size: 0.98rem; margin: 0; color: var(--text-muted);">Chọn giới từ phù hợp trong danh sách để hoàn thành từng câu dưới đây.</p>
+                </div>
+                <div style="display: grid; gap: 10px;">${extra1Html}</div>
+                <div style="margin-top: 24px; text-align: center;">
+                    <button type="button" onclick="window.submitPrepositionsExtra1()" style="padding: 12px 32px; background: #0284c7; color: white; border: none; border-radius: 30px; font-weight: 800; font-size: 1.05rem; cursor: pointer; box-shadow: 0 4px 12px rgba(2,132,199,0.22);">✅ NỘP BÀI &amp; KIỂM TRA KẾT QUẢ</button>
+                </div>
+            </div>`;
+        } else if (activeKey === 'extra2' || activeKey === 'extra3') {
+            const isEx2 = activeKey === 'extra2';
+            const dataArr = isEx2 ? prepositionsPracticeExtra2 : prepositionsPracticeExtra3;
+            const ansArr = isEx2 ? window.prepositionsAnswersExtra2 : window.prepositionsAnswersExtra3;
+            const num = isEx2 ? 6 : 7;
+            const accent = isEx2 ? '#6d28d9' : '#4338ca';
+            const lightBg = isEx2 ? '#f5f3ff' : '#eef2ff';
+            const borderCol = isEx2 ? '#ddd6fe' : '#c7d2fe';
+            const idPrefix = isEx2 ? 'prep_extra2_' : 'prep_extra3_';
+            const expPrefix = isEx2 ? 'prepexp_extra2_' : 'prepexp_extra3_';
+            const hintPrefix = isEx2 ? 'prep_hint_extra2_' : 'prep_hint_extra3_';
+            const ansName = isEx2 ? 'prepositionsAnswersExtra2' : 'prepositionsAnswersExtra3';
+            const submitFn = isEx2 ? 'submitPrepositionsExtra2' : 'submitPrepositionsExtra3';
+            const subtitle = isEx2
+                ? 'Dịch các câu sau sang tiếng Anh, chú ý dùng đúng giới từ và thì của động từ (viết hoa đầu câu, có dấu chấm cuối câu).'
+                : 'Dịch các câu sau sang tiếng Anh, chú ý các cụm động từ/tính từ đi kèm giới từ (viết hoa đầu câu, có dấu chấm cuối câu).';
+
+            const transHtml = dataArr.map((q, idx) => `
+                <div class="quiz-item" style="background: #f8fafc; border-radius: 12px; padding: 16px 18px; border: 1.5px solid #e2e8f0;">
+                    <div style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px;">
+                        <div style="background: ${lightBg}; color: ${accent}; border: 1px solid ${borderCol}; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; flex-shrink: 0;">${idx + 1}</div>
+                        <div style="flex-grow: 1;">
+                            <p style="font-size: 1.1rem; font-weight: 700; color: #1e293b; margin: 2px 0 6px 0;">${q.q}</p>
+                            ${q.hint ? `<button type="button" onclick="const h = document.getElementById('${hintPrefix}${idx}'); h.style.display = h.style.display === 'none' ? 'block' : 'none';" style="background: none; border: none; color: #0284c7; font-size: 0.92rem; cursor: pointer; padding: 0; display: inline-flex; align-items: center; gap: 4px; font-weight: 600;">💡 Xem gợi ý từ vựng</button>
+                            <div id="${hintPrefix}${idx}" style="display: none; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid ${accent}; padding: 10px 14px; border-radius: 8px; margin-top: 6px; font-size: 0.94rem; color: #1e3a8a; line-height: 1.6;">${q.hint}</div>` : ''}
+                        </div>
+                    </div>
+                    <input type="text" id="${idPrefix}${idx}" placeholder="Nhập câu dịch tiếng Anh..." style="padding: 10px 14px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.04rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box; background: white;" onfocus="this.style.borderColor='${accent}'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.${ansName}[${idx}] = this.value; document.getElementById('${expPrefix}${idx}').style.display='none'; window.saveProgress(true);" value="${(ansArr[idx] || '').replace(/"/g, '&quot;')}">
+                    <div id="${expPrefix}${idx}" style="display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 0.96rem;"></div>
+                </div>
+            `).join('');
+
+            activeExerciseHtml = `
+            <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-md); border: 1px solid var(--border-color); border-top: 6px solid ${accent};">
+                <div style="margin-bottom: 16px;">
+                    <span style="display: inline-block; background: ${lightBg}; color: ${accent}; border: 1px solid ${borderCol}; font-weight: 800; font-size: 0.8rem; padding: 3px 11px; border-radius: 999px; margin-bottom: 6px;">PHẦN B • BÀI ${num}/7 • ${dataArr.length} CÂU DỊCH</span>
+                    <h2 style="color: ${accent}; margin: 0 0 4px 0; font-size: 1.32rem; font-weight: 900;">BÀI ${num}: DỊCH CÂU TỔNG HỢP ${isEx2 ? 1 : 2}</h2>
+                    <p style="font-size: 0.98rem; margin: 0; color: var(--text-muted);">${subtitle}</p>
+                </div>
+                <div style="display: grid; gap: 12px;">${transHtml}</div>
+                <div style="margin-top: 24px; text-align: center;">
+                    <button type="button" onclick="window.${submitFn}()" style="padding: 12px 32px; background: ${accent}; color: white; border: none; border-radius: 30px; font-weight: 800; font-size: 1.05rem; cursor: pointer; box-shadow: 0 4px 12px rgba(67,56,202,0.22);">✅ NỘP BÀI &amp; KIỂM TRA KẾT QUẢ</button>
+                </div>
+            </div>`;
+        }
+
+        const navFooterHtml = `
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; flex-wrap: wrap;">
+                ${prevItem ? `<button type="button" onclick="window.selectPrepExtraExercise('${prevItem.key}')" style="padding: 9px 18px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: white; color: #334155; font-weight: 700; font-size: 0.92rem; cursor: pointer;">← Bài ${prevItem.num}: ${prevItem.shortTitle}</button>` : '<span></span>'}
+                ${nextItem ? `<button type="button" onclick="window.selectPrepExtraExercise('${nextItem.key}')" style="padding: 9px 18px; border-radius: 10px; border: 1.5px solid #4f46e5; background: #eef2ff; color: #4338ca; font-weight: 800; font-size: 0.92rem; cursor: pointer;">Bài ${nextItem.num}: ${nextItem.shortTitle} →</button>` : '<span></span>'}
             </div>
-            `;
-        }).join('');
+        `;
 
         contentHtml = `
             <div style="margin-top: 24px;">
-                <!-- THANH CHỌN NHANH BỘ 4 BÀI PHỦ TRỌN KIẾN THỨC GIỚI TỪ -->
-                <div style="background: linear-gradient(135deg, #f0f9ff 0%, #fdf2f8 100%); border: 2px solid #bae6fd; border-radius: 16px; padding: 16px 18px; margin-bottom: 24px;">
-                    <div style="font-weight: 900; color: #0369a1; font-size: 1.04rem; margin-bottom: 10px;">⚡ BỘ 4 BÀI LUYỆN PHỦ TRỌN KIẾN THỨC GIỚI TỪ (51 CÂU):</div>
-                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                        ${prepJumpPillsHtml}
-                        <button type="button" onclick="document.getElementById('prep-extra-legacy-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" style="padding: 8px 14px; border-radius: 999px; border: 2px solid #e2e8f0; background: white; color: #475569; font-weight: 700; font-size: 0.88rem; cursor: pointer;">
-                            📚 Bài chọn từ &amp; dịch câu ↓
-                        </button>
+                <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 16px 18px; margin-bottom: 22px; display: grid; gap: 12px;">
+                    <div>
+                        <div style="font-size: 0.8rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px;">📝 Phần A — Điền &amp; Chọn giới từ (Bài 1 → Bài 5)</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">${drillBtnsHtml}</div>
+                    </div>
+                    <div style="border-top: 1px dashed #cbd5e1; padding-top: 10px;">
+                        <div style="font-size: 0.8rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px;">✍️ Phần B — Dịch câu áp dụng (Bài 6 → Bài 7)</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">${transBtnsHtml}</div>
                     </div>
                 </div>
 
-                ${prepTopicCardsHtml}
-
-                <div id="prep-extra-legacy-section" style="margin: 36px 0 24px 0; padding: 10px 16px; background: #f1f5f9; border-left: 5px solid var(--primary-color); border-radius: 10px; font-weight: 900; color: #334155; font-size: 1.08rem; scroll-margin-top: 20px;">
-                    📚 BÀI TẬP CHỌN TỪ &amp; DỊCH CÂU TỔNG HỢP
-                </div>
-
-                <div style="margin-bottom: 40px;">
-                    <h2 style="color: var(--primary-color); font-size: 1.4rem; margin-bottom: 16px;">BÀI TẬP THÊM 1 (CHỌN TỪ ĐÚNG)</h2>
-                    <p style="font-size: 1.05rem; color: #475569; margin-bottom: 24px;"><i>Chọn từ trong ngoặc để điền vào chỗ trống sao cho phù hợp.</i></p>
-                    <div>${extra1Html}</div>
-                    <div style="margin-top: 24px; text-align: center;">
-                        <button onclick="window.submitPrepositionsExtra1()" style="padding: 12px 32px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.1)'">NỘP BÀI & KIỂM TRA KẾT QUẢ</button>
-                    </div>
-                </div>
-
-                <div style="margin-bottom: 40px;">
-                    <h2 style="color: var(--primary-color); font-size: 1.4rem; margin-bottom: 16px;">BÀI TẬP THÊM 2 (LUYỆN TẬP CHUNG 1)</h2>
-                    <p style="font-size: 1.05rem; color: #475569; margin-bottom: 24px;"><i>Dịch các câu sau sang tiếng Anh, chú ý sử dụng đúng giới từ và thì của động từ.</i></p>
-                    <div>${extra2Html}</div>
-                    <div style="margin-top: 24px; text-align: center;">
-                        <button onclick="window.submitPrepositionsExtra2()" style="padding: 12px 32px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.1)'">NỘP BÀI & KIỂM TRA KẾT QUẢ</button>
-                    </div>
-                </div>
-
-                <div style="margin-bottom: 40px;">
-                    <h2 style="color: var(--primary-color); font-size: 1.4rem; margin-bottom: 16px;">BÀI TẬP THÊM 3 (LUYỆN TẬP CHUNG 2)</h2>
-                    <p style="font-size: 1.05rem; color: #475569; margin-bottom: 24px;"><i>Dịch các câu sau sang tiếng Anh, chú ý các cụm động từ/tính từ đi kèm giới từ.</i></p>
-                    <div>${extra3Html}</div>
-                    <div style="margin-top: 24px; text-align: center;">
-                        <button onclick="window.submitPrepositionsExtra3()" style="padding: 12px 32px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.1)'">NỘP BÀI & KIỂM TRA KẾT QUẢ</button>
-                    </div>
-                </div>
-
+                ${activeExerciseHtml}
+                ${navFooterHtml}
             </div>
         `;
     }
@@ -10548,7 +10590,7 @@ window.submitPrepositionsExtra1 = function() {
         }
     });
     if (!completed) return alert("Vui lòng chọn đáp án cho tất cả các câu!");
-    window.showExerciseResult(correct, prepositionsPracticeExtra1.length, "KẾT QUẢ BÀI THÊM 1 (CHỌN TỪ)");
+    window.showExerciseResult(correct, prepositionsPracticeExtra1.length, "KẾT QUẢ BÀI 5 (GIỚI TỪ): CHỌN GIỚI TỪ ĐÚNG");
 }
 
 window.submitPrepositionsExtra2 = async function() {
@@ -10562,7 +10604,7 @@ window.submitPrepositionsExtra2 = async function() {
         })),
         getExpEl: idx => document.getElementById('prepexp_extra2_' + idx),
         incompleteMsg: "Vui lòng trả lời hết các câu hỏi!",
-        title: "KẾT QUẢ LUYỆN TẬP CHUNG 1"
+        title: "KẾT QUẢ BÀI 6 (GIỚI TỪ): DỊCH CÂU TỔNG HỢP 1"
     });
 }
 
@@ -10577,7 +10619,7 @@ window.submitPrepositionsExtra3 = async function() {
         })),
         getExpEl: idx => document.getElementById('prepexp_extra3_' + idx),
         incompleteMsg: "Vui lòng trả lời hết các câu hỏi!",
-        title: "KẾT QUẢ LUYỆN TẬP CHUNG 2"
+        title: "KẾT QUẢ BÀI 7 (GIỚI TỪ): DỊCH CÂU TỔNG HỢP 2"
     });
 }
 
