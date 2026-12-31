@@ -778,28 +778,61 @@ window._getCachedBwUnlockTopics = function(cls) {
     return null;
 };
 
-window.refreshRemoteBwUnlock = async function() {
+window._bwUnlockLastFetchAt = 0;
+
+function _fetchBwUnlockJson(url) {
+    return new Promise((resolve, reject) => {
+        const tryJsonp = () => {
+            const cbName = '__bw_unlock_cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+            const script = document.createElement('script');
+            const timer = setTimeout(() => { cleanup(); reject(new Error('timeout')); }, 10000);
+            function cleanup() {
+                clearTimeout(timer);
+                try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+                if (script && script.parentNode) script.parentNode.removeChild(script);
+            }
+            window[cbName] = (data) => { cleanup(); resolve(data); };
+            script.onerror = () => { cleanup(); reject(new Error('jsonp')); };
+            script.src = url + '&callback=' + encodeURIComponent(cbName);
+            (document.head || document.documentElement).appendChild(script);
+        };
+        if (typeof fetch === 'function') {
+            fetch(url, { cache: 'no-store', redirect: 'follow' })
+                .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+                .then(resolve)
+                .catch(tryJsonp);
+        } else {
+            tryJsonp();
+        }
+    });
+}
+
+window.refreshRemoteBwUnlock = async function(force) {
     if (window._bwUnlockInFlight) return;
+    const now = Date.now();
+    if (!force && (now - window._bwUnlockLastFetchAt) < 8000) return;
     let sso = null;
     try { sso = JSON.parse(localStorage.getItem('vstep_elearning_sso_v1') || 'null'); } catch (_) {}
     if (!sso || sso.isTeacher || sso.isDemo || !sso.classCode || !sso.classPassword || !sso.studentName || !sso.email) return;
     const cls = String(sso.classCode).toUpperCase().trim();
     const apiUrl = 'https://script.google.com/macros/s/AKfycbyV8efK2p2EuHl24OVW3njDJfAl12OOsArvvxgXVX0du1aM1_EbmtkUrkac9d9uZLmL/exec';
     window._bwUnlockInFlight = true;
+    window._bwUnlockLastFetchAt = now;
     try {
         const url = `${apiUrl}?action=student_profile&classCode=${encodeURIComponent(sso.classCode)}&classPassword=${encodeURIComponent(sso.classPassword)}&studentName=${encodeURIComponent(sso.studentName)}&email=${encodeURIComponent(sso.email)}&_t=${Date.now()}`;
-        const resp = await fetch(url, { cache: 'no-store' });
-        const res = await resp.json();
+        const res = await _fetchBwUnlockJson(url);
         if (res && res.ok && Array.isArray(res.assignments)) {
-            const rec = res.assignments.find(a => a && a.siteId === '__UNLOCK_CFG__' && a.siteName === 'vstepbasicwriting');
+            const matches = res.assignments.filter(a => a && a.siteId === '__UNLOCK_CFG__' && a.siteName === 'vstepbasicwriting');
+            const rec = matches.length ? matches[matches.length - 1] : null;
             if (rec && rec.instructions) {
                 const cfg = JSON.parse(rec.instructions);
                 if (cfg && Array.isArray(cfg.topics)) {
-                    const prev = JSON.stringify(window._getCachedBwUnlockTopics(cls));
+                    const norm = arr => Array.isArray(arr) ? JSON.stringify([...arr].sort()) : 'null';
+                    const prev = norm(window._getCachedBwUnlockTopics(cls));
                     try {
                         localStorage.setItem('vstep_remote_unlock_vstepbasicwriting_v1', JSON.stringify({ classCode: cls, cfg, updatedAt: Date.now() }));
                     } catch (_) {}
-                    if (prev !== JSON.stringify(cfg.topics)) {
+                    if (prev !== norm(cfg.topics)) {
                         window.applyClassPermissions();
                         const activeView = document.querySelector('.nav-item.active')?.dataset.target;
                         const onGrid = !!document.querySelector('#content-wrapper .card-grid');
@@ -832,7 +865,7 @@ window.applyClassPermissions = function(classCheck, nameCheck) {
         return;
     }
 
-    const masterPasses = ['cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'cb213', 'cb219', 'onb103', 'b212'];
+    const masterPasses = ['gv', 'ptmn', 'teacher', 'admin', 'cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'cb213', 'cb219', 'onb103', 'b212'];
 
     if (masterPasses.includes(sClass)) {
         // Full access
@@ -849,10 +882,16 @@ window.applyClassPermissions = function(classCheck, nameCheck) {
         }
     }
 };
-setTimeout(() => { if (typeof window.refreshRemoteBwUnlock === 'function') window.refreshRemoteBwUnlock(); }, 800);
+setTimeout(() => { if (typeof window.refreshRemoteBwUnlock === 'function') window.refreshRemoteBwUnlock(true); }, 200);
 document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && typeof window.refreshRemoteBwUnlock === 'function') window.refreshRemoteBwUnlock();
+    if (document.visibilityState === 'visible' && typeof window.refreshRemoteBwUnlock === 'function') window.refreshRemoteBwUnlock(true);
 });
+window.addEventListener('focus', () => {
+    if (typeof window.refreshRemoteBwUnlock === 'function') window.refreshRemoteBwUnlock(false);
+});
+setInterval(() => {
+    if (!document.hidden && typeof window.refreshRemoteBwUnlock === 'function') window.refreshRemoteBwUnlock(false);
+}, 30000);
 
 window.unlockAllTopicsForGiaTue = function() {
     window.applyClassPermissions('b2', 'giatue');
@@ -944,9 +983,11 @@ function renderView(viewId) {
     }
     else if (viewId === 'chapter1') {
         renderTopicsGrid();
+        if (typeof window.refreshRemoteBwUnlock === 'function') window.refreshRemoteBwUnlock(false);
     }
     else if (viewId === 'chapter2') {
         renderChapter2TopicsGrid();
+        if (typeof window.refreshRemoteBwUnlock === 'function') window.refreshRemoteBwUnlock(false);
     }
     else if (viewId === 'practice') {
         if (typeof renderSelfPracticeView === 'function') {
@@ -954,6 +995,7 @@ function renderView(viewId) {
         } else {
             renderPracticeDetail();
         }
+        if (typeof window.refreshRemoteBwUnlock === 'function') window.refreshRemoteBwUnlock(false);
     }
     else if (viewId === 'review') {
         if (typeof renderFinalReviewView === 'function') {

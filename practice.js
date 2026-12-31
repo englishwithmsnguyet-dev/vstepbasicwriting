@@ -2828,7 +2828,7 @@ window.getTopicStatus = function(topicId) {
         const remoteTopics = window._getCachedBwUnlockTopics(sClass.toUpperCase());
         if (Array.isArray(remoteTopics)) return remoteTopics.includes(topicId) ? 'unlocked' : 'locked';
     }
-    const masterPasses = ['cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'cb213', 'cb219', 'onb103', 'b212'];
+    const masterPasses = ['gv', 'ptmn', 'teacher', 'admin', 'cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'cb213', 'cb219', 'onb103', 'b212'];
     if (masterPasses.includes(sClass)) {
         return 'unlocked';
     }
@@ -3138,7 +3138,7 @@ window.switchSelfTopic = function(topicId) {
         };
         const enteredPass = pass.trim().toLowerCase().replace(/^(lop|lớp)\s*/i, '').replace(/\s+/g, '');
         const validPasses = topicPasswords[topicId] || fullPasses;
-        const masterPasses = ['cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'cb213', 'cb219', 'onb103', 'b212'];
+        const masterPasses = ['gv', 'ptmn', 'teacher', 'admin', 'cb206', 'cb211', 'cb210', 'missnguyet2026', 'cb212', 'cb213', 'cb219', 'onb103', 'b212'];
         
         if (enteredPass && (validPasses.includes(enteredPass) || masterPasses.includes(enteredPass))) {
             if (typeof topicsData !== 'undefined') {
