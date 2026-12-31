@@ -702,6 +702,10 @@ window.handleReviewInput = function(testId, qIdx, value) {
 
 // Bắt đầu làm bài (khi bấm nút "Bắt đầu làm bài")
 window.startReviewTestSession = function(testId) {
+    if (typeof window.isFinalReviewUnlocked === 'function' && !window.isFinalReviewUnlocked()) {
+        renderFinalReviewView();
+        return;
+    }
     reviewStarted[testId] = true;
     renderFinalReviewView();
     window.startReviewTimer(testId);
@@ -786,6 +790,10 @@ window.toggleReviewHints = function(testId, qIdx) {
 
 // Chuyển đề thi
 window.switchReviewTest = function(testId) {
+    if (typeof window.isFinalReviewUnlocked === 'function' && !window.isFinalReviewUnlocked()) {
+        renderFinalReviewView();
+        return;
+    }
     currentReviewTestId = testId;
     renderFinalReviewView();
 };
@@ -922,6 +930,10 @@ window.checkSingleReviewSentence = async function(testId, qIdx) {
 
 // NỘP BÀI & KIỂM TRA ĐÁP ÁN (Rà soát toàn diện, chấm điểm, bắt lỗi chi tiết)
 window.submitFinalReview = async function(testId, isAutoSubmit = false) {
+    if (typeof window.isFinalReviewUnlocked === 'function' && !window.isFinalReviewUnlocked()) {
+        renderFinalReviewView();
+        return;
+    }
     const test = finalReviewTests.find(t => t.id === testId);
     if (!test) return;
 
@@ -1166,6 +1178,51 @@ function showComprehensiveScorecard(test, perfectCount, totalScore, detailReport
 window.renderFinalReviewView = function() {
     const contentWrapper = document.getElementById('content-wrapper');
     if (!contentWrapper) return;
+
+    const lockInfo = typeof window.getFinalReviewLockInfo === 'function'
+        ? window.getFinalReviewLockInfo()
+        : { unlocked: true, unlockedCount: 9, totalCount: 9, lockedNames: [] };
+
+    if (!lockInfo.unlocked) {
+        Object.keys(reviewTimers).forEach(tid => {
+            if (reviewTimers[tid]) {
+                clearInterval(reviewTimers[tid]);
+                reviewTimers[tid] = null;
+            }
+        });
+        const lockedText = lockInfo.lockedNames.length
+            ? `Chủ điểm chưa mở: <b>${lockInfo.lockedNames.join(', ')}</b>.`
+            : 'Vui lòng hoàn thành và chờ giáo viên mở toàn bộ các chủ điểm.';
+        contentWrapper.innerHTML = `
+            <div class="content-fade-in fr-shell">
+                <div class="fr-hero">
+                    <div>
+                        <div class="fr-hero-eyebrow"><i class="fa-solid fa-graduation-cap"></i> VSTEP Writing B1–B2 • Tổng ôn tập</div>
+                        <h1 class="fr-hero-title">Luyện Tập Dịch Câu Tổng Hợp</h1>
+                        <p class="fr-hero-sub">4 đề thực hành bám sát toàn bộ chủ điểm ngữ pháp Chương 1 &amp; Chương 2.</p>
+                    </div>
+                    <div class="fr-hero-stat">
+                        <div class="fr-hero-stat-num">${lockInfo.unlockedCount} / ${lockInfo.totalCount}</div>
+                        <div class="fr-hero-stat-lbl">Chủ điểm đã mở</div>
+                    </div>
+                </div>
+                <div class="sp-locked-card">
+                    <div class="sp-locked-ico">🔒</div>
+                    <h3>Phần Tổng ôn tập chưa được mở khóa</h3>
+                    <p>Lớp của bạn cần được mở đủ <b>${lockInfo.totalCount}/${lockInfo.totalCount} chủ điểm</b> trước khi làm phần Tổng ôn tập.<br>${lockedText}</p>
+                    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                        <button type="button" class="fr-btn-primary" onclick="document.querySelector('.nav-item[data-target=\\'practice\\']')?.click()">
+                            🎯 Qua Tự luyện tập
+                        </button>
+                        <button type="button" class="fr-btn-ghost" onclick="if (typeof window.refreshRemoteBwUnlock === 'function') window.refreshRemoteBwUnlock(true).then(() => window.renderFinalReviewView());">
+                            🔄 Kiểm tra lại
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+        return;
+    }
 
     const curTest = finalReviewTests.find(t => t.id === currentReviewTestId) || finalReviewTests[0];
     const isStarted = !!reviewStarted[curTest.id];

@@ -839,6 +839,7 @@ window.refreshRemoteBwUnlock = async function(force) {
                         if (activeView === 'chapter1' && onGrid && typeof renderTopicsGrid === 'function') renderTopicsGrid();
                         if (activeView === 'chapter2' && onGrid && typeof renderChapter2TopicsGrid === 'function') renderChapter2TopicsGrid();
                         if (activeView === 'practice' && typeof renderSelfPracticeView === 'function') renderSelfPracticeView();
+                        if (activeView === 'review' && typeof renderFinalReviewView === 'function') renderFinalReviewView();
                     }
                 }
             }
@@ -882,6 +883,42 @@ window.applyClassPermissions = function(classCheck, nameCheck) {
         }
     }
 };
+window.getFinalReviewLockInfo = function() {
+    if (typeof window.applyClassPermissions === 'function') {
+        window.applyClassPermissions();
+    }
+    const labels = [
+        ['components', 'Thành phần câu'],
+        ['structures', 'Cấu trúc câu'],
+        ['nouns', 'Danh từ'],
+        ['pronouns', 'Đại từ'],
+        ['verbs', 'Động từ'],
+        ['prepositions', 'Giới từ'],
+        ['adjectives', 'Tính từ'],
+        ['adverbs', 'Trạng từ'],
+        ['conjunctions', 'Từ nối']
+    ];
+    const locked = labels.filter(([id]) => {
+        if (typeof window.getTopicStatus === 'function') {
+            return window.getTopicStatus(id) !== 'unlocked';
+        }
+        const t = (typeof topicsData !== 'undefined' ? topicsData : [])
+            .concat(typeof chapter2TopicsData !== 'undefined' ? chapter2TopicsData : [])
+            .find(x => x.id === id);
+        return !t || t.status !== 'unlocked';
+    }).map(([, label]) => label);
+    return {
+        unlocked: locked.length === 0,
+        unlockedCount: labels.length - locked.length,
+        totalCount: labels.length,
+        lockedNames: locked
+    };
+};
+
+window.isFinalReviewUnlocked = function() {
+    return window.getFinalReviewLockInfo().unlocked;
+};
+
 setTimeout(() => { if (typeof window.refreshRemoteBwUnlock === 'function') window.refreshRemoteBwUnlock(true); }, 200);
 document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && typeof window.refreshRemoteBwUnlock === 'function') window.refreshRemoteBwUnlock(true);
@@ -1001,6 +1038,7 @@ function renderView(viewId) {
         if (typeof renderFinalReviewView === 'function') {
             renderFinalReviewView();
         }
+        if (typeof window.refreshRemoteBwUnlock === 'function') window.refreshRemoteBwUnlock(false);
     }
 }
 
@@ -3441,6 +3479,7 @@ window.saveStudentInfo = function() {
     if (currentView === 'chapter1') renderTopicsGrid();
     else if (currentView === 'chapter2') renderChapter2TopicsGrid();
     else if (currentView === 'practice' && typeof renderSelfPracticeView === 'function') renderSelfPracticeView();
+    else if (currentView === 'review' && typeof renderFinalReviewView === 'function') renderFinalReviewView();
 }
 
 // Initial Render
