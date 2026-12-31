@@ -983,36 +983,56 @@ function renderView(viewId) {
     
     if (viewId === 'home') {
         html = `
-            <div class="home-container" style="margin-top: 40px; text-align: center;">
-                <div class="home-image" style="margin-bottom: 24px;">
-                    <img src="https://media.giphy.com/media/LmNwrBhejkK9EFP504/giphy.gif" alt="Cat studying" style="width: 180px; height: 180px; object-fit: cover; border-radius: 50%; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 4px solid #fff;">
+            <div class="home-container" style="margin-top: 24px; text-align: center; padding-bottom: 48px;">
+                <div class="home-image" style="margin-bottom: 20px;">
+                    <img src="https://media.giphy.com/media/LmNwrBhejkK9EFP504/giphy.gif" alt="Cat studying" style="width: 168px; height: 168px; object-fit: cover; border-radius: 50%; box-shadow: 0 8px 24px rgba(139, 92, 246, 0.22); border: 4px solid #fff;">
                 </div>
-                <h2 style="font-size: 2rem; margin-bottom: 16px; color: var(--primary-color);">HƯỚNG DẪN HỌC</h2>
-                <div style="font-size: 1.1rem; color: var(--text-main); max-width: 600px; margin: 0 auto; text-align: left; background: var(--bg-card); padding: 32px 24px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
-                    <div style="margin-bottom: 24px; text-align: center;">Chào mừng bạn đến với hệ thống học tập của <strong>MISS NGUYET</strong>.</div>
-                    <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 24px;">
-                        <li style="display: flex; flex-direction: column; gap: 6px;">
-                            <div style="display: flex; align-items: center; gap: 12px;">
-                                <span style="background: var(--primary-light); color: var(--primary-color); padding: 6px 14px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; min-width: 90px; text-align: center;">BƯỚC 01</span> 
-                                <b style="font-size: 1.15rem;">Học lại nội dung lý thuyết.</b>
+                <div class="hg-card">
+                    <div class="hg-head">
+                        <span class="hg-eyebrow"><i class="fa-solid fa-graduation-cap"></i> Basic Writing • VSTEP</span>
+                        <h2 class="hg-title">HƯỚNG DẪN HỌC</h2>
+                        <p class="hg-sub">Chào mừng bạn đến với hệ thống học tập của <strong>MISS NGUYET</strong>. Hãy làm theo 4 bước sau để đạt hiệu quả tốt nhất.</p>
+                    </div>
+
+                    <div class="hg-steps">
+                        <div class="hg-step">
+                            <div class="hg-step-num">01</div>
+                            <div class="hg-step-body">
+                                <div class="hg-step-title">Học kỹ lý thuyết</div>
+                                <p class="hg-step-desc">Ôn tập khái niệm, quy tắc và ví dụ trong từng chủ điểm ở <b>Chương 01</b> và <b>Chương 02</b> trước khi làm bài.</p>
                             </div>
-                            <div style="padding-left: 102px; font-size: 1rem; color: var(--text-muted); line-height: 1.5;">Ôn tập kỹ lưỡng các kiến thức trọng tâm, khái niệm và cấu trúc trong từng chủ điểm trước khi thực hành.</div>
-                        </li>
-                        <li style="display: flex; flex-direction: column; gap: 6px;">
-                            <div style="display: flex; align-items: center; gap: 12px;">
-                                <span style="background: var(--primary-light); color: var(--primary-color); padding: 6px 14px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; min-width: 90px; text-align: center;">BƯỚC 02</span> 
-                                <b style="font-size: 1.15rem;">Làm bài tập áp dụng.</b>
+                        </div>
+
+                        <div class="hg-step">
+                            <div class="hg-step-num">02</div>
+                            <div class="hg-step-body">
+                                <div class="hg-step-title">Làm bài tập áp dụng</div>
+                                <p class="hg-step-desc">Hoàn thành trọn vẹn các bài tập ngay sau mỗi chủ điểm để ghi nhớ chắc chắn cách dùng từng cấu trúc và từ loại.</p>
                             </div>
-                            <div style="padding-left: 102px; font-size: 1rem; color: var(--text-muted); line-height: 1.5;">Vận dụng kiến thức vừa học để tư duy và hoàn thành trọn vẹn 10 câu hỏi xác định thành phần.</div>
-                        </li>
-                        <li style="display: flex; flex-direction: column; gap: 6px;">
-                            <div style="display: flex; align-items: center; gap: 12px;">
-                                <span style="background: var(--primary-light); color: var(--primary-color); padding: 6px 14px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; min-width: 90px; text-align: center;">BƯỚC 03</span> 
-                                <b style="font-size: 1.15rem;">Báo cáo kết quả.</b>
+                        </div>
+
+                        <div class="hg-step">
+                            <div class="hg-step-num">03</div>
+                            <div class="hg-step-body">
+                                <div class="hg-step-title">Tự luyện tập &amp; Tổng ôn tập</div>
+                                <p class="hg-step-desc">Củng cố thêm với <b>45 bài Tự luyện tập</b> theo từng chủ điểm và <b>4 đề Tổng ôn tập</b> (mở khi lớp hoàn thành 9/9 chủ điểm).</p>
                             </div>
-                            <div style="padding-left: 102px; font-size: 1rem; color: var(--text-muted); line-height: 1.5;">Nhấn "NỘP BÀI" để hệ thống chấm điểm và tự động gửi bảng điểm về cho giáo viên đánh giá.</div>
-                        </li>
-                    </ul>
+                        </div>
+
+                        <div class="hg-step">
+                            <div class="hg-step-num">04</div>
+                            <div class="hg-step-body">
+                                <div class="hg-step-title">Nộp bài &amp; xem kết quả</div>
+                                <p class="hg-step-desc">Nhấn <b>NỘP BÀI &amp; KIỂM TRA KẾT QUẢ</b> để hệ thống chấm điểm, giải thích chi tiết và gửi báo cáo cho giáo viên.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hg-rules">
+                        <div class="hg-rule"><i class="fa-solid fa-check-circle"></i> Viết hoa chữ cái đầu câu</div>
+                        <div class="hg-rule"><i class="fa-solid fa-check-circle"></i> Có dấu câu cuối câu</div>
+                        <div class="hg-rule"><i class="fa-solid fa-ban"></i> Không dùng dạng viết tắt</div>
+                    </div>
                 </div>
             </div>
         `;

@@ -4330,6 +4330,187 @@ body.dark-theme .login-footer-signature a:hover {
     .sp-footer-bar { justify-content: center; }
 }
 
+/* ==========================================================================
+   HOME GUIDE CARD (HƯỚNG DẪN HỌC — TRANG CHỦ)
+   ========================================================================== */
+.hg-card {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+}
+
+.hg-head {
+    background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 58%, #a78bfa 100%);
+    color: #ffffff;
+    padding: 26px 32px 24px 32px;
+    text-align: center;
+}
+
+.hg-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.hg-title {
+    margin: 0 0 8px 0;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+}
+
+.hg-sub {
+    margin: 0 auto;
+    max-width: 520px;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.94);
+    font-weight: 400;
+}
+
+.hg-sub strong {
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.hg-steps {
+    padding: 28px 32px 12px 32px;
+    display: flex;
+    flex-direction: column;
+}
+
+.hg-step {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding-bottom: 22px;
+}
+
+.hg-step:last-child {
+    padding-bottom: 14px;
+}
+
+.hg-step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 21px;
+    top: 46px;
+    bottom: 2px;
+    width: 2px;
+    background: linear-gradient(180deg, #ddd6fe 0%, #ede9fe 100%);
+}
+
+[data-theme="dark"] .hg-step:not(:last-child)::before {
+    background: rgba(167, 139, 250, 0.28);
+}
+
+.hg-step-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: var(--primary-light);
+    color: var(--primary-color);
+    border: 1.5px solid #ddd6fe;
+    font-size: 1.05rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+[data-theme="dark"] .hg-step-num {
+    border-color: rgba(167, 139, 250, 0.4);
+}
+
+.hg-step-body {
+    flex: 1;
+    min-width: 0;
+    padding-top: 2px;
+}
+
+.hg-step-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.hg-step-desc {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.hg-step-desc b {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.hg-rules {
+    background: var(--bg-app);
+    border-top: 1px solid var(--border-color);
+    padding: 15px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 22px;
+    flex-wrap: wrap;
+}
+
+.hg-rule {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.hg-rule i {
+    color: var(--primary-color);
+    font-size: 0.95rem;
+}
+
+.hg-card .fa-solid {
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+}
+
+.hg-rule i.fa-ban {
+    color: #dc2626;
+}
+
+@media (max-width: 600px) {
+    .hg-head { padding: 22px 18px 20px 18px; }
+    .hg-title { font-size: 1.45rem; }
+    .hg-steps { padding: 22px 18px 8px 18px; }
+    .hg-step { gap: 13px; padding-bottom: 18px; }
+    .hg-step-num { width: 38px; height: 38px; font-size: 0.95rem; border-radius: 10px; }
+    .hg-step:not(:last-child)::before { left: 18px; top: 40px; }
+    .hg-rules { flex-direction: column; align-items: flex-start; padding: 14px 18px; gap: 8px; }
+}
+
 
 
 
