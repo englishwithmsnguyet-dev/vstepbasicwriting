@@ -4345,9 +4345,9 @@ body.dark-theme .login-footer-signature a:hover {
 }
 
 .hg-head {
-    background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 58%, #a78bfa 100%);
+    background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 58%, #8b5cf6 100%);
     color: #ffffff;
-    padding: 26px 32px 24px 32px;
+    padding: 28px 30px 26px 30px;
     text-align: center;
 }
 
@@ -4359,27 +4359,31 @@ body.dark-theme .login-footer-signature a:hover {
     font-weight: 700;
     letter-spacing: 0.8px;
     text-transform: uppercase;
-    background: rgba(255, 255, 255, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.32);
     padding: 4px 14px;
     border-radius: 999px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
+.home-container .hg-head h2.hg-title,
 .hg-title {
     margin: 0 0 8px 0;
     font-size: 1.75rem;
     font-weight: 800;
     letter-spacing: 0.5px;
     color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
 }
 
+.home-container .hg-head p.hg-sub,
 .hg-sub {
     margin: 0 auto;
-    max-width: 520px;
+    max-width: 500px;
     font-size: 0.98rem;
     line-height: 1.6;
-    color: rgba(255, 255, 255, 0.94);
+    color: rgba(255, 255, 255, 0.96);
     font-weight: 400;
 }
 
@@ -4454,9 +4458,10 @@ body.dark-theme .login-footer-signature a:hover {
     margin-bottom: 4px;
 }
 
+.home-container .hg-step-body p.hg-step-desc,
 .hg-step-desc {
     margin: 0;
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     line-height: 1.6;
     color: var(--text-muted);
     font-weight: 400;
