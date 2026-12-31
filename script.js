@@ -3453,6 +3453,24 @@ window.submitAllAnswers = function() {
 
 
 
+window.syncSidebarProfile = function(name, className) {
+    const lblEl = document.getElementById('sb-user-label');
+    const nameEl = document.getElementById('sb-user-name');
+    if (!lblEl || !nameEl) return;
+    const n = String(name || '').trim();
+    const c = String(className || '').trim();
+    if (!n && !c) {
+        lblEl.textContent = 'HỌC VIÊN';
+        nameEl.textContent = 'Chưa đăng nhập';
+        return;
+    }
+    const cUp = c.toUpperCase().replace(/^(LỚP|LOP|CLASS)\s*/i, '').replace(/\s+/g, '');
+    const nNorm = n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd');
+    const isTeacher = cUp === 'GV' || cUp === 'TEACHER' || cUp === 'PTMN' || nNorm === 'ptmn' || nNorm.includes('miss nguyet') || nNorm.includes('co nguyet');
+    lblEl.textContent = isTeacher ? 'GIÁO VIÊN' : 'HỌC VIÊN';
+    nameEl.textContent = c ? `${n} (${c})` : n;
+};
+
 // Login logic
 window.saveStudentInfo = function() {
     const name = document.getElementById('student-name').value.trim();
@@ -3490,6 +3508,7 @@ window.saveStudentInfo = function() {
     // Cập nhật thông tin học viên trên thanh tiêu đề
     const infoEl = document.getElementById('student-info-display');
     if (infoEl) infoEl.textContent = `🎓 Học viên: ${name} (${className})`;
+    window.syncSidebarProfile(name, className);
 
     // Phân quyền theo lớp (CB220: Chương 1 + từ loại tới động từ; Master gồm CB219: mở hết)
     if (typeof window.applyClassPermissions === 'function') {
@@ -3517,6 +3536,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const infoEl = document.getElementById('student-info-display');
         if (infoEl) infoEl.textContent = `🎓 Học viên: ${prevName} (${prevClass})`;
     }
+    if (typeof window.syncSidebarProfile === 'function') window.syncSidebarProfile(prevName, prevClass);
     if (typeof window.applyClassPermissions === 'function') {
         window.applyClassPermissions(prevClass, prevName);
     }
