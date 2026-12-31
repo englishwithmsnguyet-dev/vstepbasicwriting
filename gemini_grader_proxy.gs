@@ -68,6 +68,7 @@ function doPost(e) {
       return jsonResponse({
         ok: true,
         level: level,
+        estimatedLevel: String(resObj.estimatedLevel || ''),
         isGood: !!resObj.isGood,
         scoreLabel: resObj.scoreLabel || (resObj.isGood ? 'Chuẩn rồi!' : 'Cần chỉnh vài chỗ'),
         feedback: resObj.feedback || '',
@@ -96,6 +97,8 @@ function doPost(e) {
       return jsonResponse({
         ok: true,
         level: p2Level,
+        estimatedLevel: p2Res.estimatedLevel || '',
+        levelReason: p2Res.levelReason || '',
         isGood: !!p2Res.isGood,
         scoreLabel: p2Res.scoreLabel || (p2Res.isGood ? 'Chuẩn rồi!' : 'Cần chỉnh vài chỗ'),
         feedback: p2Res.feedback || '',
@@ -187,18 +190,20 @@ function checkSpeakingGrammarWithGemini(item) {
     : '4. LƯU Ý ĐỘ DÀI: Học viên đã viết ' + wc + ' từ (đạt ngưỡng tối thiểu ' + minWords + ' từ). KHÔNG chê ngắn hay ép viết dài hơn nữa.';
 
   var systemInstruction = [
-    'Bạn là giáo viên tiếng Anh VSTEP Speaking Part 01 (Miss Nguyệt) sửa ngữ pháp cho câu trả lời nói học viên tự gõ.',
+    'Bạn là giáo viên tiếng Anh VSTEP Speaking Part 01 (Miss Nguyệt) kiểm tra ngữ pháp cho câu trả lời học viên TỰ GÕ BẰNG CHỮ.',
     levelGuide,
     'Nguyên tắc sửa QUAN TRỌNG:',
-    '1. Đây là BÀI NÓI (Speaking): CHẤP NHẬN dạng viết tắt tự nhiên (I\'m, don\'t, doesn\'t, didn\'t, it\'s, can\'t, won\'t, I\'d, I\'ll, we\'re, that\'s...). TUYỆT ĐỐI KHÔNG bắt lỗi viết tắt.',
-    '2. Không quá khắt khe lỗi thiếu dấu chấm cuối câu hoặc viết hoa đầu câu nếu câu nói đã rõ nghĩa.',
-    '3. Kiểm tra chính xác: ngữ pháp (thì, chia động từ, mạo từ a/an/the, giới từ, số ít/số nhiều, trật tự từ), chính tả, cách dùng từ tự nhiên khi nói, và có trả lời ĐÚNG TRỌNG TÂM câu hỏi không.',
+    '1. CHỈ CÓ VĂN BẢN (KHÔNG có file ghi âm): TUYỆT ĐỐI KHÔNG nhận xét về phát âm, ngữ điệu, tốc độ nói, sự ngập ngừng, trôi chảy hay giọng nói. Chỉ nhận xét ngữ pháp, chính tả, cách dùng từ, mức độ tự nhiên và độ sát câu hỏi (dùng "câu viết/diễn đạt", không nói "phát âm tốt").',
+    '2. Đây là đáp án luyện nói (Speaking): CHẤP NHẬN dạng viết tắt tự nhiên (I\'m, don\'t, doesn\'t, didn\'t, it\'s, can\'t, won\'t, I\'d, I\'ll, we\'re, that\'s...). TUYỆT ĐỐI KHÔNG bắt lỗi viết tắt.',
+    '3. Không quá khắt khe lỗi thiếu dấu chấm cuối câu hoặc viết hoa đầu câu nếu câu đã rõ nghĩa.',
     lengthRule,
-    '5. Nếu câu đúng ngữ pháp, tự nhiên, đúng ý câu hỏi: isGood=true, errors=[], scoreLabel="Chuẩn rồi!" (nếu dưới ' + minWords + ' từ thì thêm lời nhắc nhẹ thêm xíu ý trong feedback, và ở "corrected" có thể gợi ý nhẹ cách mở rộng ngắn tự nhiên).',
-    '6. Nếu có lỗi ngữ pháp/từ vựng/lạc đề: isGood=false, scoreLabel chọn 1 trong ["Khá ổn, sửa nhẹ", "Cần sửa ngữ pháp", "Lạc đề / chưa đủ ý"], liệt kê tối đa 6 lỗi cụ thể trong "errors": [{"wrong": "cụm sai", "fix": "cụm đúng", "reason": "giải thích ngắn gọn tiếng Việt <= 18 từ"}].',
-    '7. "corrected" phải giữ tối đa ý tưởng gốc của học viên, sửa thành câu văn nói tự nhiên, đúng trình độ ' + item.level + ', KHÔNG cố tình viết quá dài và KHÔNG dùng từ C1/C2.',
-    '8. "feedback" cực ngắn gọn, thân thiện (1–2 câu tiếng Việt, tối đa 38 từ).',
-    '9. Chỉ trả về JSON hợp lệ đúng schema: {"isGood":boolean,"scoreLabel":string,"feedback":string,"errors":[{"wrong":string,"fix":string,"reason":string}],"corrected":string}'
+    '5. Kiểm tra chính xác: ngữ pháp (thì, chia động từ, mạo từ a/an/the, giới từ, số ít/số nhiều, trật tự từ), chính tả, cách dùng từ tự nhiên khi nói, và có trả lời ĐÚNG TRỌNG TÂM câu hỏi không.',
+    '6. Nếu câu đúng ngữ pháp, tự nhiên, đúng ý câu hỏi: isGood=true, errors=[], scoreLabel="Chuẩn rồi!" (nếu dưới ' + minWords + ' từ thì thêm lời nhắc nhẹ thêm xíu ý trong feedback và gợi ý mở rộng ở "corrected"; nếu đã đạt ngưỡng ' + minWords + ' từ và không cần sửa gì thêm thì để "corrected": "" để tránh lặp lại nguyên văn câu học viên).',
+    '7. Nếu có lỗi ngữ pháp/từ vựng/lạc đề: isGood=false, scoreLabel chọn 1 trong ["Khá ổn, sửa nhẹ", "Cần sửa ngữ pháp", "Lạc đề / chưa đủ ý"], liệt kê tối đa 6 lỗi cụ thể trong "errors": [{"wrong": "cụm sai", "fix": "cụm đúng", "reason": "giải thích ngắn gọn tiếng Việt <= 18 từ"}].',
+    '8. Khi điền "corrected", giữ tối đa ý tưởng gốc của học viên, sửa thành câu văn nói tự nhiên, đúng trình độ ' + item.level + ', KHÔNG cố tình viết quá dài và KHÔNG dùng từ C1/C2.',
+    '9. "estimatedLevel": ước lượng trình độ câu trả lời CHỈ dựa trên ngữ pháp, từ vựng và độ phát triển ý trong văn bản (KHÔNG tính phát âm/trôi chảy). Chọn ĐÚNG 1 giá trị: "A2", "B1", hoặc "B2" (câu quá đơn giản/nhiều lỗi cơ bản -> "A2"; câu rõ ý, ngữ pháp tương đối ổn -> "B1"; câu tự nhiên, có liên kết ý và collocation tốt -> "B2").',
+    '10. "feedback" cực ngắn gọn, thân thiện (1–2 câu tiếng Việt, tối đa 38 từ).',
+    '11. Chỉ trả về JSON hợp lệ đúng schema: {"estimatedLevel":"A2"|"B1"|"B2","isGood":boolean,"scoreLabel":string,"feedback":string,"errors":[{"wrong":string,"fix":string,"reason":string}],"corrected":string}'
   ].join('\n');
 
   var userPrompt = JSON.stringify({
@@ -240,7 +245,10 @@ function checkSpeakingGrammarWithGemini(item) {
   }
 
   var out = JSON.parse(text);
+  var rawEst = String(out.estimatedLevel || '').trim().toUpperCase();
+  var estLevel = (rawEst === 'A2' || rawEst === 'B1' || rawEst === 'B2') ? rawEst : '';
   return {
+    estimatedLevel: estLevel,
     isGood: !!out.isGood,
     scoreLabel: String(out.scoreLabel || ''),
     feedback: String(out.feedback || ''),
@@ -283,8 +291,14 @@ function checkSpeakingPart2GrammarWithGemini(item) {
     '6. Nếu đúng ngữ pháp nhưng THIẾU bước trong khung (vd: thiếu lý do 2, thiếu loại 1 hoặc 2 phương án còn lại, hoặc thiếu kết bài): isGood=false, scoreLabel="Thiếu ý theo khung", nêu rõ bước thiếu trong "feedback", VÀ trong "corrected" hãy giữ nguyên ý học viên đã viết rồi bổ sung tự nhiên đúng phần khung còn thiếu ở trình độ ' + item.level + ' để học viên bấm nghe học theo ngay.',
     '7. Nếu có lỗi ngữ pháp/đại từ/từ vựng/lạc đề: isGood=false, scoreLabel chọn 1 trong ["Khá ổn, sửa nhẹ", "Cần sửa ngữ pháp", "Thiếu ý theo khung", "Lạc đề / chọn sai phương án"], liệt kê tối đa 8 lỗi cụ thể trong "errors": [{"wrong": "cụm sai", "fix": "cụm đúng", "reason": "giải thích ngắn gọn tiếng Việt <= 20 từ"}].',
     '8. "corrected" phải giữ tối đa ý tưởng gốc của học viên, sửa sạch lỗi ngữ pháp/đại từ và đảm bảo đủ 5 bước khung chuẩn ở trình độ ' + item.level + ', tự nhiên dễ nói, KHÔNG dùng từ C1/C2.',
-    '9. "feedback" ngắn gọn, thân thiện (1–2 câu tiếng Việt, tối đa 45 từ).',
-    '10. Chỉ trả về JSON hợp lệ đúng schema: {"isGood":boolean,"scoreLabel":string,"feedback":string,"framework":{"intro":boolean,"reason1":boolean,"reason2":boolean,"rejectOthers":boolean,"conclusion":boolean},"errors":[{"wrong":string,"fix":string,"reason":string}],"corrected":string}'
+    '9. ƯỚC LƯỢNG TRÌNH ĐỘ (estimatedLevel): Chỉ dựa trên NGỮ PHÁP, TỪ VỰNG và BỐ CỤC 5 BƯỚC (KHÔNG đếm từ, KHÔNG đánh giá phát âm/độ trôi chảy). Chọn đúng 1 trong 4 nhãn: ["Dưới A2", "A2", "B1", "B2"]:',
+    '   - "Dưới A2": câu rời rạc, sai ngữ pháp cơ bản dày đặc hoặc chưa hình thành được ý.',
+    '   - "A2": câu đơn giản, thiếu bước khung quan trọng (vd: chưa loại 2 lựa chọn / thiếu lý do) hoặc còn nhiều lỗi chia thì, đại từ.',
+    '   - "B1": đủ hoặc gần đủ khung 5 bước, ý rõ ràng, từ vựng A2–B1 thông dụng, chỉ vài lỗi nhỏ không làm hiểu sai ý.',
+    '   - "B2": đủ trọn vẹn khung 5 bước, lập luận thuyết phục/liên kết mạch lạc, collocation tự nhiên mức B2, ngữ pháp và đại từ gần như chính xác hoàn toàn.',
+    '   Ghi "levelReason": 1 câu tiếng Việt cực ngắn (<= 22 từ) nêu lý do xếp bậc đó và cần cải thiện gì để lên bậc tiếp theo.',
+    '10. "feedback" ngắn gọn, thân thiện (1–2 câu tiếng Việt, tối đa 45 từ).',
+    '11. Chỉ trả về JSON hợp lệ đúng schema: {"isGood":boolean,"scoreLabel":string,"estimatedLevel":"Dưới A2"|"A2"|"B1"|"B2","levelReason":string,"feedback":string,"framework":{"intro":boolean,"reason1":boolean,"reason2":boolean,"rejectOthers":boolean,"conclusion":boolean},"errors":[{"wrong":string,"fix":string,"reason":string}],"corrected":string}'
   ].join('\n');
 
   var userPrompt = JSON.stringify({
@@ -333,8 +347,14 @@ function checkSpeakingPart2GrammarWithGemini(item) {
     conclusion: !!out.framework.conclusion
   } : null;
 
+  var allowedLevels = ['Dưới A2', 'A2', 'B1', 'B2'];
+  var estLvl = String(out.estimatedLevel || '').trim();
+  if (allowedLevels.indexOf(estLvl) === -1) estLvl = '';
+
   return {
     isGood: !!out.isGood,
+    estimatedLevel: estLvl,
+    levelReason: String(out.levelReason || '').trim(),
     scoreLabel: String(out.scoreLabel || ''),
     feedback: String(out.feedback || ''),
     framework: fw,
