@@ -148,10 +148,10 @@ const selfPracticeData = {
                         {
                                 "q": "Thành phần in đậm trong câu sau đóng vai trò là gì? \"After graduating with honors, Lan became <b>a dedicated English teacher</b>.\"",
                                 "options": [
-                                        "Tân ngữ trực tiếp (Direct Object)",
-                                        "Bổ ngữ cho chủ ngữ (Subject Complement)",
-                                        "Trạng ngữ chỉ cách thức (Adverbial)",
-                                        "Tân ngữ gián tiếp (Indirect Object)"
+                                        "Tân ngữ trực tiếp",
+                                        "Bổ ngữ cho chủ ngữ",
+                                        "Trạng ngữ chỉ cách thức",
+                                        "Tân ngữ gián tiếp"
                                 ],
                                 "a": 1,
                                 "exp": "\"a dedicated English teacher\" đứng sau động từ liên kết (linking verb) \"became\" nhằm mô tả đặc điểm/nghề nghiệp của chủ ngữ Lan, nên là Bổ ngữ (C)."
@@ -159,10 +159,10 @@ const selfPracticeData = {
                         {
                                 "q": "Thành phần in đậm trong câu sau đóng vai trò là gì? \"The company decided to purchase <b>a sophisticated management software</b>.\"",
                                 "options": [
-                                        "Bổ ngữ cho chủ ngữ (Subject Complement)",
-                                        "Trạng ngữ chỉ mục đích (Adverbial)",
-                                        "Tân ngữ trực tiếp (Direct Object)",
-                                        "Bổ ngữ cho tân ngữ (Object Complement)"
+                                        "Bổ ngữ cho chủ ngữ",
+                                        "Trạng ngữ chỉ mục đích",
+                                        "Tân ngữ trực tiếp",
+                                        "Bổ ngữ cho tân ngữ"
                                 ],
                                 "a": 2,
                                 "exp": "\"a sophisticated management software\" chịu tác động trực tiếp từ ngoại động từ \"purchase\" (mua cái gì), không mô tả chủ ngữ, nên là Tân ngữ (O)."
@@ -170,10 +170,10 @@ const selfPracticeData = {
                         {
                                 "q": "Thành phần in đậm trong câu sau đóng vai trò là gì? \"During the winter storm, the weather turned <b>unusually severe and freezing</b>.\"",
                                 "options": [
-                                        "Bổ ngữ cho chủ ngữ (Subject Complement)",
-                                        "Tân ngữ trực tiếp (Direct Object)",
-                                        "Trạng ngữ chỉ thời gian (Adverbial)",
-                                        "Tân ngữ gián tiếp (Indirect Object)"
+                                        "Bổ ngữ cho chủ ngữ",
+                                        "Tân ngữ trực tiếp",
+                                        "Trạng ngữ chỉ thời gian",
+                                        "Tân ngữ gián tiếp"
                                 ],
                                 "a": 0,
                                 "exp": "\"turned\" ở đây là động từ liên kết (linking verb mang nghĩa \"trở nên\"), và tính từ \"unusually severe and freezing\" là Bổ ngữ (C) bổ nghĩa cho chủ ngữ \"the weather\"."
@@ -181,10 +181,10 @@ const selfPracticeData = {
                         {
                                 "q": "Thành phần in đậm trong câu sau đóng vai trò là gì? \"The board of directors appointed Mr. David <b>the new chief executive officer</b>.\"",
                                 "options": [
-                                        "Tân ngữ gián tiếp (Indirect Object)",
-                                        "Trạng ngữ nơi chốn (Adverbial)",
-                                        "Bổ ngữ cho chủ ngữ (Subject Complement)",
-                                        "Bổ ngữ cho tân ngữ (Object Complement)"
+                                        "Tân ngữ gián tiếp",
+                                        "Trạng ngữ nơi chốn",
+                                        "Bổ ngữ cho chủ ngữ",
+                                        "Bổ ngữ cho tân ngữ"
                                 ],
                                 "a": 3,
                                 "exp": "\"the new chief executive officer\" bổ nghĩa cho tân ngữ \"Mr. David\" (chỉ rõ chức vụ mới của tân ngữ), do đó đây là Bổ ngữ cho tân ngữ (Object Complement - C trong cấu trúc S+V+O+C)."
@@ -192,10 +192,10 @@ const selfPracticeData = {
                         {
                                 "q": "Thành phần in đậm trong câu sau đóng vai trò là gì? \"The freshly baked traditional bread in that bakery always smells <b>incredibly delicious</b>.\"",
                                 "options": [
-                                        "Tân ngữ trực tiếp (Direct Object)",
-                                        "Bổ ngữ cho chủ ngữ (Subject Complement)",
-                                        "Trạng từ chỉ cách thức (Adverbial)",
-                                        "Bổ ngữ cho tân ngữ (Object Complement)"
+                                        "Tân ngữ trực tiếp",
+                                        "Bổ ngữ cho chủ ngữ",
+                                        "Trạng ngữ chỉ cách thức",
+                                        "Bổ ngữ cho tân ngữ"
                                 ],
                                 "a": 1,
                                 "exp": "\"smells\" là động từ chỉ tri giác/giác quan (linking verb), theo sau là cụm tính từ \"incredibly delicious\" đóng vai trò là Bổ ngữ (C) cho chủ ngữ bánh mì."
@@ -347,10 +347,10 @@ const selfPracticeData = {
                         {
                                 "q": "Trong câu \"Modern technology enhances educational opportunities worldwide.\", thành phần \"educational opportunities\" đóng vai trò là:",
                                 "options": [
-                                        "Chủ ngữ (Subject)",
-                                        "Bổ ngữ cho chủ ngữ (Subject Complement)",
-                                        "Tân ngữ trực tiếp (Direct Object)",
-                                        "Trạng ngữ chỉ nơi chốn (Adverbial)"
+                                        "Chủ ngữ",
+                                        "Bổ ngữ cho chủ ngữ",
+                                        "Tân ngữ trực tiếp",
+                                        "Trạng ngữ chỉ nơi chốn"
                                 ],
                                 "a": 2,
                                 "exp": "\"educational opportunities\" là Tân ngữ trực tiếp chịu tác động từ ngoại động từ \"enhances\". Cấu trúc: S + V + O + A."
@@ -409,10 +409,10 @@ const selfPracticeData = {
                         {
                                 "q": "Trong câu \"The freshly brewed herbal tea smells delightfully fragrant.\", cụm từ \"delightfully fragrant\" đóng vai trò là:",
                                 "options": [
-                                        "Tân ngữ trực tiếp (Direct Object)",
-                                        "Bổ ngữ cho chủ ngữ (Subject Complement)",
-                                        "Trạng ngữ chỉ thể cách (Adverbial)",
-                                        "Tân ngữ gián tiếp (Indirect Object)"
+                                        "Tân ngữ trực tiếp",
+                                        "Bổ ngữ cho chủ ngữ",
+                                        "Trạng ngữ chỉ thể cách",
+                                        "Tân ngữ gián tiếp"
                                 ],
                                 "a": 1,
                                 "exp": "\"smells\" là động từ tri giác (linking verb), theo sau là cụm tính từ \"delightfully fragrant\" làm Bổ ngữ cho chủ ngữ (Subject Complement)."
@@ -533,10 +533,10 @@ const selfPracticeData = {
                         {
                                 "q": "Trong câu \"Environmental activists gathered plastic waste on the public beach yesterday.\", thành phần \"on the public beach yesterday\" là:",
                                 "options": [
-                                        "Bổ ngữ cho tân ngữ (Object Complement)",
-                                        "Tân ngữ gián tiếp (Indirect Object)",
-                                        "Trạng ngữ chỉ nơi chốn và thời gian (Adverbial)",
-                                        "Bổ ngữ cho chủ ngữ (Subject Complement)"
+                                        "Bổ ngữ cho tân ngữ",
+                                        "Tân ngữ gián tiếp",
+                                        "Trạng ngữ chỉ nơi chốn và thời gian",
+                                        "Bổ ngữ cho chủ ngữ"
                                 ],
                                 "a": 2,
                                 "exp": "\"on the public beach\" (nơi chốn) và \"yesterday\" (thời gian) là các cụm Trạng ngữ (Adv/A) bổ sung bối cảnh cho hành động gom rác."
@@ -606,10 +606,10 @@ const selfPracticeData = {
                         {
                                 "q": "Trong câu \"The committee declared the annual charity campaign a resounding success.\", cụm từ \"a resounding success\" đóng vai trò là:",
                                 "options": [
-                                        "Tân ngữ gián tiếp (Indirect Object)",
-                                        "Bổ ngữ cho tân ngữ (Object Complement)",
-                                        "Trạng ngữ chỉ cách thức (Adverbial)",
-                                        "Bổ ngữ cho chủ ngữ (Subject Complement)"
+                                        "Tân ngữ gián tiếp",
+                                        "Bổ ngữ cho tân ngữ",
+                                        "Trạng ngữ chỉ cách thức",
+                                        "Bổ ngữ cho chủ ngữ"
                                 ],
                                 "a": 1,
                                 "exp": "\"a resounding success\" (thành công vang dội) là cụm danh từ làm Bổ ngữ cho tân ngữ \"the annual charity campaign\" sau động từ \"declared\"."
@@ -1823,7 +1823,7 @@ const selfPracticeData = {
                     "options": [
                         "Chỉ thời gian",
                         "Chỉ nơi chốn",
-                        "Chỉ cách thức (Manner)",
+                        "Chỉ cách thức",
                         "Chỉ tần suất"
                     ],
                     "a": 2,
@@ -1832,7 +1832,7 @@ const selfPracticeData = {
                 {
                     "q": "Trong câu 'She <b>rarely</b> eats fast food', từ in đậm là trạng từ gì?",
                     "options": [
-                        "Chỉ tần suất (Frequency)",
+                        "Chỉ tần suất",
                         "Chỉ mức độ",
                         "Chỉ cách thức",
                         "Chỉ nơi chốn"
@@ -1843,7 +1843,7 @@ const selfPracticeData = {
                 {
                     "q": "Trong câu 'The weather is <b>extremely</b> hot', từ in đậm là trạng từ gì?",
                     "options": [
-                        "Chỉ mức độ (Degree)",
+                        "Chỉ mức độ",
                         "Chỉ cách thức",
                         "Chỉ thời gian",
                         "Chỉ tần suất"
@@ -1854,7 +1854,7 @@ const selfPracticeData = {
                 {
                     "q": "Trong câu 'They will travel <b>abroad</b> next month', từ in đậm là trạng từ gì?",
                     "options": [
-                        "Chỉ nơi chốn (Place)",
+                        "Chỉ nơi chốn",
                         "Chỉ thời gian",
                         "Chỉ cách thức",
                         "Chỉ mức độ"
@@ -1865,7 +1865,7 @@ const selfPracticeData = {
                 {
                     "q": "Trong câu 'We finished the project <b>yesterday</b>', từ in đậm là trạng từ gì?",
                     "options": [
-                        "Chỉ thời gian (Time)",
+                        "Chỉ thời gian",
                         "Chỉ tần suất",
                         "Chỉ mức độ",
                         "Chỉ cách thức"
