@@ -834,7 +834,6 @@ window.refreshRemoteBwUnlock = async function(force) {
                     } catch (_) {}
                     if (prev !== norm(cfg.topics)) {
                         window.applyClassPermissions();
-                        if (typeof window.refreshNavBadges === 'function') window.refreshNavBadges();
                         const activeView = document.querySelector('.nav-item.active')?.dataset.target;
                         const onGrid = !!document.querySelector('#content-wrapper .card-grid');
                         if (activeView === 'chapter1' && onGrid && typeof renderTopicsGrid === 'function') renderTopicsGrid();
@@ -959,107 +958,20 @@ window.toggleMobileSidebar = function(show) {
     }
 };
 
-function getBwNavCounts() {
-    const ch1Total = typeof topicsData !== 'undefined' ? topicsData.length : 2;
-    const ch1Open = typeof topicsData !== 'undefined' ? topicsData.filter(t => t.status === 'unlocked').length : 0;
-    const ch2Total = typeof chapter2TopicsData !== 'undefined' ? chapter2TopicsData.length : 7;
-    const ch2Open = typeof chapter2TopicsData !== 'undefined' ? chapter2TopicsData.filter(t => t.status === 'unlocked').length : 0;
-    const reviewOpen = typeof window.isFinalReviewUnlocked === 'function'
-        ? window.isFinalReviewUnlocked()
-        : (ch1Open === ch1Total && ch2Open === ch2Total);
-    return { ch1Open, ch1Total, ch2Open, ch2Total, totalOpen: ch1Open + ch2Open, totalAll: ch1Total + ch2Total, reviewOpen };
-}
-
-window.refreshNavBadges = function() {
-    if (typeof window.applyClassPermissions === 'function') window.applyClassPermissions();
-    const c = getBwNavCounts();
-    const setBadge = (id, text, cls) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.textContent = text;
-        el.className = `sb-nav-badge ${cls || ''}`.trim();
-    };
-    setBadge('sb-badge-chapter1', `${c.ch1Open}/${c.ch1Total}`, c.ch1Open === c.ch1Total ? 'full' : (c.ch1Open > 0 ? 'part' : 'lock'));
-    setBadge('sb-badge-chapter2', `${c.ch2Open}/${c.ch2Total}`, c.ch2Open === c.ch2Total ? 'full' : (c.ch2Open > 0 ? 'part' : 'lock'));
-    setBadge('sb-badge-review', c.reviewOpen ? '4 đề' : 'Khóa', c.reviewOpen ? 'full' : 'lock');
-};
-
-function updateHeaderPageTitle(viewId) {
-    const el = document.getElementById('header-page-title');
-    if (!el) return;
-    const titles = {
-        home: 'Trang chủ',
-        chapter1: 'Chương 01: Thành phần & Cấu trúc câu',
-        chapter2: 'Chương 02: Từ loại trong tiếng Anh',
-        practice: 'Tự luyện tập tổng hợp',
-        review: 'Tổng ôn tập'
-    };
-    el.textContent = titles[viewId] || 'VSTEP Basic Writing';
-}
-
-window.navigateToView = function(viewId) {
-    const navEl = document.querySelector(`.nav-item[data-target="${viewId}"]`);
-    if (navEl) {
-        navEl.click();
-        return;
-    }
-    updateHeaderPageTitle(viewId);
-    renderView(viewId);
-};
-
 function renderNav() {
-    const groups = [
-        {
-            label: 'Tổng quan',
-            items: [
-                { id: 'home', title: 'Trang chủ', sub: 'Lộ trình & hướng dẫn' }
-            ]
-        },
-        {
-            label: 'Lộ trình học',
-            items: [
-                { id: 'chapter1', title: 'Chương 01', sub: 'Thành phần & cấu trúc câu', badgeId: 'sb-badge-chapter1' },
-                { id: 'chapter2', title: 'Chương 02', sub: '7 từ loại tiếng Anh', badgeId: 'sb-badge-chapter2' }
-            ]
-        },
-        {
-            label: 'Luyện tập & Kiểm tra',
-            items: [
-                { id: 'practice', title: 'Tự luyện tập', sub: '45 bài · 9 chủ điểm' },
-                { id: 'review', title: 'Tổng ôn tập', sub: '4 đề dịch tổng hợp', badgeId: 'sb-badge-review' }
-            ]
-        }
-    ];
-
-    const iconMap = {};
-    navItems.forEach(n => { iconMap[n.id] = n.icon; });
-
-    sidebarNav.innerHTML = groups.map(g => `
-        <div class="sb-group-label">${g.label}</div>
-        ${g.items.map(it => `
-            <a class="nav-item ${it.id === 'home' ? 'active' : ''}" data-target="${it.id}">
-                <span class="sb-nav-ico">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${iconMap[it.id] || ''}</svg>
-                </span>
-                <span class="sb-nav-meta">
-                    <span class="sb-nav-title">${it.title}</span>
-                    <span class="sb-nav-sub">${it.sub}</span>
-                </span>
-                ${it.badgeId ? `<span class="sb-nav-badge" id="${it.badgeId}"></span>` : ''}
-            </a>
-        `).join('')}
+    sidebarNav.innerHTML = navItems.map(item => `
+        <a class="nav-item ${item.id === 'home' ? 'active' : ''}" data-target="${item.id}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
+            ${item.label}
+        </a>
     `).join('');
-
-    window.refreshNavBadges();
 
     document.querySelectorAll('.nav-item').forEach(el => {
         el.addEventListener('click', (e) => {
             document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
             const target = e.currentTarget;
             target.classList.add('active');
-            const viewId = target.getAttribute('data-target');
-            updateHeaderPageTitle(viewId);
-            renderView(viewId);
+            renderView(target.getAttribute('data-target'));
             if (window.innerWidth <= 768) {
                 window.toggleMobileSidebar(false);
             }
@@ -1067,137 +979,44 @@ function renderNav() {
     });
 }
 function renderView(viewId) {
-    updateHeaderPageTitle(viewId);
-    if (typeof window.refreshNavBadges === 'function') window.refreshNavBadges();
-
+    let html = '';
+    
     if (viewId === 'home') {
-        const c = getBwNavCounts();
-        const savedName = (localStorage.getItem('studentName') || '').trim();
-        const greeting = savedName ? `Chào ${savedName}, sẵn sàng học chưa?` : 'Nền tảng Viết câu VSTEP chuẩn học thuật';
-        const statusChip = (open, total) => open === total
-            ? `<span class="home-step-status open">Đã mở ${open}/${total}</span>`
-            : (open > 0
-                ? `<span class="home-step-status part">Đã mở ${open}/${total}</span>`
-                : `<span class="home-step-status lock"><i class="fa-solid fa-lock"></i> Đang khóa</span>`);
-
-        contentWrapper.innerHTML = `
-            <div class="content-fade-in home-shell">
-                <div class="home-hero">
-                    <div>
-                        <div class="home-hero-eyebrow"><i class="fa-solid fa-graduation-cap"></i> Basic Writing B1–B2 • Miss Nguyệt</div>
-                        <h1 class="home-hero-title">${greeting}</h1>
-                        <p class="home-hero-sub">Hệ thống giúp bạn nắm chắc thành phần câu, cấu trúc câu và 7 từ loại cốt lõi để viết câu tiếng Anh chính xác, mạch lạc và chuẩn học thuật.</p>
-                    </div>
-                    <div class="home-hero-stat">
-                        <div class="home-hero-stat-num">${c.totalOpen} / ${c.totalAll}</div>
-                        <div class="home-hero-stat-lbl">Chủ điểm đã mở</div>
-                    </div>
+        html = `
+            <div class="home-container" style="margin-top: 40px; text-align: center;">
+                <div class="home-image" style="margin-bottom: 24px;">
+                    <img src="https://media.giphy.com/media/LmNwrBhejkK9EFP504/giphy.gif" alt="Cat studying" style="width: 180px; height: 180px; object-fit: cover; border-radius: 50%; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 4px solid #fff;">
                 </div>
-
-                <div class="home-stats-row">
-                    <div class="home-stat-tile">
-                        <div class="home-stat-ico"><i class="fa-solid fa-book-open"></i></div>
-                        <div>
-                            <div class="home-stat-val">2 Chương</div>
-                            <div class="home-stat-lbl">Lý thuyết cô đọng</div>
-                        </div>
-                    </div>
-                    <div class="home-stat-tile">
-                        <div class="home-stat-ico"><i class="fa-solid fa-layer-group"></i></div>
-                        <div>
-                            <div class="home-stat-val">9 Chủ điểm</div>
-                            <div class="home-stat-lbl">Từ cơ bản đến câu phức</div>
-                        </div>
-                    </div>
-                    <div class="home-stat-tile">
-                        <div class="home-stat-ico"><i class="fa-solid fa-bullseye"></i></div>
-                        <div>
-                            <div class="home-stat-val">45 Bài</div>
-                            <div class="home-stat-lbl">Tự luyện tập (5 câu/bài)</div>
-                        </div>
-                    </div>
-                    <div class="home-stat-tile">
-                        <div class="home-stat-ico"><i class="fa-solid fa-file-pen"></i></div>
-                        <div>
-                            <div class="home-stat-val">4 Đề thi</div>
-                            <div class="home-stat-lbl">Tổng ôn tập tính giờ</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="home-section-head">
-                    <h2 class="home-section-title">Lộ trình học tập</h2>
-                </div>
-
-                <div class="home-roadmap-grid">
-                    <button type="button" class="home-step-card" onclick="window.navigateToView('chapter1')">
-                        <div class="home-step-top">
-                            <span class="home-step-pill">Bước 01 • Chương 01</span>
-                            ${statusChip(c.ch1Open, c.ch1Total)}
-                        </div>
-                        <h3 class="home-step-title">Thành phần &amp; Cấu trúc câu</h3>
-                        <p class="home-step-desc">Hiểu rõ Chủ ngữ, Động từ, Tân ngữ, Bổ ngữ, Trạng ngữ và 6 cấu trúc câu nền tảng chuẩn VSTEP.</p>
-                        <span class="home-step-cta">Vào học Chương 01 <i class="fa-solid fa-arrow-right"></i></span>
-                    </button>
-
-                    <button type="button" class="home-step-card" onclick="window.navigateToView('chapter2')">
-                        <div class="home-step-top">
-                            <span class="home-step-pill">Bước 02 • Chương 02</span>
-                            ${statusChip(c.ch2Open, c.ch2Total)}
-                        </div>
-                        <h3 class="home-step-title">7 Từ loại trong tiếng Anh</h3>
-                        <p class="home-step-desc">Danh từ, Đại từ, Động từ, Giới từ, Tính từ, Trạng từ và Từ nối kèm bài tập áp dụng ngay sau lý thuyết.</p>
-                        <span class="home-step-cta">Vào học Chương 02 <i class="fa-solid fa-arrow-right"></i></span>
-                    </button>
-
-                    <button type="button" class="home-step-card" onclick="window.navigateToView('practice')">
-                        <div class="home-step-top">
-                            <span class="home-step-pill">Bước 03 • Củng cố</span>
-                            <span class="home-step-status part">Mở theo chủ điểm</span>
-                        </div>
-                        <h3 class="home-step-title">Tự luyện tập tổng hợp</h3>
-                        <p class="home-step-desc">45 bài tập ngắn (Trắc nghiệm &amp; Dịch câu) chia theo đúng 9 chủ điểm đã mở khóa, chấm AI chi tiết.</p>
-                        <span class="home-step-cta">Bắt đầu tự luyện <i class="fa-solid fa-arrow-right"></i></span>
-                    </button>
-
-                    <button type="button" class="home-step-card" onclick="window.navigateToView('review')">
-                        <div class="home-step-top">
-                            <span class="home-step-pill">Bước 04 • Đánh giá</span>
-                            ${c.reviewOpen
-                                ? '<span class="home-step-status open">Đã mở 4 đề</span>'
-                                : '<span class="home-step-status lock"><i class="fa-solid fa-lock"></i> Chưa mở</span>'}
-                        </div>
-                        <h3 class="home-step-title">Tổng ôn tập</h3>
-                        <p class="home-step-desc">4 đề dịch câu tổng hợp 20 phút, kiểm tra toàn bộ ngữ pháp đã học và xuất phiếu báo cáo gửi giáo viên.</p>
-                        <span class="home-step-cta">${c.reviewOpen ? 'Vào làm Tổng ôn tập' : 'Xem điều kiện mở khóa'} <i class="fa-solid fa-arrow-right"></i></span>
-                    </button>
-                </div>
-
-                <div class="home-tips-bar">
-                    <div class="home-tip-item">
-                        <i class="fa-solid fa-book-reader home-tip-ico"></i>
-                        <div>
-                            <div class="home-tip-title">Học kỹ lý thuyết trước</div>
-                            <div class="home-tip-desc">Xem ví dụ và quy tắc trong từng chủ điểm trước khi bấm làm bài tập.</div>
-                        </div>
-                    </div>
-                    <div class="home-tip-item">
-                        <i class="fa-solid fa-pen-nib home-tip-ico"></i>
-                        <div>
-                            <div class="home-tip-title">Chuẩn văn viết học thuật</div>
-                            <div class="home-tip-desc">Viết hoa đầu câu, có dấu chấm cuối câu và không dùng dạng viết tắt.</div>
-                        </div>
-                    </div>
-                    <div class="home-tip-item">
-                        <i class="fa-regular fa-clock home-tip-ico"></i>
-                        <div>
-                            <div class="home-tip-title">Tự làm &amp; báo cáo thật</div>
-                            <div class="home-tip-desc">Hệ thống chặn dán văn bản và ghi nhận thời gian làm bài thực tế.</div>
-                        </div>
-                    </div>
+                <h2 style="font-size: 2rem; margin-bottom: 16px; color: var(--primary-color);">HƯỚNG DẪN HỌC</h2>
+                <div style="font-size: 1.1rem; color: var(--text-main); max-width: 600px; margin: 0 auto; text-align: left; background: var(--bg-card); padding: 32px 24px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+                    <div style="margin-bottom: 24px; text-align: center;">Chào mừng bạn đến với hệ thống học tập của <strong>MISS NGUYET</strong>.</div>
+                    <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 24px;">
+                        <li style="display: flex; flex-direction: column; gap: 6px;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span style="background: var(--primary-light); color: var(--primary-color); padding: 6px 14px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; min-width: 90px; text-align: center;">BƯỚC 01</span> 
+                                <b style="font-size: 1.15rem;">Học lại nội dung lý thuyết.</b>
+                            </div>
+                            <div style="padding-left: 102px; font-size: 1rem; color: var(--text-muted); line-height: 1.5;">Ôn tập kỹ lưỡng các kiến thức trọng tâm, khái niệm và cấu trúc trong từng chủ điểm trước khi thực hành.</div>
+                        </li>
+                        <li style="display: flex; flex-direction: column; gap: 6px;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span style="background: var(--primary-light); color: var(--primary-color); padding: 6px 14px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; min-width: 90px; text-align: center;">BƯỚC 02</span> 
+                                <b style="font-size: 1.15rem;">Làm bài tập áp dụng.</b>
+                            </div>
+                            <div style="padding-left: 102px; font-size: 1rem; color: var(--text-muted); line-height: 1.5;">Vận dụng kiến thức vừa học để tư duy và hoàn thành trọn vẹn 10 câu hỏi xác định thành phần.</div>
+                        </li>
+                        <li style="display: flex; flex-direction: column; gap: 6px;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span style="background: var(--primary-light); color: var(--primary-color); padding: 6px 14px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; min-width: 90px; text-align: center;">BƯỚC 03</span> 
+                                <b style="font-size: 1.15rem;">Báo cáo kết quả.</b>
+                            </div>
+                            <div style="padding-left: 102px; font-size: 1rem; color: var(--text-muted); line-height: 1.5;">Nhấn "NỘP BÀI" để hệ thống chấm điểm và tự động gửi bảng điểm về cho giáo viên đánh giá.</div>
+                        </li>
+                    </ul>
                 </div>
             </div>
         `;
+        contentWrapper.innerHTML = html;
     }
     else if (viewId === 'chapter1') {
         renderTopicsGrid();
@@ -1224,65 +1043,78 @@ function renderView(viewId) {
 }
 
 
-function renderTopicListShell(eyebrow, heading, subtitle, list) {
-    const openCount = list.filter(t => t.status === 'unlocked').length;
-    const cardsHtml = list.map((topic, idx) => {
-        const cleanTitle = topic.title.replace(/^CHỦ ĐIỂM\s*\d+\s*:\s*/i, '');
-        const isOpen = topic.status === 'unlocked';
+function renderChapter2TopicsGrid() {
+    if (typeof window.applyClassPermissions === 'function') {
+        window.applyClassPermissions();
+    }
+    const styling = [
+        { bg: 'linear-gradient(135deg, rgba(87,70,227,0.08) 0%, rgba(87,70,227,0.01) 100%)', border: '#5746e3', icon: '✨', shadow: 'rgba(87,70,227,0.2)' },
+        { bg: 'linear-gradient(135deg, rgba(239,68,68,0.08) 0%, rgba(239,68,68,0.01) 100%)', border: '#ef4444', icon: '🚀', shadow: 'rgba(239,68,68,0.2)' },
+        { bg: 'linear-gradient(135deg, rgba(16,185,129,0.08) 0%, rgba(16,185,129,0.01) 100%)', border: '#10b981', icon: '🎯', shadow: 'rgba(16,185,129,0.2)' }
+    ];
+
+    let cardsHtml = chapter2TopicsData.map((topic, idx) => {
+        const style = styling[idx % styling.length];
         return `
-        <div class="ch-topic-card ${topic.status}" onclick="openTopic('${topic.id}', '${topic.status}')">
-            <div class="ch-topic-num">${String(idx + 1).padStart(2, '0')}</div>
-            <div class="ch-topic-body">
-                <h3 class="ch-topic-title">${cleanTitle}</h3>
-                <p class="ch-topic-desc">${topic.desc}</p>
-            </div>
-            <div class="ch-topic-right">
-                <span class="status-badge ${topic.status}">${isOpen ? 'Đã mở' : 'Đang khóa'}</span>
-                <span class="ch-topic-arrow"><i class="fa-solid ${isOpen ? 'fa-chevron-right' : 'fa-lock'}"></i></span>
+        <div class="module-card ${topic.status}" onclick="openTopic('${topic.id}', '${topic.status}')" style="background: ${style.bg}; border-left: 6px solid ${style.border}; padding: 0; display: flex; align-items: stretch; position: relative;">
+            <div class="status-badge ${topic.status}" style="position: absolute; top: 24px; right: 24px; z-index: 10;">${topic.status === 'unlocked' ? 'Đã Mở' : 'Khóa'}</div>
+            <div class="module-header" style="display: flex; align-items: center; gap: 24px; padding: 32px;">
+                <div style="font-size: 3.5rem; background: #fff; width: 90px; height: 90px; border-radius: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 20px ${style.shadow}; border: 2px solid ${style.border}; flex-shrink: 0; transform: rotate(-5deg); transition: transform 0.3s;" onmouseover="this.style.transform='rotate(0deg) scale(1.1)'" onmouseout="this.style.transform='rotate(-5deg) scale(1)'">
+                    ${style.icon}
+                </div>
+                <div style="flex: 1;">
+                    <h3 class="module-title" style="color: ${style.border}; font-weight: 900; font-size: 1.5rem; text-transform: uppercase; margin-bottom: 8px;">${topic.title}</h3>
+                    <p class="module-desc" style="-webkit-line-clamp: unset; font-size: 1.1rem; color: var(--text-main); margin: 0; line-height: 1.6;">${topic.desc}</p>
+                </div>
             </div>
         </div>
         `;
     }).join('');
 
     contentWrapper.innerHTML = `
-        <div class="content-fade-in ch-shell">
-            <div class="ch-hero">
-                <div>
-                    <div class="ch-hero-eyebrow">${eyebrow}</div>
-                    <h1 class="ch-hero-title">${heading}</h1>
-                    <p class="ch-hero-sub">${subtitle}</p>
-                </div>
-                <span class="ch-hero-count">Đã mở ${openCount}/${list.length} chủ điểm</span>
-            </div>
-            <div class="card-grid ch-topic-list">
-                ${cardsHtml}
-            </div>
+        <h1 class="page-title">CHƯƠNG 02: TỪ LOẠI TRONG TIẾNG ANH</h1>
+        <p class="page-subtitle">Chọn chủ điểm bên dưới để bắt đầu học. Các phần chưa học sẽ bị khóa.</p>
+        <div class="card-grid" style="grid-template-columns: 1fr;">
+            ${cardsHtml}
         </div>
     `;
-}
-
-function renderChapter2TopicsGrid() {
-    if (typeof window.applyClassPermissions === 'function') {
-        window.applyClassPermissions();
-    }
-    renderTopicListShell(
-        'Chương 02',
-        'Từ loại trong tiếng Anh',
-        'Chọn chủ điểm bên dưới để xem lý thuyết và làm bài tập áp dụng.',
-        chapter2TopicsData
-    );
 }
 
 function renderTopicsGrid() {
     if (typeof window.applyClassPermissions === 'function') {
         window.applyClassPermissions();
     }
-    renderTopicListShell(
-        'Chương 01',
-        'Thành phần và cấu trúc câu',
-        'Chọn chủ điểm bên dưới để bắt đầu học nền tảng viết câu chuẩn VSTEP.',
-        topicsData
-    );
+    const styling = [
+        { bg: 'linear-gradient(135deg, rgba(87,70,227,0.08) 0%, rgba(87,70,227,0.01) 100%)', border: '#5746e3', icon: '✨', shadow: 'rgba(87,70,227,0.2)' },
+        { bg: 'linear-gradient(135deg, rgba(239,68,68,0.08) 0%, rgba(239,68,68,0.01) 100%)', border: '#ef4444', icon: '🚀', shadow: 'rgba(239,68,68,0.2)' },
+        { bg: 'linear-gradient(135deg, rgba(16,185,129,0.08) 0%, rgba(16,185,129,0.01) 100%)', border: '#10b981', icon: '🎯', shadow: 'rgba(16,185,129,0.2)' }
+    ];
+
+    let cardsHtml = topicsData.map((topic, idx) => {
+        const style = styling[idx % styling.length];
+        return `
+        <div class="module-card ${topic.status}" onclick="openTopic('${topic.id}', '${topic.status}')" style="background: ${style.bg}; border-left: 6px solid ${style.border}; padding: 0; display: flex; align-items: stretch; position: relative;">
+            <div class="status-badge ${topic.status}" style="position: absolute; top: 24px; right: 24px; z-index: 10;">${topic.status === 'unlocked' ? 'Đã Mở' : 'Khóa'}</div>
+            <div class="module-header" style="display: flex; align-items: center; gap: 24px; padding: 32px;">
+                <div style="font-size: 3.5rem; background: #fff; width: 90px; height: 90px; border-radius: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 20px ${style.shadow}; border: 2px solid ${style.border}; flex-shrink: 0; transform: rotate(-5deg); transition: transform 0.3s;" onmouseover="this.style.transform='rotate(0deg) scale(1.1)'" onmouseout="this.style.transform='rotate(-5deg) scale(1)'">
+                    ${style.icon}
+                </div>
+                <div style="flex: 1;">
+                    <h3 class="module-title" style="color: ${style.border}; font-weight: 900; font-size: 1.5rem; text-transform: uppercase; margin-bottom: 8px;">${topic.title}</h3>
+                    <p class="module-desc" style="-webkit-line-clamp: unset; font-size: 1.1rem; color: var(--text-main); margin: 0; line-height: 1.6;">${topic.desc}</p>
+                </div>
+            </div>
+        </div>
+        `;
+    }).join('');
+
+    contentWrapper.innerHTML = `
+        <h1 class="page-title">CHƯƠNG 01: THÀNH PHẦN VÀ CẤU TRÚC CÂU</h1>
+        <p class="page-subtitle">Chọn chủ điểm bên dưới để bắt đầu học. Các phần chưa học sẽ bị khóa.</p>
+        <div class="card-grid" style="grid-template-columns: 1fr;">
+            ${cardsHtml}
+        </div>
+    `;
 }
 
 let lockToastTimeout;
@@ -3643,7 +3475,6 @@ window.saveStudentInfo = function() {
     if (typeof window.applyClassPermissions === 'function') {
         window.applyClassPermissions(className, name);
     }
-    if (typeof window.refreshNavBadges === 'function') window.refreshNavBadges();
     const currentView = document.querySelector('.nav-item.active')?.dataset.target;
     if (currentView === 'chapter1') renderTopicsGrid();
     else if (currentView === 'chapter2') renderChapter2TopicsGrid();
@@ -5435,7 +5266,7 @@ window.renderNounsDetail = function(activeTab = 'theory') {
                         `).join('')}
                     </div>
                     <div style="margin-top: 24px; text-align: center;">
-                        <button onclick="window.submitNounsBook3()" style="padding: 12px 32px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.1)'">NỘP BÀI & KIỂM TRA KẾT QUẢ</button>
+                        <button type="button" onclick="window.submitNounsBook3(this)" style="padding: 12px 32px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.1)'">NỘP BÀI & KIỂM TRA KẾT QUẢ</button>
                     </div>
                 </div>
             </div>
@@ -5689,7 +5520,7 @@ window.renderNounsDetail = function(activeTab = 'theory') {
                         `).join('')}
                     </div>
                     <div style="margin-top: 24px; text-align: center;">
-                        <button onclick="window.submitNounsExtra2()" style="padding: 12px 32px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.1)'">NỘP BÀI & KIỂM TRA KẾT QUẢ</button>
+                        <button type="button" onclick="window.submitNounsExtra2(this)" style="padding: 12px 32px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.1)'">NỘP BÀI & KIỂM TRA KẾT QUẢ</button>
                     </div>
                 </div>
 
@@ -5725,7 +5556,7 @@ window.renderNounsDetail = function(activeTab = 'theory') {
                         `).join('')}
                     </div>
                     <div style="margin-top: 24px; text-align: center;">
-                        <button onclick="window.submitNounsExtra3()" style="padding: 12px 32px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.1)'">NỘP BÀI & KIỂM TRA KẾT QUẢ</button>
+                        <button type="button" onclick="window.submitNounsExtra3(this)" style="padding: 12px 32px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.1)'">NỘP BÀI & KIỂM TRA KẾT QUẢ</button>
                     </div>
                 </div>
             </div>
@@ -6304,15 +6135,25 @@ window.submitNouns2 = function() {
     window.showExerciseResult(p2Correct, nounsPracticeBook2Data.length, "KẾT QUẢ BÀI 2 (TRONG TÀI LIỆU)");
 };
 
-window.submitNounsBook3 = async function() {
+function readInputOrState(inputId, stateArr, idx) {
+    const el = document.getElementById(inputId);
+    const val = (el && typeof el.value === 'string') ? el.value : ((Array.isArray(stateArr) && stateArr[idx]) || '');
+    if (Array.isArray(stateArr)) stateArr[idx] = val;
+    return val;
+}
+
+window.submitNounsBook3 = async function(btnEl) {
+    if (!Array.isArray(window.nounsAnswersBook3)) window.nounsAnswersBook3 = new Array(nounsPracticeBook3Data.length).fill('');
     await window.VstepSmartGrader.gradeAndSubmitBatch({
+        btnEl,
         items: nounsPracticeBook3Data.map((q, idx) => ({
-            userRaw: window.nounsAnswersBook3[idx] || '',
+            userRaw: readInputOrState('noun_trans_book3_' + idx, window.nounsAnswersBook3, idx),
             prompt: q.q || q.vi || '',
             validAnswers: q.a,
             requireSentenceForm: false,
             topicHint: 'Noun phrases'
         })),
+        getInputEl: idx => document.getElementById('noun_trans_book3_' + idx),
         getExpEl: idx => document.getElementById('transexp_book3_' + idx),
         getOpts: idx => ({ okMessage: '✅ <b>CHÍNH XÁC!</b>', expHtml: nounsPracticeBook3Data[idx].exp || '' }),
         title: "KẾT QUẢ BÀI 3 (TRONG TÀI LIỆU)"
@@ -6344,30 +6185,36 @@ window.submitNounsExtra1 = function() {
     window.showExerciseResult(p1Correct, nounsPracticeExtra1Data.length, "KẾT QUẢ BÀI TẬP THÊM 1 (DANH TỪ)");
 };
 
-window.submitNounsExtra2 = async function() {
+window.submitNounsExtra2 = async function(btnEl) {
+    if (!Array.isArray(window.nounsAnswersExtra2)) window.nounsAnswersExtra2 = new Array(nounsPracticeExtra2Data.length).fill('');
     await window.VstepSmartGrader.gradeAndSubmitBatch({
+        btnEl,
         items: nounsPracticeExtra2Data.map((q, idx) => ({
-            userRaw: window.nounsAnswersExtra2[idx] || '',
+            userRaw: readInputOrState('noun_trans_extra2_' + idx, window.nounsAnswersExtra2, idx),
             prompt: q.q || q.vi || '',
             validAnswers: q.a,
             requireSentenceForm: false,
             topicHint: 'Noun phrases'
         })),
+        getInputEl: idx => document.getElementById('noun_trans_extra2_' + idx),
         getExpEl: idx => document.getElementById('transexp_extra2_' + idx),
         getOpts: idx => ({ okMessage: '✅ <b>CHÍNH XÁC!</b>', expHtml: nounsPracticeExtra2Data[idx].exp || '' }),
         title: "KẾT QUẢ BÀI TẬP THÊM 2 (DANH TỪ)"
     });
 };
 
-window.submitNounsExtra3 = async function() {
+window.submitNounsExtra3 = async function(btnEl) {
+    if (!Array.isArray(window.nounsAnswersExtra3)) window.nounsAnswersExtra3 = new Array(nounsPracticeExtra3Data.length).fill('');
     await window.VstepSmartGrader.gradeAndSubmitBatch({
+        btnEl,
         items: nounsPracticeExtra3Data.map((q, idx) => ({
-            userRaw: window.nounsAnswersExtra3[idx] || '',
+            userRaw: readInputOrState('noun_trans_extra3_' + idx, window.nounsAnswersExtra3, idx),
             prompt: q.q || q.vi || '',
             validAnswers: q.a,
             requireSentenceForm: true,
             topicHint: 'Nouns - full sentence translation'
         })),
+        getInputEl: idx => document.getElementById('noun_trans_extra3_' + idx),
         getExpEl: idx => document.getElementById('transexp_extra3_' + idx),
         getOpts: idx => ({ okMessage: '✅ <b>CHÍNH XÁC!</b>', expHtml: nounsPracticeExtra3Data[idx].exp || '' }),
         title: "KẾT QUẢ BÀI TẬP THÊM 3 (DANH TỪ)"

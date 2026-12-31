@@ -296,6 +296,10 @@
         };
     }
 
+    function isAiEnabled() {
+        return !!getProxyUrl();
+    }
+
     async function callAiProxy(payload) {
         const url = getProxyUrl();
         if (!url) return null;
@@ -604,6 +608,7 @@
         const items = cfg.items || [];
         const requireAll = cfg.requireAll !== false;
         if (requireAll) {
+            let firstEmptyEl = null;
             const hasEmpty = items.some(it => !String(it.userRaw || '').trim());
             if (hasEmpty) {
                 items.forEach((it, i) => {
@@ -611,8 +616,12 @@
                         const expEl = cfg.getExpEl ? cfg.getExpEl(i) : null;
                         const inputEl = cfg.getInputEl ? cfg.getInputEl(i) : null;
                         renderFeedback(expEl, { status: 'empty' }, { inputEl });
+                        if (!firstEmptyEl) firstEmptyEl = inputEl || expEl;
                     }
                 });
+                if (firstEmptyEl && typeof firstEmptyEl.scrollIntoView === 'function') {
+                    firstEmptyEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
                 alert(cfg.incompleteMsg || 'Vui lòng điền hết tất cả các câu trước khi nộp bài!');
                 return;
             }
@@ -635,8 +644,8 @@
             }
         });
 
-        const btn = (typeof document !== 'undefined' && document.activeElement && document.activeElement.tagName === 'BUTTON')
-            ? document.activeElement : null;
+        const btn = cfg.btnEl || ((typeof document !== 'undefined' && document.activeElement && document.activeElement.tagName === 'BUTTON')
+            ? document.activeElement : null);
         const origBtnHtml = btn ? btn.innerHTML : '';
         if (btn && anyNeedsAi) {
             btn.disabled = true;
@@ -647,6 +656,9 @@
         let results;
         try {
             results = await gradeBatch(items);
+        } catch (err) {
+            alert('⚠️ Có lỗi khi chấm bài. Vui lòng thử bấm Nộp bài lại!');
+            throw err;
         } finally {
             if (btn && anyNeedsAi) {
                 btn.disabled = false;
@@ -690,7 +702,7 @@
         setCheckingState,
         renderFeedback,
         formatAiNote,
-        isAiEnabled: function () { return !!getProxyUrl(); },
+        isAiEnabled,
         clearCache: function () {
             Object.keys(memCache).forEach(k => delete memCache[k]);
             try { sessionStorage.removeItem(CACHE_KEY); } catch (_) {}
