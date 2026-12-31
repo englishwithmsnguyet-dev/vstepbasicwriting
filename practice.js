@@ -2723,7 +2723,7 @@ window.getTopicStatus = function(topicId) {
         return 'unlocked';
     }
     if (sClass === 'cb220') {
-        return ['components', 'structures', 'nouns', 'pronouns', 'verbs'].includes(topicId) ? 'unlocked' : 'locked';
+        return ['components', 'structures', 'nouns', 'pronouns', 'verbs', 'prepositions', 'adjectives', 'adverbs'].includes(topicId) ? 'unlocked' : 'locked';
     }
     if (typeof topicsData !== 'undefined') {
         const t1 = topicsData.find(t => t.id === topicId);
@@ -2922,9 +2922,9 @@ window.switchSelfTopic = function(topicId) {
             'nouns': [...fullPasses, 'cb220'],
             'pronouns': [...fullPasses, 'cb220'],
             'verbs': [...fullPasses, 'cb220'],
-            'adjectives': fullPasses,
-            'adverbs': fullPasses,
-            'prepositions': fullPasses,
+            'adjectives': [...fullPasses, 'cb220'],
+            'adverbs': [...fullPasses, 'cb220'],
+            'prepositions': [...fullPasses, 'cb220'],
             'conjunctions': fullPasses
         };
         const enteredPass = pass.trim().toLowerCase().replace(/^(lop|lớp)\s*/i, '').replace(/\s+/g, '');
@@ -2955,7 +2955,7 @@ window.switchSelfTopic = function(topicId) {
             renderSelfPracticeView();
         } else {
             if (enteredPass === 'cb220') {
-                alert('❌ Lớp CB220 chỉ được mở khóa Chương 1 (Thành phần câu, Cấu trúc câu) và Từ loại tới Động từ (Danh từ, Đại từ, Động từ). Bài tập này chưa được mở!');
+                alert('❌ Lớp CB220 chưa được mở bài tập Từ nối. Các chủ điểm còn lại đã được mở khóa!');
             } else {
                 alert('❌ Mật khẩu không đúng!');
             }

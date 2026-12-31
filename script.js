@@ -801,8 +801,11 @@ window.refreshRemoteBwUnlock = async function() {
                     } catch (_) {}
                     if (prev !== JSON.stringify(cfg.topics)) {
                         window.applyClassPermissions();
-                        if (typeof renderTopicsGrid === 'function' && currentView === 'chapter1') renderTopicsGrid();
-                        if (typeof renderChapter2TopicsGrid === 'function' && currentView === 'chapter2') renderChapter2TopicsGrid();
+                        const activeView = document.querySelector('.nav-item.active')?.dataset.target;
+                        const onGrid = !!document.querySelector('#content-wrapper .card-grid');
+                        if (activeView === 'chapter1' && onGrid && typeof renderTopicsGrid === 'function') renderTopicsGrid();
+                        if (activeView === 'chapter2' && onGrid && typeof renderChapter2TopicsGrid === 'function') renderChapter2TopicsGrid();
+                        if (activeView === 'practice' && typeof renderSelfPracticeView === 'function') renderSelfPracticeView();
                     }
                 }
             }
@@ -836,12 +839,12 @@ window.applyClassPermissions = function(classCheck, nameCheck) {
         if (typeof topicsData !== 'undefined') topicsData.forEach(t => t.status = 'unlocked');
         if (typeof chapter2TopicsData !== 'undefined') chapter2TopicsData.forEach(t => t.status = 'unlocked');
     } else if (sClass === 'cb220') {
-        // CB220: Mở Chương 1 (Thành phần câu, Cấu trúc câu) và Chương 2 từ Danh từ tới Động từ
+        // CB220: Mở Chương 1 (Thành phần câu, Cấu trúc câu) và Chương 2 tới Trạng từ (trừ Từ nối)
         if (typeof topicsData !== 'undefined') {
             topicsData.forEach(t => t.status = ['components', 'structures'].includes(t.id) ? 'unlocked' : 'locked');
         }
         if (typeof chapter2TopicsData !== 'undefined') {
-            const cb220Ch2 = ['nouns', 'pronouns', 'verbs'];
+            const cb220Ch2 = ['nouns', 'pronouns', 'verbs', 'prepositions', 'adjectives', 'adverbs'];
             chapter2TopicsData.forEach(t => t.status = cb220Ch2.includes(t.id) ? 'unlocked' : 'locked');
         }
     }
@@ -2745,9 +2748,9 @@ window.openTopic = function(topicId, status) {
             'nouns': [...fullPasses, 'cb220'],
             'pronouns': [...fullPasses, 'cb220'],
             'verbs': [...fullPasses, 'cb220'],
-            'adjectives': fullPasses,
-            'adverbs': fullPasses,
-            'prepositions': fullPasses,
+            'adjectives': [...fullPasses, 'cb220'],
+            'adverbs': [...fullPasses, 'cb220'],
+            'prepositions': [...fullPasses, 'cb220'],
             'conjunctions': fullPasses
         };
         const enteredPass = pass ? pass.trim().toLowerCase().replace(/^(lop|lớp)\s*/i, '').replace(/\s+/g, '') : '';
@@ -2798,7 +2801,7 @@ window.openTopic = function(topicId, status) {
             else alert('Chủ điểm này đang được cập nhật nội dung. Bạn vui lòng quay lại sau nhé!');
         } else if (pass !== null) {
             if (enteredPass === 'cb220') {
-                alert('❌ Lớp CB220 chỉ được mở khóa Chương 1 (Thành phần câu, Cấu trúc câu) và Từ loại tới Động từ (Danh từ, Đại từ, Động từ). Chủ điểm này chưa được mở!');
+                alert('❌ Lớp CB220 chưa được mở chủ điểm Từ nối. Các chủ điểm còn lại đã được mở khóa!');
             } else {
                 alert('Mật khẩu không đúng!');
             }
