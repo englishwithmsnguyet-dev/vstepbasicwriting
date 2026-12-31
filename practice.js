@@ -775,7 +775,7 @@ const selfPracticeData = {
                         "A reliable source of information.",
                         "A trustworthy source of information."
                     ],
-                    "hint": "đáng tin cậy (reliable / trustworthy), nguồn thông tin (source of information)."
+                    "hint": "source (nguồn), information (thông tin), reliable / trustworthy (đáng tin cậy)."
                 },
                 {
                     "q": "Các phương tiện giao thông công cộng hiện đại",
@@ -784,7 +784,7 @@ const selfPracticeData = {
                         "Modern public transportation systems.",
                         "Modern public means of transport."
                     ],
-                    "hint": "hiện đại (modern), giao thông công cộng (public transport / transportation)."
+                    "hint": "modern (hiện đại), public transport (giao thông công cộng), vehicle (phương tiện)."
                 },
                 {
                     "q": "Cơ hội việc làm tốt cho sinh viên tốt nghiệp",
@@ -792,7 +792,7 @@ const selfPracticeData = {
                         "Good job opportunities for graduates.",
                         "Great employment opportunities for graduates."
                     ],
-                    "hint": "cơ hội việc làm (job/employment opportunities), sinh viên tốt nghiệp (graduates)."
+                    "hint": "opportunity (cơ hội), job / employment (việc làm), graduate (sinh viên tốt nghiệp)."
                 },
                 {
                     "q": "Sự ô nhiễm môi trường nghiêm trọng",
@@ -800,7 +800,7 @@ const selfPracticeData = {
                         "Serious environmental pollution.",
                         "Severe environmental pollution."
                     ],
-                    "hint": "nghiêm trọng (serious/severe), ô nhiễm môi trường (environmental pollution)."
+                    "hint": "serious / severe (nghiêm trọng), environment (môi trường), pollution (sự ô nhiễm)."
                 },
                 {
                     "q": "Các hoạt động ngoại khóa bổ ích",
@@ -808,7 +808,7 @@ const selfPracticeData = {
                         "Useful extracurricular activities.",
                         "Beneficial extracurricular activities."
                     ],
-                    "hint": "ngoại khóa (extracurricular), hoạt động (activities), bổ ích (useful/beneficial)."
+                    "hint": "extracurricular (ngoại khóa), activity (hoạt động), useful / beneficial (bổ ích)."
                 }
             ]
         },
@@ -885,7 +885,7 @@ const selfPracticeData = {
                         "Air pollution seriously affects human health.",
                         "Air pollution has a serious impact on human health."
                     ],
-                    "hint": "Sự ô nhiễm không khí (Air pollution), ảnh hưởng nghiêm trọng (seriously affects), sức khỏe con người (human health)."
+                    "hint": "air pollution (ô nhiễm không khí), affect (ảnh hưởng), seriously (nghiêm trọng), human health (sức khỏe con người)."
                 },
                 {
                     "q": "Việc đọc sách mang lại nhiều kiến thức bổ ích cho chúng ta.",
@@ -893,7 +893,7 @@ const selfPracticeData = {
                         "Reading books brings us a lot of useful knowledge.",
                         "Reading books provides us with much useful knowledge."
                     ],
-                    "hint": "Việc đọc sách (Reading books), kiến thức bổ ích (useful knowledge)."
+                    "hint": "read (đọc), bring (mang lại), useful (bổ ích), knowledge (kiến thức)."
                 },
                 {
                     "q": "Chính phủ đang tìm kiếm các giải pháp hiệu quả cho vấn đề giao thông.",
@@ -901,7 +901,7 @@ const selfPracticeData = {
                         "The government is looking for effective solutions to traffic problems.",
                         "The government is searching for effective solutions to traffic issues."
                     ],
-                    "hint": "Chính phủ (The government), tìm kiếm giải pháp hiệu quả (looking for effective solutions)."
+                    "hint": "government (chính phủ), look for (tìm kiếm), effective (hiệu quả), solution (giải pháp), traffic problem (vấn đề giao thông)."
                 },
                 {
                     "q": "Các trang mạng xã hội mang lại cả lợi ích và tác hại.",
@@ -909,7 +909,7 @@ const selfPracticeData = {
                         "Social networking sites bring both benefits and drawbacks.",
                         "Social media platforms bring both advantages and disadvantages."
                     ],
-                    "hint": "mạng xã hội (social networking sites / social media), lợi ích và tác hại (benefits and drawbacks / advantages and disadvantages)."
+                    "hint": "social media / social networking site (mạng xã hội), benefit / advantage (lợi ích), drawback / disadvantage (tác hại)."
                 },
                 {
                     "q": "Sự tự tin là chìa khóa dẫn đến thành công trong công việc.",
@@ -917,7 +917,7 @@ const selfPracticeData = {
                         "Confidence is the key to success at work.",
                         "Self-confidence is the key to success in work."
                     ],
-                    "hint": "Sự tự tin (Confidence / Self-confidence), chìa khóa dẫn đến thành công (the key to success)."
+                    "hint": "confidence / self-confidence (sự tự tin), key (chìa khóa), success (thành công), at work (trong công việc)."
                 }
             ]
         }
@@ -1182,14 +1182,14 @@ const selfPracticeData = {
                         "Everyone should take responsibility for their own actions.",
                         "Each person should be responsible for their own actions."
                     ],
-                    "hint": "Mỗi người (Everyone / Each person), tự chịu trách nhiệm (take responsibility for their own actions)."
+                    "hint": "take responsibility for (chịu trách nhiệm về), action (hành động) — chú ý đại từ bất định và tính từ sở hữu."
                 },
                 {
                     "q": "Họ tự nấu bữa tối cho chính mình mỗi ngày.",
                     "a": [
                         "They cook dinner for themselves every day."
                     ],
-                    "hint": "tự nấu bữa tối (cook dinner for themselves), mỗi ngày (every day)."
+                    "hint": "cook dinner (nấu bữa tối), every day (mỗi ngày) — chú ý đại từ phản thân."
                 },
                 {
                     "q": "Ý kiến của bạn rất hay, nhưng ý kiến của chúng tôi thực tế hơn.",
@@ -1197,7 +1197,7 @@ const selfPracticeData = {
                         "Your idea is great, but ours is more practical.",
                         "Your opinion is very good, but ours is more practical."
                     ],
-                    "hint": "ý kiến của chúng tôi (ours), thực tế hơn (more practical)."
+                    "hint": "idea (ý kiến), great (hay), practical (thực tế) — dùng đại từ sở hữu để tránh lặp từ."
                 },
                 {
                     "q": "Không có ai ở trong phòng họp vào lúc này.",
@@ -1205,7 +1205,7 @@ const selfPracticeData = {
                         "There is no one in the meeting room right now.",
                         "Nobody is in the meeting room right now."
                     ],
-                    "hint": "Không có ai (There is no one / Nobody), phòng họp (meeting room)."
+                    "hint": "meeting room (phòng họp), right now / at the moment (lúc này) — chú ý đại từ bất định phủ định."
                 },
                 {
                     "q": "Cô ấy tự hào về bản thân mình sau khi vượt qua kỳ thi.",
@@ -1213,7 +1213,7 @@ const selfPracticeData = {
                         "She is proud of herself after passing the exam.",
                         "She was proud of herself after passing the exam."
                     ],
-                    "hint": "tự hào về bản thân (proud of herself), vượt qua kỳ thi (passing the exam)."
+                    "hint": "proud of (tự hào về), pass the exam (vượt qua kỳ thi) — chú ý đại từ phản thân."
                 }
             ]
         }
@@ -1478,7 +1478,7 @@ const selfPracticeData = {
                         "We have researched this problem for many years.",
                         "We have studied this issue for many years."
                     ],
-                    "hint": "nghiên cứu (have researched / have studied), vấn đề này (this problem / this issue), trong nhiều năm (for many years)."
+                    "hint": "research / study (nghiên cứu), problem / issue (vấn đề), many years (nhiều năm) — chú ý chia thì phù hợp."
                 },
                 {
                     "q": "Chính phủ phải ban hành các điều luật nghiêm ngặt hơn.",
@@ -1486,7 +1486,7 @@ const selfPracticeData = {
                         "The government must introduce stricter laws.",
                         "The government must enact stricter regulations."
                     ],
-                    "hint": "ban hành luật nghiêm ngặt (must introduce/enact stricter laws)."
+                    "hint": "government (chính phủ), introduce / enact (ban hành), strict (nghiêm ngặt), law (điều luật) — chú ý động từ khiếm khuyết."
                 },
                 {
                     "q": "Cô ấy luôn hoàn thành mọi nhiệm vụ trước thời hạn.",
@@ -1494,7 +1494,7 @@ const selfPracticeData = {
                         "She always finishes all tasks before the deadline.",
                         "She always completes all assignments before the deadline."
                     ],
-                    "hint": "hoàn thành nhiệm vụ (finishes all tasks / completes all assignments), trước thời hạn (before the deadline)."
+                    "hint": "finish / complete (hoàn thành), task / assignment (nhiệm vụ), before the deadline (trước thời hạn) — chú ý chia động từ."
                 },
                 {
                     "q": "Học sinh không được phép gian lận trong các kỳ thi.",
@@ -1502,7 +1502,7 @@ const selfPracticeData = {
                         "Students must not cheat in exams.",
                         "Students are not allowed to cheat in examinations."
                     ],
-                    "hint": "không được phép gian lận (must not cheat), kỳ thi (in exams)."
+                    "hint": "cheat (gian lận), exam (kỳ thi) — chú ý động từ khiếm khuyết diễn tả sự cấm đoán."
                 },
                 {
                     "q": "Nhiều công ty đã áp dụng công nghệ mới để tăng năng suất.",
@@ -1510,7 +1510,7 @@ const selfPracticeData = {
                         "Many companies have applied new technology to increase productivity.",
                         "Many companies have adopted new technology to improve productivity."
                     ],
-                    "hint": "áp dụng công nghệ mới (have applied/adopted new technology), tăng năng suất (to increase/improve productivity)."
+                    "hint": "company (công ty), apply / adopt (áp dụng), new technology (công nghệ mới), increase / improve (tăng), productivity (năng suất)."
                 }
             ]
         }
@@ -1775,7 +1775,7 @@ const selfPracticeData = {
                         "This is a useful and cost-effective solution.",
                         "This is a helpful and cost-effective solution."
                     ],
-                    "hint": "hữu ích (useful/helpful), tiết kiệm chi phí (cost-effective), giải pháp (solution)."
+                    "hint": "solution (giải pháp), useful / helpful (hữu ích), cost-effective (tiết kiệm chi phí)."
                 },
                 {
                     "q": "Thức ăn nhanh rất tiện lợi nhưng không lành mạnh.",
@@ -1783,7 +1783,7 @@ const selfPracticeData = {
                         "Fast food is very convenient but unhealthy.",
                         "Fast food is very convenient but not healthy."
                     ],
-                    "hint": "tiện lợi (convenient), không lành mạnh (unhealthy / not healthy)."
+                    "hint": "fast food (thức ăn nhanh), convenient (tiện lợi), healthy (lành mạnh — dùng dạng phủ định)."
                 },
                 {
                     "q": "Cô ấy là một nhân viên chăm chỉ và đáng tin cậy.",
@@ -1791,7 +1791,7 @@ const selfPracticeData = {
                         "She is a hard-working and reliable employee.",
                         "She is a diligent and reliable employee."
                     ],
-                    "hint": "chăm chỉ (hard-working / diligent), đáng tin cậy (reliable), nhân viên (employee)."
+                    "hint": "employee (nhân viên), hard-working / diligent (chăm chỉ), reliable (đáng tin cậy)."
                 },
                 {
                     "q": "Phương pháp giảng dạy mới rất sáng tạo và thu hút.",
@@ -1799,7 +1799,7 @@ const selfPracticeData = {
                         "The new teaching method is very creative and engaging.",
                         "The new teaching method is very innovative and attractive."
                     ],
-                    "hint": "phương pháp giảng dạy mới (The new teaching method), sáng tạo (creative/innovative), thu hút (engaging/attractive)."
+                    "hint": "teaching method (phương pháp giảng dạy), creative / innovative (sáng tạo), engaging / attractive (thu hút)."
                 },
                 {
                     "q": "Việc học ngoại ngữ mở ra nhiều cơ hội tuyệt vời.",
@@ -1807,7 +1807,7 @@ const selfPracticeData = {
                         "Learning foreign languages opens up many wonderful opportunities.",
                         "Learning foreign languages opens many great opportunities."
                     ],
-                    "hint": "học ngoại ngữ (Learning foreign languages), cơ hội tuyệt vời (wonderful/great opportunities)."
+                    "hint": "foreign language (ngoại ngữ), open up (mở ra), opportunity (cơ hội), wonderful / great (tuyệt vời)."
                 }
             ]
         }
@@ -2072,7 +2072,7 @@ const selfPracticeData = {
                         "New technology has significantly improved work productivity.",
                         "New technology has remarkably improved work productivity."
                     ],
-                    "hint": "Công nghệ mới (New technology), cải thiện đáng kể (has significantly improved), năng suất làm việc (work productivity)."
+                    "hint": "new technology (công nghệ mới), improve (cải thiện), significant (đáng kể — chuyển sang trạng từ), work productivity (năng suất làm việc)."
                 },
                 {
                     "q": "Học sinh nên đọc kỹ đề thi trước khi làm bài.",
@@ -2080,7 +2080,7 @@ const selfPracticeData = {
                         "Students should read the exam questions carefully before doing the test.",
                         "Students should read the exam questions thoroughly before doing the test."
                     ],
-                    "hint": "đọc kỹ (read carefully/thoroughly), đề thi (the exam questions)."
+                    "hint": "read (đọc), careful / thorough (kỹ lưỡng — chuyển sang trạng từ), exam question (đề thi), do the test (làm bài)."
                 },
                 {
                     "q": "Anh ấy giải thích vấn đề một cách rõ ràng và dễ hiểu.",
@@ -2088,7 +2088,7 @@ const selfPracticeData = {
                         "He explained the problem clearly and easily.",
                         "He explained the issue clearly and understandably."
                     ],
-                    "hint": "giải thích rõ ràng (explained clearly), dễ hiểu (understandably/easily)."
+                    "hint": "explain (giải thích), problem (vấn đề), clear (rõ ràng), easy / understandable (dễ hiểu) — chuyển sang trạng từ."
                 },
                 {
                     "q": "Tỷ lệ thất nghiệp đã giảm mạnh trong những năm gần đây.",
@@ -2096,7 +2096,7 @@ const selfPracticeData = {
                         "The unemployment rate has decreased sharply in recent years.",
                         "The unemployment rate has dropped significantly in recent years."
                     ],
-                    "hint": "Tỷ lệ thất nghiệp (The unemployment rate), giảm mạnh (has decreased sharply / dropped significantly)."
+                    "hint": "unemployment rate (tỷ lệ thất nghiệp), decrease / drop (giảm), sharp / significant (mạnh — chuyển sang trạng từ), recent years (những năm gần đây)."
                 },
                 {
                     "q": "Họ đã làm việc chăm chỉ để đạt được mục tiêu của mình.",
@@ -2104,7 +2104,7 @@ const selfPracticeData = {
                         "They worked hard to achieve their goals.",
                         "They worked diligently to accomplish their objectives."
                     ],
-                    "hint": "làm việc chăm chỉ (worked hard / worked diligently), đạt được mục tiêu (to achieve their goals)."
+                    "hint": "work (làm việc), achieve (đạt được), goal (mục tiêu) — chú ý trạng từ của 'chăm chỉ'."
                 }
             ]
         }
@@ -2369,7 +2369,7 @@ const selfPracticeData = {
                         "In the summer, many families travel to coastal cities.",
                         "In summer, many families travel to coastal cities."
                     ],
-                    "hint": "Vào mùa hè (In the summer), nhiều gia đình (many families), đi du lịch ở (travel to), thành phố biển (coastal cities)."
+                    "hint": "summer (mùa hè), family (gia đình), travel (đi du lịch), coastal city (thành phố biển) — chú ý giới từ chỉ mùa và hướng đến."
                 },
                 {
                     "q": "Cuộc họp sẽ bắt đầu lúc 9 giờ sáng vào thứ Hai.",
@@ -2377,7 +2377,7 @@ const selfPracticeData = {
                         "The meeting will start at 9:00 AM on Monday.",
                         "The meeting will begin at 9 AM on Monday."
                     ],
-                    "hint": "Cuộc họp (The meeting), bắt đầu (will start/begin), lúc 9 giờ (at 9 AM), thứ Hai (on Monday)."
+                    "hint": "meeting (cuộc họp), start / begin (bắt đầu), 9:00 AM (9 giờ sáng), Monday (thứ Hai) — chú ý giới từ chỉ giờ và thứ."
                 },
                 {
                     "q": "Nhiều sinh viên học tập tại thư viện trường vào cuối tuần.",
@@ -2385,21 +2385,21 @@ const selfPracticeData = {
                         "Many students study at the school library on the weekend.",
                         "Many students study at the university library on weekends."
                     ],
-                    "hint": "sinh viên (Many students), thư viện (at the library), cuối tuần (on weekends / on the weekend)."
+                    "hint": "student (sinh viên), study (học tập), school library (thư viện trường), weekend (cuối tuần) — chú ý giới từ nơi chốn và thời gian."
                 },
                 {
                     "q": "Họ đã sống ở thành phố này từ năm 2015.",
                     "a": [
                         "They have lived in this city since 2015."
                     ],
-                    "hint": "đã sống ở (have lived in), thành phố này (this city), từ năm 2015 (since 2015)."
+                    "hint": "live (sống), this city (thành phố này), 2015 (năm 2015) — chú ý giới từ nơi chốn và mốc thời gian."
                 },
                 {
                     "q": "Chính phủ nên đầu tư nhiều hơn vào năng lượng tái tạo.",
                     "a": [
                         "The government should invest more in renewable energy."
                     ],
-                    "hint": "Chính phủ (The government), đầu tư nhiều hơn vào (invest more in), năng lượng tái tạo (renewable energy)."
+                    "hint": "government (chính phủ), invest (đầu tư), renewable energy (năng lượng tái tạo) — chú ý giới từ đi với 'invest'."
                 }
             ]
         }
@@ -2664,7 +2664,7 @@ const selfPracticeData = {
                         "Although the cost of living in the city is high, many people still choose to live there.",
                         "Even though the cost of living in the city is high, many people still choose to live there."
                     ],
-                    "hint": "Mặc dù (Although / Even though), chi phí sinh hoạt (the cost of living), ở thành phố (in the city), chọn sống ở đó (choose to live there)."
+                    "hint": "cost of living (chi phí sinh hoạt), city (thành phố), choose to live (chọn sống) — chú ý liên từ nhượng bộ."
                 },
                 {
                     "q": "Học sinh nên ngủ đủ giấc để có thể tập trung tốt hơn trong lớp học.",
@@ -2672,7 +2672,7 @@ const selfPracticeData = {
                         "Students should get enough sleep so that they can concentrate better in class.",
                         "Students should sleep enough in order to focus better in class."
                     ],
-                    "hint": "ngủ đủ giấc (get enough sleep / sleep enough), để (so that + S + can / in order to), tập trung tốt hơn (concentrate/focus better)."
+                    "hint": "get enough sleep (ngủ đủ giấc), concentrate / focus (tập trung), in class (trong lớp học) — chú ý liên từ chỉ mục đích."
                 },
                 {
                     "q": "Phương tiện công cộng rất tiện lợi. Hơn nữa, nó giúp giảm thiểu ô nhiễm môi trường.",
@@ -2680,14 +2680,14 @@ const selfPracticeData = {
                         "Public transport is very convenient. Moreover, it helps reduce environmental pollution.",
                         "Public transportation is very convenient. Furthermore, it helps reduce environmental pollution."
                     ],
-                    "hint": "Hơn nữa (Moreover, / Furthermore,), giảm thiểu ô nhiễm (reduce environmental pollution)."
+                    "hint": "public transport (phương tiện công cộng), convenient (tiện lợi), reduce (giảm thiểu), environmental pollution (ô nhiễm môi trường) — chú ý từ liên kết bổ sung ý."
                 },
                 {
                     "q": "Nếu bạn muốn cải thiện kỹ năng viết, bạn cần luyện tập hàng ngày.",
                     "a": [
                         "If you want to improve your writing skills, you need to practice every day."
                     ],
-                    "hint": "Nếu (If), cải thiện kỹ năng viết (improve your writing skills), luyện tập hàng ngày (practice every day)."
+                    "hint": "improve (cải thiện), writing skills (kỹ năng viết), practice (luyện tập), every day (hàng ngày) — chú ý liên từ điều kiện."
                 },
                 {
                     "q": "Tóm lại, việc bảo vệ môi trường là trách nhiệm của tất cả chúng ta.",
@@ -2695,7 +2695,7 @@ const selfPracticeData = {
                         "In conclusion, protecting the environment is the responsibility of all of us.",
                         "To sum up, protecting the environment is our shared responsibility."
                     ],
-                    "hint": "Tóm lại (In conclusion, / To sum up,), bảo vệ môi trường (protecting the environment), trách nhiệm của tất cả chúng ta (responsibility of all of us)."
+                    "hint": "protect the environment (bảo vệ môi trường), responsibility (trách nhiệm) — chú ý từ liên kết kết luận."
                 }
             ]
         }
@@ -2706,6 +2706,116 @@ const selfPracticeData = {
 let currentSelfTopicId = 'components';
 let currentSelfExerciseIdx = 0;
 let selfPracticeUserAnswers = {}; // key: `${topicId}_${exIdx}_${qIdx}`
+let selfPracticeSubmitted = {}; // key: `${topicId}_${exIdx}` -> true when graded in current session
+
+const SP_COMPLETED_KEY = 'vstep_sp_completed_v1';
+function loadSpCompleted() {
+    try {
+        const raw = localStorage.getItem(SP_COMPLETED_KEY);
+        return raw ? JSON.parse(raw) : {};
+    } catch (_) {
+        return {};
+    }
+}
+function saveSpCompleted(map) {
+    try { localStorage.setItem(SP_COMPLETED_KEY, JSON.stringify(map)); } catch (_) {}
+}
+let selfPracticeCompleted = loadSpCompleted(); // key: `${topicId}_${exIdx}` -> { score, total }
+
+function escapeSpAttr(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function stripSpExPrefix(title) {
+    return String(title || '').replace(/^Bài\s*\d+\s*:\s*/i, '').trim();
+}
+
+function formatSpInlineMarks(html) {
+    return String(html || '')
+        .replace(/<b>([\s\S]*?)<\/b>/gi, '<mark class="sp-mark">$1</mark>')
+        .replace(/<u>([\s\S]*?)<\/u>/gi, '<u class="sp-u">$1</u>')
+        .replace(/_{3,}/g, '<span class="sp-blank" aria-label="chỗ trống">&nbsp;</span>');
+}
+
+function formatSelfQuestionHtml(rawQ, exType) {
+    const s = String(rawQ || '').trim();
+    if (exType === 'trans') {
+        return `<div class="sp-q-prompt sp-q-prompt-trans">${s}</div>`;
+    }
+
+    // Pattern 1: "Xác định ... trong câu sau: "Sentence."" or "Thành phần ...? "Sentence.""
+    const mTrail = s.match(/^([^"]+?[:?])\s*"(.+)"$/s);
+    if (mTrail) {
+        return `
+            <div class="sp-q-directive">${mTrail[1].trim()}</div>
+            <blockquote class="sp-q-quote">${formatSpInlineMarks(mTrail[2].trim())}</blockquote>
+        `;
+    }
+
+    // Pattern 2: Trong câu "...", <question>  or  Trong câu '...', <question>
+    const mLead = s.match(/^Trong câu\s+(?:"([^"]+)"|'([^']+)')\s*,\s*(.+)$/is);
+    if (mLead) {
+        const quoted = mLead[1] || mLead[2];
+        const rest = mLead[3].trim();
+        const capRest = rest.charAt(0).toUpperCase() + rest.slice(1);
+        return `
+            <blockquote class="sp-q-quote">${formatSpInlineMarks(quoted)}</blockquote>
+            <div class="sp-q-directive sp-q-directive-after">${formatSpInlineMarks(capRest)}</div>
+        `;
+    }
+
+    // Pattern 3: Pure English sentence with underlined segments (error identification)
+    if (/<u>/i.test(s)) {
+        return `<blockquote class="sp-q-quote">${formatSpInlineMarks(s)}</blockquote>`;
+    }
+
+    // Pattern 4: Fill-in-the-blank or standard prompt
+    return `<div class="sp-q-prompt">${formatSpInlineMarks(s)}</div>`;
+}
+
+function isSelfSentenceExercise(ex) {
+    const title = String((ex && ex.title) || '');
+    return /dịch câu/i.test(title) || !/cụm|phrase/i.test(title);
+}
+
+function updateSelfCompletionBadges(exKey, score, total) {
+    const statusEl = document.querySelector(`.sp-ex-card.active .sp-ex-status`);
+    if (statusEl) {
+        statusEl.className = 'sp-ex-status done';
+        statusEl.textContent = `✓ ${score}/${total}`;
+    }
+    const cardEl = document.querySelector('.sp-ex-card.active');
+    if (cardEl) cardEl.classList.add('completed');
+    const heroNum = document.querySelector('.sp-hero-stat-num');
+    if (heroNum) {
+        const totalEx = selfPracticeTopics.reduce((s, t) => s + ((selfPracticeData[t.id] || []).length), 0);
+        const doneEx = Object.keys(selfPracticeCompleted).filter(k => {
+            const [tid, idxStr] = k.split('_');
+            return selfPracticeData[tid] && selfPracticeData[tid][Number(idxStr)];
+        }).length;
+        heroNum.textContent = `${doneEx} / ${totalEx}`;
+    }
+}
+
+function countSelfAnswered(topicId, exIdx, curEx) {
+    if (!curEx || !curEx.questions) return 0;
+    return curEx.questions.reduce((acc, _, qIdx) => {
+        const val = selfPracticeUserAnswers[`${topicId}_${exIdx}_${qIdx}`];
+        if (curEx.type === 'mcq') return acc + (val !== null && val !== undefined ? 1 : 0);
+        return acc + (String(val || '').trim().length > 0 ? 1 : 0);
+    }, 0);
+}
+
+function updateSelfProgressUI(topicId, exIdx) {
+    const curEx = (selfPracticeData[topicId] || [])[exIdx];
+    if (!curEx) return;
+    const total = curEx.questions.length;
+    const done = countSelfAnswered(topicId, exIdx, curEx);
+    const lbl = document.getElementById('sp-progress-label');
+    const bar = document.getElementById('sp-progress-fill');
+    if (lbl) lbl.textContent = `Đã làm ${done}/${total} câu`;
+    if (bar) bar.style.width = `${Math.round((done / Math.max(total, 1)) * 100)}%`;
+}
 
 window.getTopicStatus = function(topicId) {
     const sName = (localStorage.getItem('studentName') || document.getElementById('student-name')?.value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').trim();
@@ -2740,7 +2850,6 @@ window.renderSelfPracticeView = function() {
     if (typeof window.applyClassPermissions === 'function') {
         window.applyClassPermissions();
     }
-    // If current selected topic is locked, try to switch to first unlocked topic
     let currentStatus = window.getTopicStatus ? window.getTopicStatus(currentSelfTopicId) : 'locked';
     if (currentStatus === 'locked') {
         const firstUnlocked = selfPracticeTopics.find(t => (window.getTopicStatus ? window.getTopicStatus(t.id) : 'locked') === 'unlocked');
@@ -2750,159 +2859,259 @@ window.renderSelfPracticeView = function() {
         }
     }
 
-    let topicNavHtml = selfPracticeTopics.map(t => {
-        const status = window.getTopicStatus ? window.getTopicStatus(t.id) : 'locked';
-        const isLocked = (status === 'locked');
-        const isActive = (currentSelfTopicId === t.id);
-        
-        return `
-        <button onclick="window.switchSelfTopic('${t.id}')" class="tab-pill ${isActive ? 'active' : ''}" style="white-space: nowrap; font-size: 1.2rem; font-weight: 800; padding: 12px 28px; display: flex; align-items: center; gap: 10px; border-radius: 9999px; letter-spacing: 0.2px; ${isLocked ? 'opacity: 0.75; border-style: dashed;' : ''}">
-            <span style="font-size: 1.35rem;">${t.icon}</span> 
-            <span style="font-weight: 800;">${t.title}</span>
-            ${isLocked ? '<span style="font-size: 1.05rem; margin-left: 4px;">🔒</span>' : ''}
-        </button>
-        `;
-    }).join('');
+    const totalExercisesAll = selfPracticeTopics.reduce((sum, t) => sum + ((selfPracticeData[t.id] || []).length), 0);
+    const totalCompletedAll = Object.keys(selfPracticeCompleted).filter(k => {
+        const [tid, idxStr] = k.split('_');
+        return selfPracticeData[tid] && selfPracticeData[tid][Number(idxStr)];
+    }).length;
+
+    const renderChapterGroup = (chapterLabel, list) => `
+        <div class="sp-topic-group">
+            <span class="sp-topic-group-lbl">${chapterLabel}</span>
+            <div class="sp-topic-pills">
+                ${list.map(t => {
+                    const status = window.getTopicStatus ? window.getTopicStatus(t.id) : 'locked';
+                    const isLocked = (status === 'locked');
+                    const isActive = (currentSelfTopicId === t.id);
+                    const exList = selfPracticeData[t.id] || [];
+                    const doneCnt = exList.reduce((acc, _, i) => acc + (selfPracticeCompleted[`${t.id}_${i}`] ? 1 : 0), 0);
+                    const shortTitle = t.title.replace(/^\d+\.\s*/, '').replace(/\s*\([^)]+\)\s*$/, '').trim();
+                    return `
+                        <button type="button" onclick="window.switchSelfTopic('${t.id}')" class="sp-topic-pill ${isActive ? 'active' : ''} ${isLocked ? 'locked' : ''}">
+                            <span class="sp-topic-ico">${t.icon}</span>
+                            <span class="sp-topic-name">${shortTitle}</span>
+                            ${isLocked
+                                ? '<span class="sp-topic-badge lock">🔒</span>'
+                                : (doneCnt > 0 ? `<span class="sp-topic-badge ${doneCnt === exList.length ? 'full' : 'part'}">${doneCnt}/${exList.length}</span>` : '')}
+                        </button>
+                    `;
+                }).join('')}
+            </div>
+        </div>
+    `;
+
+    const ch1Topics = selfPracticeTopics.filter(t => t.chapter === 'Chương 1');
+    const ch2Topics = selfPracticeTopics.filter(t => t.chapter !== 'Chương 1');
 
     const curTopic = selfPracticeTopics.find(t => t.id === currentSelfTopicId) || selfPracticeTopics[0];
     const exercises = selfPracticeData[currentSelfTopicId] || [];
-
-    let exTabsHtml = exercises.map((ex, idx) => `
-        <button onclick="window.switchSelfExercise(${idx})" style="padding: 10px 18px; border-radius: 10px; border: 2px solid ${currentSelfExerciseIdx === idx ? 'var(--primary-color)' : '#e2e8f0'}; background: ${currentSelfExerciseIdx === idx ? 'var(--primary-light)' : 'white'}; color: ${currentSelfExerciseIdx === idx ? 'var(--primary-color)' : '#475569'}; font-weight: bold; cursor: pointer; transition: all 0.2s; font-size: 1rem;">
-            Bài ${idx + 1}
-        </button>
-    `).join('');
-
+    if (currentSelfExerciseIdx >= exercises.length) currentSelfExerciseIdx = 0;
     const curEx = exercises[currentSelfExerciseIdx] || exercises[0];
+    const curTopicDone = exercises.reduce((acc, _, i) => acc + (selfPracticeCompleted[`${currentSelfTopicId}_${i}`] ? 1 : 0), 0);
+    const curExKey = `${currentSelfTopicId}_${currentSelfExerciseIdx}`;
+    const isSubmittedSession = !!selfPracticeSubmitted[curExKey];
+
+    const exTabsHtml = exercises.map((ex, idx) => {
+        const comp = selfPracticeCompleted[`${currentSelfTopicId}_${idx}`];
+        const isActive = currentSelfExerciseIdx === idx;
+        const typeLbl = ex.type === 'trans' ? 'Dịch câu' : 'Trắc nghiệm';
+        const shortName = stripSpExPrefix(ex.title);
+        return `
+            <button type="button" onclick="window.switchSelfExercise(${idx})" class="sp-ex-card ${isActive ? 'active' : ''} ${comp ? 'completed' : ''}">
+                <div class="sp-ex-card-top">
+                    <span class="sp-ex-num">Bài ${idx + 1}</span>
+                    ${comp
+                        ? `<span class="sp-ex-status done">✓ ${comp.score}/${comp.total}</span>`
+                        : `<span class="sp-ex-status ${ex.type}">${typeLbl}</span>`}
+                </div>
+                <div class="sp-ex-card-title">${shortName}</div>
+            </button>
+        `;
+    }).join('');
+
+    const answeredCount = countSelfAnswered(currentSelfTopicId, currentSelfExerciseIdx, curEx);
+    const totalQ = curEx ? curEx.questions.length : 0;
+    const progressPct = Math.round((answeredCount / Math.max(totalQ, 1)) * 100);
+    const requireSentenceForm = curEx ? isSelfSentenceExercise(curEx) : true;
 
     let questionsHtml = '';
-    if (curEx.type === 'mcq') {
+    if (curEx && curEx.type === 'mcq') {
         questionsHtml = curEx.questions.map((q, qIdx) => {
             const ansKey = `${currentSelfTopicId}_${currentSelfExerciseIdx}_${qIdx}`;
             const userChoice = selfPracticeUserAnswers[ansKey];
+            const hasAns = userChoice !== null && userChoice !== undefined;
+            const isSingleCol = q.options.some(opt => String(opt).length > 52);
+            let cardState = hasAns ? 'answered' : '';
+            if (isSubmittedSession && hasAns) {
+                cardState = userChoice === q.a ? 'state-correct' : 'state-wrong';
+            }
             return `
-                <div class="quiz-item" style="background: var(--bg-card); border-radius: 12px; padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); margin-bottom: 16px;">
-                    <div style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px;">
-                        <div style="background: #eff6ff; color: #2563eb; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">${qIdx + 1}</div>
-                        <p style="font-size: 1.15rem; font-weight: 500; color: var(--text-main); margin: 4px 0 0 0;">${q.q}</p>
+                <div class="quiz-item sp-q-card ${cardState}" id="self_qcard_${qIdx}">
+                    <div class="sp-q-head">
+                        <span class="sp-q-num">Câu ${qIdx + 1}</span>
+                        <div class="sp-q-body">${formatSelfQuestionHtml(q.q, 'mcq')}</div>
                     </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-left: 44px;">
-                        ${q.options.map((opt, optIdx) => `
-                            <button id="self_opt_${qIdx}_${optIdx}" onclick="window.selectSelfOption('${currentSelfTopicId}', ${currentSelfExerciseIdx}, ${qIdx}, ${optIdx})" style="padding: 10px 14px; border: 2px solid ${userChoice === optIdx ? 'var(--primary-color)' : '#e2e8f0'}; border-radius: 8px; background: ${userChoice === optIdx ? 'var(--primary-light)' : 'white'}; color: ${userChoice === optIdx ? 'var(--primary-color)' : '#334155'}; text-align: left; font-size: 1rem; cursor: pointer; transition: all 0.2s; font-weight: 500;">
-                                <b>${String.fromCharCode(65 + optIdx)}.</b> ${opt}
-                            </button>
-                        `).join('')}
+                    <div class="sp-opt-grid ${isSingleCol ? 'single-col' : ''}">
+                        ${q.options.map((opt, optIdx) => {
+                            let cls = '';
+                            if (isSubmittedSession && hasAns) {
+                                if (optIdx === q.a) cls = 'opt-correct';
+                                else if (optIdx === userChoice) cls = 'opt-wrong';
+                            } else if (userChoice === optIdx) {
+                                cls = 'selected';
+                            }
+                            return `
+                                <button type="button" id="self_opt_${qIdx}_${optIdx}" class="sp-opt-btn ${cls}" onclick="window.selectSelfOption('${currentSelfTopicId}', ${currentSelfExerciseIdx}, ${qIdx}, ${optIdx})">
+                                    <span class="sp-opt-key">${String.fromCharCode(65 + optIdx)}</span>
+                                    <span class="sp-opt-text">${opt}</span>
+                                </button>
+                            `;
+                        }).join('')}
                     </div>
-                    <div style="padding-left: 44px;">
-                        <div id="self_exp_${qIdx}" style="display: none; margin-top: 14px; padding: 10px 14px; border-radius: 8px; font-size: 1rem;"></div>
-                    </div>
+                    <div id="self_exp_${qIdx}" class="sp-exp-box" style="display: none;"></div>
                 </div>
             `;
         }).join('');
-    } else if (curEx.type === 'trans') {
+    } else if (curEx && curEx.type === 'trans') {
+        const placeholderText = requireSentenceForm
+            ? 'Nhập bản dịch tiếng Anh đầy đủ (viết hoa đầu câu, không viết tắt, có dấu chấm cuối câu)...'
+            : 'Nhập cụm danh từ tiếng Anh hoàn chỉnh (không viết tắt)...';
         questionsHtml = curEx.questions.map((q, qIdx) => {
             const ansKey = `${currentSelfTopicId}_${currentSelfExerciseIdx}_${qIdx}`;
             const userVal = selfPracticeUserAnswers[ansKey] || '';
+            const hasAns = String(userVal).trim().length > 0;
             return `
-                <div class="quiz-item" style="background: var(--bg-card); border-radius: 12px; padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); margin-bottom: 16px;">
-                    <div style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px;">
-                        <div style="background: var(--primary-light); color: var(--primary-color); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">${qIdx + 1}</div>
-                        <div style="flex-grow: 1;">
-                            <p style="font-size: 1.15rem; font-weight: 500; color: var(--text-main); margin: 4px 0 8px 0;">${q.q}</p>
-                            ${q.hint ? `
-                                <button onclick="const h = document.getElementById('self_hint_${qIdx}'); h.style.display = h.style.display === 'none' ? 'block' : 'none';" style="background: none; border: none; color: #0284c7; font-size: 0.95rem; cursor: pointer; padding: 0; margin-bottom: 12px; display: flex; align-items: center; gap: 4px; font-weight: 500;">
-                                    <span style="font-size: 1.1rem">💡</span> Xem gợi ý
+                <div class="quiz-item sp-q-card ${hasAns ? 'answered' : ''}" id="self_qcard_${qIdx}">
+                    <div class="sp-q-head">
+                        <span class="sp-q-num">Câu ${qIdx + 1}</span>
+                        <div class="sp-q-body">${formatSelfQuestionHtml(q.q, 'trans')}</div>
+                    </div>
+                    <div class="sp-trans-wrap">
+                        <textarea rows="2" id="self_trans_input_${qIdx}" class="sp-textarea" placeholder="${placeholderText}" oninput="window.saveSelfTransInput('${currentSelfTopicId}', ${currentSelfExerciseIdx}, ${qIdx}, this.value)">${escapeSpAttr(userVal)}</textarea>
+                        ${q.hint ? `
+                            <div class="sp-q-tools">
+                                <button type="button" class="sp-hint-toggle" onclick="const h = document.getElementById('self_hint_${qIdx}'); const open = h.style.display === 'none'; h.style.display = open ? 'block' : 'none'; this.innerHTML = open ? '🙈 Ẩn gợi ý từ vựng' : '💡 Xem gợi ý từ vựng';">
+                                    💡 Xem gợi ý từ vựng
                                 </button>
-                                <div id="self_hint_${qIdx}" style="display: none; background: #f0f9ff; border-left: 4px solid #38bdf8; padding: 12px; border-radius: 4px; margin-bottom: 14px; font-size: 0.95rem; color: #0c4a6e; line-height: 1.6;">${q.hint}</div>
-                            ` : ''}
-                        </div>
+                            </div>
+                            <div id="self_hint_${qIdx}" class="sp-hint-box" style="display: none;">
+                                <span class="sp-hint-lbl">Từ vựng gợi ý:</span> ${q.hint}
+                            </div>
+                        ` : ''}
                     </div>
-                    <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
-                        <input type="text" id="self_trans_input_${qIdx}" placeholder="Nhập bản dịch tiếng Anh (nhớ có dấu chấm cuối câu)..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.saveSelfTransInput('${currentSelfTopicId}', ${currentSelfExerciseIdx}, ${qIdx}, this.value)" value="${userVal}">
-                    </div>
-                    <div style="padding-left: 44px;">
-                        <div id="self_exp_${qIdx}" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 1rem;"></div>
-                    </div>
+                    <div id="self_exp_${qIdx}" class="sp-exp-box" style="display: none;"></div>
                 </div>
             `;
         }).join('');
     }
 
     contentWrapper.innerHTML = `
-        <div class="content-fade-in" style="max-width: 960px; margin: 0 auto; padding-bottom: 50px;">
-            <div style="margin-bottom: 24px;">
-                <h1 class="page-title" style="text-align: left; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                    <span>🎯</span> TỰ LUYỆN TẬP TỔNG HỢP
-                </h1>
-                <p style="color: var(--text-muted); font-size: 1.1rem; margin: 0;">Kho ngân hàng bài tập tự luyện gồm 9 chủ điểm (Chương 1 & Chương 2), mỗi chủ điểm có 5 bài luyện tập chuẩn VSTEP (mỗi bài đúng 5 câu).</p>
+        <div class="content-fade-in sp-shell">
+            <!-- HERO BANNER -->
+            <div class="sp-hero">
+                <div>
+                    <div class="sp-hero-eyebrow"><i class="fa-solid fa-layer-group"></i> NGÂN HÀNG BÀI TẬP CHUẨN VSTEP</div>
+                    <h1 class="sp-hero-title">Tự luyện tập tổng hợp</h1>
+                    <p class="sp-hero-sub">9 chủ điểm trọng tâm (Chương 1 &amp; Chương 2) • ${totalExercisesAll} bài luyện tập ngắn (5 câu/bài) củng cố kiến thức viết câu học thuật.</p>
+                </div>
+                <div class="sp-hero-stat">
+                    <div class="sp-hero-stat-num">${totalCompletedAll} / ${totalExercisesAll}</div>
+                    <div class="sp-hero-stat-lbl">Bài đã hoàn thành</div>
+                </div>
             </div>
 
-            <!-- MENU CHỌN CHỦ ĐIỂM -->
-            <div style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 24px; border-bottom: 1px solid #e2e8f0;">
-                ${topicNavHtml}
+            <!-- MENU CHỌN CHỦ ĐIỂM THEO CHƯƠNG -->
+            <div class="sp-topic-nav">
+                ${renderChapterGroup('Chương 1', ch1Topics)}
+                ${renderChapterGroup('Chương 2', ch2Topics)}
             </div>
 
-            <!-- HEADER CHỦ ĐIỂM ĐANG CHỌN -->
-            <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-md); margin-bottom: 24px; border-top: 6px solid var(--primary-color);">
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+            <!-- PANEL CHỦ ĐIỂM & 5 BÀI TẬP -->
+            <div class="sp-topic-panel">
+                <div class="sp-topic-head">
                     <div>
-                        <span style="background: var(--primary-light); color: var(--primary-color); font-weight: bold; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem;">${curTopic.chapter}</span>
-                        <h2 style="color: var(--primary-color); font-size: 1.45rem; font-weight: 800; margin: 8px 0 4px 0;">${curTopic.title}</h2>
-                        <p style="color: var(--text-muted); margin: 0; font-size: 1.05rem;">${curTopic.desc}</p>
+                        <span class="sp-chapter-pill">${curTopic.chapter}</span>
+                        <h2 class="sp-topic-title">${curTopic.title}</h2>
+                        <p class="sp-topic-desc">${curTopic.desc}</p>
+                    </div>
+                    <div class="sp-topic-progress-chip">
+                        <span>Hoàn thành</span>
+                        <strong>${curTopicDone}/${exercises.length} bài</strong>
                     </div>
                 </div>
-
-                <!-- TABS 5 BÀI TẬP -->
-                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; border-top: 1px dashed #e2e8f0; padding-top: 16px;">
+                <div class="sp-ex-grid">
                     ${exTabsHtml}
                 </div>
             </div>
 
-            <!-- KHU VỰC BÀI TẬP -->
+            <!-- TRA CỨU NHANH MODAL VERBS (CHỈ HIỆN Ở VERBS BÀI 3) -->
             ${(currentSelfTopicId === 'verbs' && currentSelfExerciseIdx === 2 && currentStatus !== 'locked') ? `
-                <div style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 14px; padding: 14px 18px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-                    <div style="display: flex; align-items: center; gap: 8px; color: #166534; font-weight: 700; font-size: 1.05rem;">
-                        <span style="font-size: 1.3rem;">📖</span>
-                        <span>Tra cứu nhanh: 14 Động từ khiếm khuyết (B1 Level)</span>
+                <div class="sp-ref-banner">
+                    <div class="sp-ref-head">
+                        <span>📖 Tra cứu nhanh: 14 Động từ khiếm khuyết (B1 Level)</span>
+                        <button type="button" class="sp-ref-btn" onclick="const box = document.getElementById('self-quick-modal-ref'); const open = box.style.display === 'none'; box.style.display = open ? 'block' : 'none'; this.textContent = open ? '🔼 Thu gọn bảng tra cứu' : '💡 Xem bảng tra cứu';">
+                            💡 Xem bảng tra cứu
+                        </button>
                     </div>
-                    <button type="button" onclick="const box = document.getElementById('self-quick-modal-ref'); box.style.display = box.style.display === 'none' ? 'block' : 'none'; this.innerHTML = box.style.display === 'none' ? '💡 Xem bảng tra cứu' : '🔼 Thu gọn bảng tra cứu';" style="background: white; border: 1.5px solid #16a34a; color: #16a34a; padding: 6px 16px; border-radius: 20px; font-weight: 700; cursor: pointer; font-size: 0.92rem; transition: all 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-                        💡 Xem bảng tra cứu
-                    </button>
-                    <div id="self-quick-modal-ref" style="display: none; width: 100%; margin-top: 14px; text-align: center; background: white; padding: 14px; border-radius: 10px; border: 1px solid #cbd5e1;">
+                    <div id="self-quick-modal-ref" class="sp-ref-body" style="display: none;">
                         <a href="modal_verbs_b1.jpg" target="_blank" title="Nhấp để xem ảnh lớn">
-                            <img src="modal_verbs_b1.jpg?v=20261125" alt="Bảng Động từ khiếm khuyết" style="max-width: 100%; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                            <img src="modal_verbs_b1.jpg?v=20261125" alt="Bảng Động từ khiếm khuyết">
                         </a>
-                        <div style="margin-top: 8px; font-size: 0.9rem; color: #64748b; font-style: italic;">🔍 Nhấp vào ảnh để xem kích thước lớn</div>
+                        <div class="sp-ref-caption">🔍 Nhấp vào ảnh để xem kích thước lớn</div>
                     </div>
                 </div>
             ` : ''}
+
+            <!-- KHU VỰC LÀM BÀI -->
             ${currentStatus === 'locked' ? `
-                <div style="background: white; border-radius: 16px; padding: 48px 24px; box-shadow: var(--shadow-md); margin-bottom: 24px; text-align: center; border: 2px dashed #cbd5e1;">
-                    <div style="font-size: 4rem; margin-bottom: 16px;">🔒</div>
-                    <h3 style="color: #1e293b; font-size: 1.4rem; font-weight: 800; margin-bottom: 8px;">Chủ điểm này chưa được mở khóa</h3>
-                    <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 500px; margin: 0 auto 24px auto;">Bạn cần mở khóa bài học lý thuyết hoặc nhập mã lớp tương ứng để làm bài tự luyện tập của chủ điểm này.</p>
-                    <button onclick="window.switchSelfTopic('${currentSelfTopicId}')" style="padding: 12px 32px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: bold; cursor: pointer; font-size: 1.1rem; box-shadow: 0 4px 12px rgba(87,70,227,0.3);">
+                <div class="sp-locked-card">
+                    <div class="sp-locked-ico">🔒</div>
+                    <h3>Chủ điểm này chưa được mở khóa</h3>
+                    <p>Bạn cần mở khóa bài học lý thuyết hoặc nhập mã lớp tương ứng để làm bài tự luyện tập của chủ điểm này.</p>
+                    <button type="button" class="fr-btn-primary" onclick="window.switchSelfTopic('${currentSelfTopicId}')">
                         🔑 Nhập Mã Lớp Để Mở Khóa
                     </button>
                 </div>
             ` : `
-                <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-md); margin-bottom: 24px;">
-                    <h3 style="color: #1e293b; font-size: 1.3rem; font-weight: 800; margin-bottom: 6px;">${curEx ? curEx.title : ''}</h3>
-                    <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 20px;">${curEx ? curEx.desc : ''}</p>
-                    
-                    <div>
+                <div class="sp-work-wrap">
+                    <div class="sp-work-toolbar">
+                        <div class="sp-work-meta">
+                            <div class="sp-work-title-row">
+                                <span class="sp-work-type-pill ${curEx.type}">${curEx.type === 'trans' ? '✍️ Dịch câu' : '☑️ Trắc nghiệm'}</span>
+                                <h3 class="sp-work-title">${curEx ? curEx.title : ''}</h3>
+                            </div>
+                            <p class="sp-work-desc">${curEx ? curEx.desc : ''}</p>
+                        </div>
+                        <div class="sp-work-controls">
+                            <div class="sp-prog-box">
+                                <span id="sp-progress-label">Đã làm ${answeredCount}/${totalQ} câu</span>
+                                <div class="sp-prog-track"><div id="sp-progress-fill" class="sp-prog-fill" style="width: ${progressPct}%;"></div></div>
+                            </div>
+                            <button type="button" class="fr-btn-ghost sp-reset-btn" onclick="window.resetCurrentSelfExercise()" title="Xóa câu trả lời hiện tại để làm lại">
+                                <i class="fa-solid fa-rotate-right"></i> Làm lại
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sp-q-list">
                         ${questionsHtml}
                     </div>
 
-                    <div style="text-align: center; margin-top: 24px;">
-                        <button onclick="window.submitCurrentSelfExercise()" style="padding: 12px 36px; background: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: bold; cursor: pointer; transition: all 0.2s; font-size: 1.1rem; box-shadow: 0 4px 12px rgba(87,70,227,0.3);">
-                            NỘP BÀI ${currentSelfExerciseIdx + 1}
+                    <div class="sp-footer-bar">
+                        <button type="button" class="fr-btn-ghost" ${currentSelfExerciseIdx <= 0 ? 'disabled' : ''} onclick="window.switchSelfExercise(${currentSelfExerciseIdx - 1})">
+                            ← Bài trước
+                        </button>
+                        <button type="button" class="fr-btn-primary" onclick="window.submitCurrentSelfExercise()">
+                            <i class="fa-solid fa-paper-plane"></i> NỘP BÀI ${currentSelfExerciseIdx + 1}
+                        </button>
+                        <button type="button" class="fr-btn-ghost" ${currentSelfExerciseIdx >= exercises.length - 1 ? 'disabled' : ''} onclick="window.switchSelfExercise(${currentSelfExerciseIdx + 1})">
+                            Bài tiếp theo →
                         </button>
                     </div>
                 </div>
             `}
         </div>
     `;
+};
+
+window.resetCurrentSelfExercise = function() {
+    const curEx = (selfPracticeData[currentSelfTopicId] || [])[currentSelfExerciseIdx];
+    if (!curEx) return;
+    curEx.questions.forEach((_, qIdx) => {
+        delete selfPracticeUserAnswers[`${currentSelfTopicId}_${currentSelfExerciseIdx}_${qIdx}`];
+    });
+    delete selfPracticeSubmitted[`${currentSelfTopicId}_${currentSelfExerciseIdx}`];
+    renderSelfPracticeView();
 };
 
 window.switchSelfTopic = function(topicId) {
@@ -2969,38 +3178,50 @@ window.switchSelfTopic = function(topicId) {
 };
 
 window.switchSelfExercise = function(exIdx) {
+    const exercises = selfPracticeData[currentSelfTopicId] || [];
+    if (exIdx < 0 || exIdx >= exercises.length) return;
     currentSelfExerciseIdx = exIdx;
     renderSelfPracticeView();
+    const panel = document.querySelector('.sp-work-wrap');
+    if (panel && typeof panel.scrollIntoView === 'function') {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 };
 
 window.selectSelfOption = function(topicId, exIdx, qIdx, optIdx) {
     const ansKey = `${topicId}_${exIdx}_${qIdx}`;
     selfPracticeUserAnswers[ansKey] = optIdx;
-    
+    delete selfPracticeSubmitted[`${topicId}_${exIdx}`];
+
     const curEx = selfPracticeData[topicId][exIdx];
     for (let i = 0; i < curEx.questions[qIdx].options.length; i++) {
         const btn = document.getElementById(`self_opt_${qIdx}_${i}`);
         if (btn) {
-            if (i === optIdx) {
-                btn.style.borderColor = 'var(--primary-color)';
-                btn.style.background = 'var(--primary-light)';
-                btn.style.color = 'var(--primary-color)';
-            } else {
-                btn.style.borderColor = '#e2e8f0';
-                btn.style.background = 'white';
-                btn.style.color = '#334155';
-            }
+            btn.classList.remove('selected', 'opt-correct', 'opt-wrong');
+            if (i === optIdx) btn.classList.add('selected');
         }
+    }
+    const card = document.getElementById(`self_qcard_${qIdx}`);
+    if (card) {
+        card.classList.remove('state-correct', 'state-wrong');
+        card.classList.add('answered');
     }
     const expDiv = document.getElementById(`self_exp_${qIdx}`);
     if (expDiv) expDiv.style.display = 'none';
+    updateSelfProgressUI(topicId, exIdx);
 };
 
 window.saveSelfTransInput = function(topicId, exIdx, qIdx, val) {
     const ansKey = `${topicId}_${exIdx}_${qIdx}`;
     selfPracticeUserAnswers[ansKey] = val;
+    const card = document.getElementById(`self_qcard_${qIdx}`);
+    if (card) {
+        card.classList.remove('state-correct', 'state-wrong', 'state-near');
+        card.classList.toggle('answered', String(val || '').trim().length > 0);
+    }
     const expDiv = document.getElementById(`self_exp_${qIdx}`);
     if (expDiv) expDiv.style.display = 'none';
+    updateSelfProgressUI(topicId, exIdx);
 };
 
 window.checkSelfTransSingle = async function(qIdx) {
@@ -3008,7 +3229,7 @@ window.checkSelfTransSingle = async function(qIdx) {
     const q = curEx.questions[qIdx];
     const ansKey = `${currentSelfTopicId}_${currentSelfExerciseIdx}_${qIdx}`;
     const expDiv = document.getElementById(`self_exp_${qIdx}`);
-    const requireSentenceForm = !/cụm|phrase/i.test(curEx.title || '');
+    const requireSentenceForm = isSelfSentenceExercise(curEx);
 
     return window.VstepSmartGrader.gradeAndRenderSingle({
         expEl: expDiv,
@@ -3028,50 +3249,64 @@ window.checkSelfTransSingle = async function(qIdx) {
 
 window.submitCurrentSelfExercise = async function() {
     const curEx = selfPracticeData[currentSelfTopicId][currentSelfExerciseIdx];
+    const exKey = `${currentSelfTopicId}_${currentSelfExerciseIdx}`;
     let correctCount = 0;
-    let completed = true;
 
     if (curEx.type === 'mcq') {
-        curEx.questions.forEach((q, qIdx) => {
-            const ansKey = `${currentSelfTopicId}_${currentSelfExerciseIdx}_${qIdx}`;
-            const userChoice = selfPracticeUserAnswers[ansKey];
-            const expDiv = document.getElementById(`self_exp_${qIdx}`);
-            
-            if (userChoice === null || userChoice === undefined) {
-                completed = false;
-            }
-
-            if (userChoice === q.a) {
-                correctCount++;
-                expDiv.style.display = 'block';
-                expDiv.style.background = '#f0fdf4';
-                expDiv.style.color = '#166534';
-                expDiv.style.border = '1px solid #bbf7d0';
-                expDiv.innerHTML = `✅ <b>Chính xác!</b> ${q.exp}`;
-            } else if (userChoice !== null && userChoice !== undefined) {
-                expDiv.style.display = 'block';
-                expDiv.style.background = '#fef2f2';
-                expDiv.style.color = '#991b1b';
-                expDiv.style.border = '1px solid #fecaca';
-                expDiv.innerHTML = `❌ <b>Sai rồi!</b> Đáp án đúng là <b>${String.fromCharCode(65 + q.a)}. ${q.options[q.a]}</b>.<br>${q.exp}`;
-            }
+        const missing = curEx.questions.some((_, qIdx) => {
+            const val = selfPracticeUserAnswers[`${exKey}_${qIdx}`];
+            return val === null || val === undefined;
         });
-        if (!completed) {
+        if (missing) {
             alert("Vui lòng hoàn thành tất cả các câu trước khi nộp bài!");
             return;
         }
+
+        curEx.questions.forEach((q, qIdx) => {
+            const userChoice = selfPracticeUserAnswers[`${exKey}_${qIdx}`];
+            const expDiv = document.getElementById(`self_exp_${qIdx}`);
+            const card = document.getElementById(`self_qcard_${qIdx}`);
+            const isCorrect = userChoice === q.a;
+            if (isCorrect) correctCount++;
+
+            q.options.forEach((_, optIdx) => {
+                const btn = document.getElementById(`self_opt_${qIdx}_${optIdx}`);
+                if (!btn) return;
+                btn.classList.remove('selected', 'opt-correct', 'opt-wrong');
+                if (optIdx === q.a) btn.classList.add('opt-correct');
+                else if (optIdx === userChoice) btn.classList.add('opt-wrong');
+            });
+
+            if (card) {
+                card.classList.remove('answered', 'state-correct', 'state-wrong');
+                card.classList.add(isCorrect ? 'state-correct' : 'state-wrong');
+            }
+            if (expDiv) {
+                expDiv.style.display = 'block';
+                expDiv.className = `sp-exp-box ${isCorrect ? 'ok' : 'bad'}`;
+                expDiv.innerHTML = isCorrect
+                    ? `✅ <b>Chính xác!</b> ${q.exp}`
+                    : `❌ <b>Chưa chính xác!</b> Đáp án đúng là <b>${String.fromCharCode(65 + q.a)}. ${q.options[q.a]}</b>.<br>${q.exp}`;
+            }
+        });
+
+        selfPracticeSubmitted[exKey] = true;
+        selfPracticeCompleted[exKey] = { score: correctCount, total: curEx.questions.length };
+        saveSpCompleted(selfPracticeCompleted);
+        updateSelfCompletionBadges(exKey, correctCount, curEx.questions.length);
         window.showExerciseResult(correctCount, curEx.questions.length, `KẾT QUẢ: ${curEx.title.toUpperCase()}`);
     } else if (curEx.type === 'trans') {
-        const requireSentenceForm = !/cụm|phrase/i.test(curEx.title || '');
-        await window.VstepSmartGrader.gradeAndSubmitBatch({
+        const requireSentenceForm = isSelfSentenceExercise(curEx);
+        const out = await window.VstepSmartGrader.gradeAndSubmitBatch({
             items: curEx.questions.map((q, qIdx) => ({
-                userRaw: selfPracticeUserAnswers[`${currentSelfTopicId}_${currentSelfExerciseIdx}_${qIdx}`] || '',
+                userRaw: selfPracticeUserAnswers[`${exKey}_${qIdx}`] || '',
                 prompt: q.q || '',
                 validAnswers: q.a,
                 requireSentenceForm,
                 topicHint: curEx.title || currentSelfTopicId
             })),
             getExpEl: qIdx => document.getElementById(`self_exp_${qIdx}`),
+            getInputEl: qIdx => document.getElementById(`self_trans_input_${qIdx}`),
             getOpts: () => ({
                 okMessage: requireSentenceForm
                     ? '✅ <b>Chính xác!</b> Bạn dịch câu rất chuẩn xác.'
@@ -3080,5 +3315,17 @@ window.submitCurrentSelfExercise = async function() {
             incompleteMsg: "Vui lòng hoàn thành tất cả các câu trước khi nộp bài!",
             title: `KẾT QUẢ: ${curEx.title.toUpperCase()}`
         });
+        if (out && typeof out.correctCount === 'number') {
+            (out.results || []).forEach((res, qIdx) => {
+                const card = document.getElementById(`self_qcard_${qIdx}`);
+                if (!card || !res) return;
+                card.classList.remove('answered', 'state-correct', 'state-near', 'state-wrong');
+                card.classList.add(res.isFullyValid ? 'state-correct' : (res.isContentCorrect ? 'state-near' : 'state-wrong'));
+            });
+            selfPracticeSubmitted[exKey] = true;
+            selfPracticeCompleted[exKey] = { score: out.correctCount, total: out.total };
+            saveSpCompleted(selfPracticeCompleted);
+            updateSelfCompletionBadges(exKey, out.correctCount, out.total);
+        }
     }
 };
