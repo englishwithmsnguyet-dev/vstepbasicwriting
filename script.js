@@ -4822,26 +4822,26 @@ const nounsPracticeBook2Data = [
 ];
 
 const nounsPracticeBook3Data = [
-    { q: "một môi trường học tập tích cực", a: ["a positive learning environment"] },
-    { q: "những lợi ích của việc học trực tuyến", a: ["the benefits of online learning", "the advantages of online learning", "benefits of online learning", "advantages of online learning"] },
-    { q: "các kỹ năng mềm quan trọng", a: ["important soft skills"] },
-    { q: "những nguyên nhân của ô nhiễm không khí", a: ["the causes of air pollution", "causes of air pollution"] },
-    { q: "một bài kiểm tra cuối kỳ", a: ["a final exam"] },
-    { q: "một tách cà phê nóng", a: ["a cup of hot coffee", "a glass of hot coffee", "a mug of hot coffee"] },
-    { q: "nhiều thông tin quan trọng", a: ["a lot of important information", "lots of important information"] },
-    { q: "những học sinh của lớp này", a: ["the students of this class"] },
-    { q: "các kỹ năng mềm thiết yếu", a: ["essential soft skills"] },
-    { q: "kết nối Internet không ổn định", a: ["an unstable Internet connection"] },
-    { q: "những thiết bị công nghệ hiện đại", a: ["modern technological devices", "modern technology devices"] },
-    { q: "ngày tốt nghiệp của tôi", a: ["my graduation day"] },
-    { q: "sức khoẻ tinh thần của chúng ta", a: ["our mental health"] },
-    { q: "những thói quen ăn uống lành mạnh", a: ["healthy eating habits", "healthy diet habits"] },
-    { q: "một lối sống lành mạnh", a: ["a healthy lifestyle", "a healthy life style"] },
-    { q: "các vấn đề kỹ thuật", a: ["technical issues", "technical problems"] },
-    { q: "chất lượng âm thanh kém", a: ["poor sound quality", "bad sound quality"] },
-    { q: "một môi trường tốt hơn", a: ["a better environment"] },
-    { q: "một khoá học tiếng Anh ngắn hạn", a: ["a short-term English course"] },
-    { q: "một mùi khó chịu", a: ["an unpleasant smell", "a bad smell"] }
+    { q: "một môi trường học tập tích cực", hint: "• <b>positive</b> (adj): <i>tích cực</i><br>• <b>learning</b> (n): <i>việc học</i><br>• <b>environment</b> (n): <i>môi trường</i>", a: ["a positive learning environment"] },
+    { q: "những lợi ích của việc học trực tuyến", hint: "• <b>benefit / advantage</b> (n): <i>lợi ích</i><br>• <b>online</b> (adj): <i>trực tuyến</i><br>• <b>learning</b> (n): <i>việc học</i>", a: ["the benefits of online learning", "the advantages of online learning", "benefits of online learning", "advantages of online learning"] },
+    { q: "các kỹ năng mềm quan trọng", hint: "• <b>important</b> (adj): <i>quan trọng</i><br>• <b>soft</b> (adj): <i>mềm</i><br>• <b>skill</b> (n): <i>kỹ năng</i>", a: ["important soft skills"] },
+    { q: "những nguyên nhân của ô nhiễm không khí", hint: "• <b>cause</b> (n): <i>nguyên nhân</i><br>• <b>air</b> (n): <i>không khí</i><br>• <b>pollution</b> (n): <i>sự ô nhiễm</i>", a: ["the causes of air pollution", "causes of air pollution"] },
+    { q: "một bài kiểm tra cuối kỳ", hint: "• <b>final</b> (adj): <i>cuối kỳ</i><br>• <b>exam</b> (n): <i>bài kiểm tra / kỳ thi</i>", a: ["a final exam"] },
+    { q: "một tách cà phê nóng", hint: "• <b>cup</b> (n): <i>tách</i><br>• <b>hot</b> (adj): <i>nóng</i><br>• <b>coffee</b> (n): <i>cà phê</i>", a: ["a cup of hot coffee", "a glass of hot coffee", "a mug of hot coffee"] },
+    { q: "nhiều thông tin quan trọng", hint: "• <b>important</b> (adj): <i>quan trọng</i><br>• <b>information</b> (n): <i>thông tin (không đếm được)</i>", a: ["a lot of important information", "lots of important information"] },
+    { q: "những học sinh của lớp này", hint: "• <b>student</b> (n): <i>học sinh</i><br>• <b>class</b> (n): <i>lớp học</i>", a: ["the students of this class"] },
+    { q: "các kỹ năng mềm thiết yếu", hint: "• <b>essential</b> (adj): <i>thiết yếu</i><br>• <b>soft</b> (adj): <i>mềm</i><br>• <b>skill</b> (n): <i>kỹ năng</i>", a: ["essential soft skills"] },
+    { q: "kết nối Internet không ổn định", hint: "• <b>unstable</b> (adj): <i>không ổn định</i><br>• <b>connection</b> (n): <i>sự kết nối</i>", a: ["an unstable Internet connection"] },
+    { q: "những thiết bị công nghệ hiện đại", hint: "• <b>modern</b> (adj): <i>hiện đại</i><br>• <b>technological</b> (adj): <i>thuộc công nghệ</i><br>• <b>device</b> (n): <i>thiết bị</i>", a: ["modern technological devices", "modern technology devices"] },
+    { q: "ngày tốt nghiệp của tôi", hint: "• <b>graduation</b> (n): <i>sự tốt nghiệp</i><br>• <b>day</b> (n): <i>ngày</i>", a: ["my graduation day"] },
+    { q: "sức khoẻ tinh thần của chúng ta", hint: "• <b>mental</b> (adj): <i>tinh thần</i><br>• <b>health</b> (n): <i>sức khoẻ</i>", a: ["our mental health"] },
+    { q: "những thói quen ăn uống lành mạnh", hint: "• <b>healthy</b> (adj): <i>lành mạnh</i><br>• <b>eating</b> (n): <i>việc ăn uống</i><br>• <b>habit</b> (n): <i>thói quen</i>", a: ["healthy eating habits", "healthy diet habits"] },
+    { q: "một lối sống lành mạnh", hint: "• <b>healthy</b> (adj): <i>lành mạnh</i><br>• <b>lifestyle</b> (n): <i>lối sống</i>", a: ["a healthy lifestyle", "a healthy life style"] },
+    { q: "các vấn đề kỹ thuật", hint: "• <b>technical</b> (adj): <i>kỹ thuật</i><br>• <b>issue / problem</b> (n): <i>vấn đề</i>", a: ["technical issues", "technical problems"] },
+    { q: "chất lượng âm thanh kém", hint: "• <b>poor / bad</b> (adj): <i>kém</i><br>• <b>sound</b> (n): <i>âm thanh</i><br>• <b>quality</b> (n): <i>chất lượng</i>", a: ["poor sound quality", "bad sound quality"] },
+    { q: "một môi trường tốt hơn", hint: "• <b>better</b> (adj): <i>tốt hơn</i><br>• <b>environment</b> (n): <i>môi trường</i>", a: ["a better environment"] },
+    { q: "một khoá học tiếng Anh ngắn hạn", hint: "• <b>short-term</b> (adj): <i>ngắn hạn</i><br>• <b>English</b> (n/adj): <i>tiếng Anh</i><br>• <b>course</b> (n): <i>khoá học</i>", a: ["a short-term English course"] },
+    { q: "một mùi khó chịu", hint: "• <b>unpleasant / bad</b> (adj): <i>khó chịu</i><br>• <b>smell</b> (n): <i>mùi</i>", a: ["an unpleasant smell", "a bad smell"] }
 ];
 
 
@@ -4870,26 +4870,26 @@ const nounsPracticeExtra1Data = [
 ];
 
 const nounsPracticeExtra2Data = [
-    { q: "một khóa học trực tuyến miễn phí", a: ["a free online course"] },
-    { q: "những cơ hội nghề nghiệp tốt hơn", a: ["better career opportunities", "better job opportunities"] },
-    { q: "một kế hoạch học tập rõ ràng", a: ["a clear study plan", "a clear learning plan"] },
-    { q: "một quyết định quan trọng", a: ["an important decision"] },
-    { q: "những phương pháp giảng dạy hiện đại", a: ["modern teaching methods"] },
-    { q: "một hệ thống giao thông công cộng", a: ["a public transportation system", "a public transport system"] },
-    { q: "các nguồn năng lượng tái tạo", a: ["renewable energy sources"] },
-    { q: "một vấn đề xã hội nghiêm trọng", a: ["a serious social problem", "a serious social issue"] },
-    { q: "những dịch vụ chăm sóc sức khỏe", a: ["healthcare services", "health care services"] },
-    { q: "một chương trình trao đổi sinh viên", a: ["a student exchange program"] },
-    { q: "các thành viên câu lạc bộ", a: ["club members", "the club members"] },
-    { q: "những lợi ích của việc tập thể dục thường xuyên", a: ["the benefits of regular exercise", "benefits of regular exercise"] },
-    { q: "một thói quen học tập tốt", a: ["a good study habit", "a good learning habit"] },
-    { q: "các phương tiện giao thông công cộng", a: ["public transportation", "means of public transportation", "public transport"] },
-    { q: "một mục tiêu nghề nghiệp dài hạn", a: ["a long-term career goal", "a long-term job goal"] },
-    { q: "những hoạt động xây dựng đội nhóm", a: ["team-building activities", "teambuilding activities"] },
-    { q: "chất lượng giáo dục đại học", a: ["the quality of higher education", "higher education quality", "quality of higher education"] },
-    { q: "một cơ hội học tập quý giá", a: ["a valuable learning opportunity", "a valuable study opportunity"] },
-    { q: "những giải pháp cho biến đổi khí hậu", a: ["solutions for climate change", "solutions to climate change"] },
-    { q: "các hoạt động ngoại khóa bổ ích", a: ["beneficial extracurricular activities", "useful extracurricular activities"] }
+    { q: "một khóa học trực tuyến miễn phí", hint: "• <b>free</b> (adj): <i>miễn phí</i><br>• <b>online</b> (adj): <i>trực tuyến</i><br>• <b>course</b> (n): <i>khóa học</i>", a: ["a free online course"] },
+    { q: "những cơ hội nghề nghiệp tốt hơn", hint: "• <b>better</b> (adj): <i>tốt hơn</i><br>• <b>career / job</b> (n): <i>nghề nghiệp</i><br>• <b>opportunity</b> (n): <i>cơ hội</i>", a: ["better career opportunities", "better job opportunities"] },
+    { q: "một kế hoạch học tập rõ ràng", hint: "• <b>clear</b> (adj): <i>rõ ràng</i><br>• <b>study / learning</b> (n): <i>việc học tập</i><br>• <b>plan</b> (n): <i>kế hoạch</i>", a: ["a clear study plan", "a clear learning plan"] },
+    { q: "một quyết định quan trọng", hint: "• <b>important</b> (adj): <i>quan trọng</i><br>• <b>decision</b> (n): <i>quyết định</i>", a: ["an important decision"] },
+    { q: "những phương pháp giảng dạy hiện đại", hint: "• <b>modern</b> (adj): <i>hiện đại</i><br>• <b>teaching</b> (n): <i>việc giảng dạy</i><br>• <b>method</b> (n): <i>phương pháp</i>", a: ["modern teaching methods"] },
+    { q: "một hệ thống giao thông công cộng", hint: "• <b>public</b> (adj): <i>công cộng</i><br>• <b>transportation / transport</b> (n): <i>giao thông</i><br>• <b>system</b> (n): <i>hệ thống</i>", a: ["a public transportation system", "a public transport system"] },
+    { q: "các nguồn năng lượng tái tạo", hint: "• <b>renewable</b> (adj): <i>tái tạo</i><br>• <b>energy</b> (n): <i>năng lượng</i><br>• <b>source</b> (n): <i>nguồn</i>", a: ["renewable energy sources"] },
+    { q: "một vấn đề xã hội nghiêm trọng", hint: "• <b>serious</b> (adj): <i>nghiêm trọng</i><br>• <b>social</b> (adj): <i>xã hội</i><br>• <b>problem / issue</b> (n): <i>vấn đề</i>", a: ["a serious social problem", "a serious social issue"] },
+    { q: "những dịch vụ chăm sóc sức khỏe", hint: "• <b>healthcare</b> (n): <i>chăm sóc sức khỏe</i><br>• <b>service</b> (n): <i>dịch vụ</i>", a: ["healthcare services", "health care services"] },
+    { q: "một chương trình trao đổi sinh viên", hint: "• <b>student</b> (n): <i>sinh viên</i><br>• <b>exchange</b> (n): <i>sự trao đổi</i><br>• <b>program</b> (n): <i>chương trình</i>", a: ["a student exchange program"] },
+    { q: "các thành viên câu lạc bộ", hint: "• <b>club</b> (n): <i>câu lạc bộ</i><br>• <b>member</b> (n): <i>thành viên</i>", a: ["club members", "the club members"] },
+    { q: "những lợi ích của việc tập thể dục thường xuyên", hint: "• <b>benefit</b> (n): <i>lợi ích</i><br>• <b>regular</b> (adj): <i>thường xuyên</i><br>• <b>exercise</b> (n): <i>việc tập thể dục</i>", a: ["the benefits of regular exercise", "benefits of regular exercise"] },
+    { q: "một thói quen học tập tốt", hint: "• <b>good</b> (adj): <i>tốt</i><br>• <b>study / learning</b> (n): <i>việc học tập</i><br>• <b>habit</b> (n): <i>thói quen</i>", a: ["a good study habit", "a good learning habit"] },
+    { q: "các phương tiện giao thông công cộng", hint: "• <b>public</b> (adj): <i>công cộng</i><br>• <b>transportation / transport</b> (n): <i>giao thông</i>", a: ["public transportation", "means of public transportation", "public transport"] },
+    { q: "một mục tiêu nghề nghiệp dài hạn", hint: "• <b>long-term</b> (adj): <i>dài hạn</i><br>• <b>career / job</b> (n): <i>nghề nghiệp</i><br>• <b>goal</b> (n): <i>mục tiêu</i>", a: ["a long-term career goal", "a long-term job goal"] },
+    { q: "những hoạt động xây dựng đội nhóm", hint: "• <b>team-building</b> (adj): <i>xây dựng đội nhóm</i><br>• <b>activity</b> (n): <i>hoạt động</i>", a: ["team-building activities", "teambuilding activities"] },
+    { q: "chất lượng giáo dục đại học", hint: "• <b>quality</b> (n): <i>chất lượng</i><br>• <b>higher</b> (adj): <i>đại học / cao hơn</i><br>• <b>education</b> (n): <i>giáo dục</i>", a: ["the quality of higher education", "higher education quality", "quality of higher education"] },
+    { q: "một cơ hội học tập quý giá", hint: "• <b>valuable</b> (adj): <i>quý giá</i><br>• <b>learning / study</b> (n): <i>việc học tập</i><br>• <b>opportunity</b> (n): <i>cơ hội</i>", a: ["a valuable learning opportunity", "a valuable study opportunity"] },
+    { q: "những giải pháp cho biến đổi khí hậu", hint: "• <b>solution</b> (n): <i>giải pháp</i><br>• <b>climate</b> (n): <i>khí hậu</i><br>• <b>change</b> (n): <i>sự biến đổi</i>", a: ["solutions for climate change", "solutions to climate change"] },
+    { q: "các hoạt động ngoại khóa bổ ích", hint: "• <b>beneficial / useful</b> (adj): <i>bổ ích</i><br>• <b>extracurricular</b> (adj): <i>ngoại khóa</i><br>• <b>activity</b> (n): <i>hoạt động</i>", a: ["beneficial extracurricular activities", "useful extracurricular activities"] }
 ];
 const nounsPracticeExtra3Data = [
     { 
@@ -5115,180 +5115,6 @@ window.renderNounsDetail = function(activeTab = 'theory') {
                 
                 <div style="margin-bottom: 40px;">
                     <h2 style="color: var(--primary-color); font-size: 1.4rem; margin-bottom: 16px;">BÀI TẬP ÁP DỤNG 3: DỊCH CỤM DANH TỪ</h2>
-
-                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 32px;">
-                        <h3 style="margin-top: 0; margin-bottom: 24px; color: #475569; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-                            GỢI Ý TỪ VỰNG CỐT LÕI (TỪ ĐƠN)
-                        </h3>
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 10px; font-size: 0.95rem;">
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">positive</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">tích cực</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">learning</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">việc học</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">environment</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">môi trường</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">benefit</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">lợi ích</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">online</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj/adv)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">trực tuyến</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">important</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">quan trọng</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">soft</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">mềm</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">skill</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">kỹ năng</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">cause</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">nguyên nhân</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">pollution</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">sự ô nhiễm</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">air</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">không khí</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">final</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">cuối kỳ</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">exam</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">bài kiểm tra</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">hot</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">nóng</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">cup</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">tách, ly</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">coffee</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">cà phê</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">information</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">thông tin</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">student</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">học sinh</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">class</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">lớp học</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">essential</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">thiết yếu</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">unstable</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">không ổn định</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">connection</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">sự kết nối</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">modern</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">hiện đại</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">technological</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">công nghệ</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">device</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">thiết bị</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">graduation</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">sự tốt nghiệp</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">mental</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">tinh thần</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">health</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">sức khoẻ</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">healthy</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">lành mạnh</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">eating</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">việc ăn uống</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">habit</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">thói quen</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">lifestyle</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">lối sống</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">technical</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">kỹ thuật</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">issue / problem</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">vấn đề</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">poor</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">kém</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">sound</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">âm thanh</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">quality</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">chất lượng</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">better</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">tốt hơn</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">short-term</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">ngắn hạn</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">unpleasant</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">khó chịu</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">smell</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">mùi</span>
-    </div>
-                        </div>
-                    </div>
-
                     <div style="display: grid; gap: 16px;">
                         ${nounsPracticeBook3Data.map((q, idx) => `
                             <div class="quiz-item" style="background: var(--bg-card); border-radius: 12px; padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color);">
@@ -5297,6 +5123,12 @@ window.renderNounsDetail = function(activeTab = 'theory') {
                                     <p style="font-size: 1.15rem; font-weight: 700; color: #1e293b; margin-top: 4px; margin-bottom: 0;">${q.q}</p>
                                 </div>
                                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
+                                    ${q.hint ? `
+                                        <button type="button" onclick="const h = document.getElementById('noun_book3_hint_${idx}'); h.style.display = (h.style.display === 'none' || !h.style.display) ? 'block' : 'none';" style="background: none; border: none; color: #0284c7; font-size: 0.95rem; cursor: pointer; padding: 0; display: inline-flex; align-items: center; gap: 5px; font-weight: 600; width: fit-content;">
+                                            <span style="font-size: 1.05rem;">💡</span> Xem gợi ý từ vựng
+                                        </button>
+                                        <div id="noun_book3_hint_${idx}" style="display: none; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid var(--primary-color); padding: 10px 14px; border-radius: 8px; font-size: 0.95rem; color: #1e293b; line-height: 1.65;">${q.hint}</div>
+                                    ` : ''}
                                     <input type="text" id="noun_trans_book3_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.nounsAnswersBook3[${idx}] = this.value; document.getElementById('transexp_book3_${idx}').style.display='none'; window.saveProgress(true);" value="${window.nounsAnswersBook3[idx] || ''}">
                                 </div>
                                 <div style="padding-left: 44px;">
@@ -5353,196 +5185,6 @@ window.renderNounsDetail = function(activeTab = 'theory') {
 
                 <div style="margin-bottom: 40px;">
                     <h2 style="color: var(--primary-color); font-size: 1.4rem; margin-bottom: 16px;">BÀI TẬP THÊM 2: DỊCH CỤM DANH TỪ</h2>
-
-                                        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 32px;">
-                        <h3 style="margin-top: 0; margin-bottom: 24px; color: #475569; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-                            GỢI Ý TỪ VỰNG CỐT LÕI
-                        </h3>
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 10px; font-size: 0.95rem;">
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">course</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">khóa học</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">online</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">trực tuyến</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">free</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">miễn phí</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">opportunity</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">cơ hội</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">career</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">nghề nghiệp</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">plan</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">kế hoạch</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">clear</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">rõ ràng</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">activity</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">hoạt động</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">extracurricular</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">ngoại khóa</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">beneficial</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">bổ ích</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">decision</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">quyết định</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">important</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">quan trọng</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">method</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">phương pháp</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">teaching</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">việc giảng dạy</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">modern</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">hiện đại</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">system</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">hệ thống</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">public</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">công cộng</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">transportation</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">giao thông công cộng</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">renewable</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">tái tạo</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">energy</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">năng lượng</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">source</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">nguồn</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">problem</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">vấn đề</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">social</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">xã hội</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">serious</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">nghiêm trọng</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">service</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">dịch vụ</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">health / healthcare</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">sức khỏe / y tế</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">care</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">sự chăm sóc</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">program</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">chương trình</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">exchange</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">trao đổi</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">student</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">sinh viên</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">member</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">thành viên</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">club</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">câu lạc bộ</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">benefit</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">lợi ích</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">exercise</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">việc tập thể dục</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">habit</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">thói quen</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">goal</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">mục tiêu</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">long-term</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">dài hạn</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">team-building</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">xây dựng đội nhóm</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">quality</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">chất lượng</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">higher</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">cao hơn / đại học</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">education</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">giáo dục</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">valuable</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(adj)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">quý giá</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">solution</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">giải pháp</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">climate</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">khí hậu</span>
-    </div>
-                            <div style="background: white; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
-        <span style="white-space: nowrap;">• <b style="color: var(--primary-color); font-size: 1.05rem; font-weight: 800;">change</b> <span style="color: #64748b; font-size: 0.9rem; font-weight: 600;">(n)</span>:</span>
-        <span style="color: #1e293b; font-weight: 600; font-style: italic; white-space: nowrap; text-align: right;">sự thay đổi / biến đổi</span>
-    </div>
-                        </div>
-                    </div>
-
                     <div style="display: grid; gap: 16px;">
                         ${nounsPracticeExtra2Data.map((q, idx) => `
                             <div class="quiz-item" style="background: var(--bg-card); border-radius: 12px; padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color);">
@@ -5551,6 +5193,12 @@ window.renderNounsDetail = function(activeTab = 'theory') {
                                     <p style="font-size: 1.15rem; font-weight: 700; color: #1e293b; margin-top: 4px; margin-bottom: 0;">${q.q}</p>
                                 </div>
                                 <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px;">
+                                    ${q.hint ? `
+                                        <button type="button" onclick="const h = document.getElementById('noun_extra2_hint_${idx}'); h.style.display = (h.style.display === 'none' || !h.style.display) ? 'block' : 'none';" style="background: none; border: none; color: #0284c7; font-size: 0.95rem; cursor: pointer; padding: 0; display: inline-flex; align-items: center; gap: 5px; font-weight: 600; width: fit-content;">
+                                            <span style="font-size: 1.05rem;">💡</span> Xem gợi ý từ vựng
+                                        </button>
+                                        <div id="noun_extra2_hint_${idx}" style="display: none; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid var(--primary-color); padding: 10px 14px; border-radius: 8px; font-size: 0.95rem; color: #1e293b; line-height: 1.65;">${q.hint}</div>
+                                    ` : ''}
                                     <input type="text" id="noun_trans_extra2_${idx}" placeholder="Nhập bản dịch tiếng Anh..." style="padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.05rem; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'" oninput="window.nounsAnswersExtra2[${idx}] = this.value; document.getElementById('transexp_extra2_${idx}').style.display='none'; window.saveProgress(true);" value="${window.nounsAnswersExtra2[idx] || ''}">
                                 </div>
                                 <div style="padding-left: 44px;">
